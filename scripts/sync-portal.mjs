@@ -201,7 +201,7 @@ function collectRefs(text, baseUrl) {
     /url\(["']?([^"')]+)["']?\)/g,
     /["'](\/(?:assets|css|js)\/[^"']+)["']/g,
     /["'](\/__cursor\/assets\/[^"']+)["']/g,
-    /["'](\/(?:og\.jpg|favicon\.ico|apple-touch-icon\.png|robots\.txt|sitemap\.xml))["']/g,
+    /["'](\/(?:og\.jpg|favicon\.ico|apple-touch-icon\.png|robots\.txt|sitemap\.xml|manifest\.webmanifest|sw\.js))["']/g,
   ];
   for (const pattern of patterns) {
     for (const match of text.matchAll(pattern)) {
@@ -217,7 +217,7 @@ function collectRefs(text, baseUrl) {
 
 async function fetchLive(liveUrl, staging) {
   const origin = liveUrl.replace(/\/$/, "");
-  const queue = ["/", "/en/", "/ja/", "/stories/", "/en/stories/", "/ja/stories/", "/songs/", "/en/songs/", "/ja/songs/", "/mv/", "/en/mv/", "/ja/mv/", "/webtoon/", "/en/webtoon/", "/ja/webtoon/", "/games/", "/en/games/", "/ja/games/", "/rainbow-bridge/", "/en/rainbow-bridge/", "/ja/rainbow-bridge/", "/rainbow-bridge/admin/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/css/styles.css", "/data/webtoon.json", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/js/site.js", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js", "/js/paths.js", "/js/stories-page.js", "/js/webtoon-page.js", "/js/songs-page.js", "/js/mv-page.js", "/js/rainbow-page.js", "/js/rainbow-admin.js"];
+  const queue = ["/", "/en/", "/ja/", "/stories/", "/en/stories/", "/ja/stories/", "/songs/", "/en/songs/", "/ja/songs/", "/mv/", "/en/mv/", "/ja/mv/", "/webtoon/", "/en/webtoon/", "/ja/webtoon/", "/games/", "/en/games/", "/ja/games/", "/rainbow-bridge/", "/en/rainbow-bridge/", "/ja/rainbow-bridge/", "/rainbow-bridge/admin/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/manifest.webmanifest", "/en/manifest.webmanifest", "/ja/manifest.webmanifest", "/sw.js", "/css/styles.css", "/data/webtoon.json", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/assets/icons/icon-192.png", "/assets/icons/icon-512.png", "/assets/icons/icon-192-maskable.png", "/assets/icons/icon-512-maskable.png", "/js/site.js", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js", "/js/paths.js", "/js/install.js", "/js/stories-page.js", "/js/webtoon-page.js", "/js/songs-page.js", "/js/mv-page.js", "/js/rainbow-page.js", "/js/rainbow-admin.js"];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
@@ -293,6 +293,15 @@ function assertMirror() {
     "css/styles.css",
     "js/analytics.js",
     "js/site.js",
+    "js/install.js",
+    "sw.js",
+    "manifest.webmanifest",
+    "en/manifest.webmanifest",
+    "ja/manifest.webmanifest",
+    "assets/icons/icon-192.png",
+    "assets/icons/icon-512.png",
+    "assets/icons/icon-192-maskable.png",
+    "assets/icons/icon-512-maskable.png",
     "stories/index.html",
     "en/stories/index.html",
     "ja/stories/index.html",
@@ -345,6 +354,9 @@ function assertMirror() {
     if (!html.includes(`${SITE_URL}`)) fail("A mirrored page is missing the yoonmolly.com canonical host.");
     if (html.includes('href="/') || html.includes('src="/') || html.includes('srcset="/') || html.includes("<base ")) {
       fail("A mirrored page still uses a root-absolute path.");
+    }
+    if (!html.includes("bottom-more") || !html.includes("data-install-open")) {
+      fail("A mirrored page is missing the mobile bottom nav or install item.");
     }
   }
   const korean = readFileSync(join(ROOT, "index.html"), "utf8");

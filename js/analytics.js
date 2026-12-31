@@ -29,7 +29,7 @@ export function track(name, params = {}) {
 }
 
 function sectionName(el) {
-  if (el.closest(".site-header, .lang, .jump, .skip, .menu, .bottom-nav")) return "nav";
+  if (el.closest(".site-header, .lang, .jump, .skip, .menu, .bottom-nav, .more-sheet, .install-banner")) return "nav";
   if (el.closest("[data-player], [data-song-player]")) return "songs";
   if (el.closest(".site-footer")) return "footer";
   const section = el.closest("section, article, main");
@@ -43,7 +43,7 @@ function sectionName(el) {
 }
 
 function linkType(el, href) {
-  if (el.closest(".site-header, .lang, .jump, .skip, .menu, .bottom-nav") || el.hasAttribute("data-lang")) return "nav";
+  if (el.closest(".site-header, .lang, .jump, .skip, .menu, .bottom-nav, .more-sheet, .install-banner") || el.hasAttribute("data-lang")) return "nav";
   if (!href) return "internal";
   let url;
   try {

@@ -8,6 +8,7 @@ import { initSongsPage } from "./songs-page.js";
 import { initMvPage } from "./mv-page.js";
 import { initRainbowPage } from "./rainbow-page.js";
 import { initRainbowAdmin } from "./rainbow-admin.js";
+import { initInstall } from "./install.js";
 
 const LANGS = SITE.langs;
 
@@ -78,6 +79,54 @@ function applyLanguage(lang) {
   });
   const gameHome = document.querySelector("[data-game-home]");
   if (gameHome) gameHome.href = LINKS.games.home[lang] || LINKS.games.home.ko;
+}
+
+function softenBottomLabels() {
+  if (document.documentElement.lang !== "ja") return;
+  const breaks = {
+    ウェブトゥーン: "ウェブ<wbr>トゥーン",
+    もっと見る: "もっと<wbr>見る",
+  };
+  document.querySelectorAll(".bottom-nav span").forEach((span) => {
+    const next = breaks[span.textContent.trim()];
+    if (next) span.innerHTML = next;
+  });
+}
+
+function markCurrentNav() {
+  const section = sectionFromPath();
+  const current = section === "rainbow-bridge" ? "rainbow" : section || "home";
+  document.querySelectorAll(".bottom-nav [data-nav], .more-sheet [data-nav], .menu [data-nav]").forEach((el) => {
+    if (el.dataset.nav === current) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+  const more = document.querySelector("[data-more-toggle]");
+  if (!more) return;
+  if (current === "mv" || current === "games" || current === "rainbow") more.setAttribute("aria-current", "page");
+  else more.removeAttribute("aria-current");
+}
+
+function bindMoreNav() {
+  const toggle = document.querySelector("[data-more-toggle]");
+  const sheet = document.querySelector("[data-more-sheet]");
+  if (!toggle || !sheet) return;
+  const close = () => {
+    sheet.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+  };
+  toggle.addEventListener("click", () => {
+    const open = sheet.hidden;
+    sheet.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", (event) => {
+    if (sheet.hidden) return;
+    if (event.target.closest("[data-more-sheet], [data-more-toggle]")) return;
+    close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
+  });
 }
 
 function bindLanguage() {
@@ -171,8 +220,11 @@ function boot() {
   }
 
   bindLanguage();
+  bindMoreNav();
   initAnalytics();
   applyLanguage(pathLang);
+  softenBottomLabels();
+  markCurrentNav();
   storeLang(pathLang);
 
   const page = document.body.dataset.page;
@@ -183,6 +235,7 @@ function boot() {
   if (page === "games") initGameGalleries();
   if (page === "rainbow-bridge") initRainbowPage();
   if (page === "rainbow-admin") initRainbowAdmin();
+  initInstall();
 }
 
 boot();
