@@ -148,6 +148,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/rainbow-bridge/" />
   </url>
   <url>
+    <loc>https://yoonmolly.com/links/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/links/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/links/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yoonmolly.com/ja/links/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/links/" />
+  </url>
+  <url>
+    <loc>https://yoonmolly.com/en/links/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/links/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/links/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yoonmolly.com/ja/links/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/links/" />
+  </url>
+  <url>
+    <loc>https://yoonmolly.com/ja/links/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/links/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/links/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yoonmolly.com/ja/links/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/links/" />
+  </url>
+  <url>
     <loc>https://yoonmolly.com/stories/24-friends-preface/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/24-friends-preface/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/24-friends-preface/" />
@@ -448,114 +469,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/84-to-guardians/" />
   </url>
   <url>
-    <loc>https://yoonmolly.com/stories/02-early-my-day/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/02-early-my-day/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/02-early-my-day/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/03-early-candy-days/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/03-early-candy-days/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/03-early-candy-days/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/04-early-new-start/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/04-early-new-start/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/04-early-new-start/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/05-early-city-walk/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/05-early-city-walk/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/05-early-city-walk/" />
-  </url>
-  <url>
     <loc>https://yoonmolly.com/stories/06-early-quiet-puppy/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/06-early-quiet-puppy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/06-early-quiet-puppy/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/07-early-dog-park/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/07-early-dog-park/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/07-early-dog-park/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/08-early-cookie-hello/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/08-early-cookie-hello/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/08-early-cookie-hello/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/09-early-home-alone/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/09-early-home-alone/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/09-early-home-alone/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/10-early-treat-puzzle/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/10-early-treat-puzzle/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/10-early-treat-puzzle/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/11-early-vet-visit/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/11-early-vet-visit/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/11-early-vet-visit/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/12-early-tricks/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/12-early-tricks/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/12-early-tricks/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/13-early-friends/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/13-early-friends/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/13-early-friends/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/14-early-bori/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/14-early-bori/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/14-early-bori/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/15-early-car-sick/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/15-early-car-sick/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/15-early-car-sick/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/16-early-dad-trip/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/16-early-dad-trip/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/16-early-dad-trip/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/17-early-stairs/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/17-early-stairs/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/17-early-stairs/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/18-early-cookie-visit/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/18-early-cookie-visit/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/18-early-cookie-visit/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/19-early-maca-1/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/19-early-maca-1/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/19-early-maca-1/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/20-early-maca-2/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/20-early-maca-2/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/20-early-maca-2/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/21-early-maca-3/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/21-early-maca-3/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/21-early-maca-3/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/22-early-cool-floor/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/22-early-cool-floor/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/22-early-cool-floor/" />
-  </url>
-  <url>
-    <loc>https://yoonmolly.com/stories/23-early-instagram/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/23-early-instagram/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/23-early-instagram/" />
   </url>
   <url>
     <loc>https://yoonmolly.com/webtoon/ep01/</loc>

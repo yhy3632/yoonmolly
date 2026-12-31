@@ -7,6 +7,7 @@
     <meta name="description" content="먼저 떠난 친구에게 편지를 남겨 주세요. 편지는 확인한 뒤에 이 벽에 걸립니다." />
     <meta name="theme-color" content="#f6efe3" />
     <meta name="robots" content="index,follow" />
+    <meta name="naver-site-verification" content="aa64dc50ea662d3cfcf9b19bd6938a2123dafd70" />
     <link rel="canonical" href="https://yoonmolly.com/rainbow-bridge/" />
     <link rel="alternate" hreflang="ko" href="https://yoonmolly.com/rainbow-bridge/" />
     <link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/rainbow-bridge/" />
@@ -80,6 +81,7 @@
         <a href="../stories/" data-nav="stories">이야기</a>
         <a href="../games/" data-nav="games">게임</a>
         <a href="../rainbow-bridge/" data-nav="rainbow" aria-current="page">무지개다리</a>
+        <a href="../links/" data-nav="links">채널</a>
       </nav>
     </header>
     <main id="main">
@@ -104,8 +106,9 @@
             <label>보호자 이름 (선택)<input name="ownerName" maxlength="40" /></label>
             <label>태어난 해 (선택)<input name="birthYear" inputmode="numeric" maxlength="4" /></label>
             <label>무지개다리를 건넌 해 (선택)<input name="passingYear" inputmode="numeric" maxlength="4" /></label>
-            <label class="honeypot">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+            <div class="honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></label></div>
             <label><input name="consent" type="checkbox" value="yes" required /> 편지가 확인 후 이 사이트에 공개되는 것에 동의합니다.</label>
+            <p class="privacy-note">수집 항목은 사진, 보호자 이름, 편지입니다. 보호자가 삭제를 요청할 때까지 보관합니다. 삭제는 <a href="mailto:hyy2220@hotmail.com">hyy2220@hotmail.com</a> 으로 요청해 주세요.</p>
             <button type="submit" class="play-btn">편지 보내기</button>
             <p data-letter-status role="status"></p>
           </form>
@@ -129,6 +132,7 @@
     <footer class="site-footer">
       <div class="wrap">
         <p class="footer-copy">© Yoon! Molly</p>
+        <p class="footer-follow"><a href="../links/">몰리 팔로우</a></p>
       </div>
     </footer>
     <nav class="bottom-nav" aria-label="메뉴">
@@ -142,6 +146,7 @@
       <a href="../mv/" data-nav="mv"><span>뮤비</span></a>
       <a href="../games/" data-nav="games"><span>게임</span></a>
       <a href="../rainbow-bridge/" data-nav="rainbow" aria-current="page"><span>무지개다리</span></a>
+      <a href="../links/" data-nav="links"><span>채널</span></a>
       <button type="button" class="more-install" data-install-open><span>앱처럼 홈 화면에 추가</span></button>
     </div>
     <script type="module" src="../js/site.js"></script>

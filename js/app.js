@@ -143,8 +143,8 @@ function applyHero(lang) {
   const caption = document.querySelector("[data-hero-caption]");
   if (img) {
     img.alt = alt;
-    img.width = mobile ? 1440 : 1600;
-    img.height = mobile ? 1800 : 900;
+    img.width = 1440;
+    img.height = 1800;
   }
   if (caption) caption.textContent = alt;
 }

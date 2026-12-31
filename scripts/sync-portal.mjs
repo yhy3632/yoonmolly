@@ -53,10 +53,29 @@ function rewriteSiteUrls(text) {
   return text.split(SOURCE_HOST).join(SITE_URL);
 }
 
+function stripRoot(url) {
+  return url.startsWith("/") && !url.startsWith("//") ? url.slice(1) : url;
+}
+
+function rewriteSrcset(value, mapUrl) {
+  return value
+    .split(",")
+    .map((part) => {
+      const bits = part.trim().split(/\s+/);
+      if (!bits[0]) return "";
+      bits[0] = mapUrl(bits[0]);
+      return bits.join(" ");
+    })
+    .filter(Boolean)
+    .join(", ");
+}
+
 function rewriteRootPaths(html) {
   return html
-    .replace(/\b(href|src|srcset)="\/(?!\/)/g, '$1="')
-    .replace(/\b(href|src|srcset)='\/(?!\/)/g, "$1='")
+    .replace(/\b(href|src)="\/(?!\/)/g, '$1="')
+    .replace(/\b(href|src)='\/(?!\/)/g, "$1='")
+    .replace(/\bsrcset="([^"]*)"/g, (_all, value) => `srcset="${rewriteSrcset(value, stripRoot)}"`)
+    .replace(/\bsrcset='([^']*)'/g, (_all, value) => `srcset='${rewriteSrcset(value, stripRoot)}'`)
     .replace(/href=""/g, 'href="./"')
     .replace(/href=''/g, "href='./'");
 }
@@ -77,6 +96,13 @@ function pathPrefix(rel) {
 function prefixNestedPaths(html, prefix) {
   if (!prefix) return html;
   return html.replace(/\b(href|src|srcset|data-story-base|data-episode-base)="([^"]*)"/g, (all, attr, value) => {
+    if (attr === "srcset") {
+      const next = rewriteSrcset(value, (url) => {
+        if (!url || /^(https?:|mailto:|data:|#)/.test(url) || url.startsWith("../") || url.startsWith(prefix) || url.startsWith("./")) return url;
+        return `${prefix}${url}`;
+      });
+      return `${attr}="${next}"`;
+    }
     if (!value || /^(https?:|mailto:|data:|#)/.test(value) || value.startsWith("../") || value.startsWith(prefix)) return all;
     // "./ep01/" is relative to the current page, not the site root.
     if (value === "./" || value.startsWith("./")) return all;
@@ -205,11 +231,13 @@ function collectRefs(text, baseUrl) {
   ];
   for (const pattern of patterns) {
     for (const match of text.matchAll(pattern)) {
-      const raw = match[1].split(",")[0].trim().split(/\s+/)[0];
-      if (!raw || raw.startsWith("http") || raw.startsWith("data:") || raw.startsWith("#") || raw.startsWith("mailto:")) continue;
-      const path = new URL(raw, baseUrl).pathname;
-      if (path.endsWith("/") && !/^\/(?:(?:en|ja)\/)?(?:stories|songs|mv|webtoon|games|rainbow-bridge)?\/?$/.test(path) && !/^\/(?:(?:en|ja)\/)?rainbow-bridge\/admin\/$/.test(path) && !/^\/stories\/[^/]+\/$/.test(path) && !/^\/(?:en|ja)\/stories\/[^/]+\/$/.test(path) && !/^\/(?:(?:en|ja)\/)?webtoon\/[^/]+\/$/.test(path)) continue;
-      refs.add(path);
+      const raws = match[1].split(",").map((part) => part.trim().split(/\s+/)[0]).filter(Boolean);
+      for (const raw of raws) {
+        if (!raw || raw.startsWith("http") || raw.startsWith("data:") || raw.startsWith("#") || raw.startsWith("mailto:")) continue;
+        const path = new URL(raw, baseUrl).pathname;
+        if (path.endsWith("/") && !/^\/(?:(?:en|ja)\/)?(?:stories|songs|mv|webtoon|games|rainbow-bridge|links)?\/?$/.test(path) && !/^\/(?:(?:en|ja)\/)?rainbow-bridge\/admin\/$/.test(path) && !/^\/stories\/[^/]+\/$/.test(path) && !/^\/(?:en|ja)\/stories\/[^/]+\/$/.test(path) && !/^\/(?:(?:en|ja)\/)?webtoon\/[^/]+\/$/.test(path)) continue;
+        refs.add(path);
+      }
     }
   }
   return refs;
@@ -217,7 +245,7 @@ function collectRefs(text, baseUrl) {
 
 async function fetchLive(liveUrl, staging) {
   const origin = liveUrl.replace(/\/$/, "");
-  const queue = ["/", "/en/", "/ja/", "/stories/", "/en/stories/", "/ja/stories/", "/songs/", "/en/songs/", "/ja/songs/", "/mv/", "/en/mv/", "/ja/mv/", "/webtoon/", "/en/webtoon/", "/ja/webtoon/", "/games/", "/en/games/", "/ja/games/", "/rainbow-bridge/", "/en/rainbow-bridge/", "/ja/rainbow-bridge/", "/rainbow-bridge/admin/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/manifest.webmanifest", "/en/manifest.webmanifest", "/ja/manifest.webmanifest", "/sw.js", "/css/styles.css", "/data/webtoon.json", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/assets/icons/molly-face-192.png", "/assets/icons/molly-face-512.png", "/assets/icons/molly-face-192-maskable.png", "/assets/icons/molly-face-512-maskable.png", "/js/site.js", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js", "/js/paths.js", "/js/install.js", "/js/overlay-history.js", "/js/stories-page.js", "/js/webtoon-page.js", "/js/songs-page.js", "/js/mv-page.js", "/js/rainbow-page.js", "/js/rainbow-admin.js"];
+  const queue = ["/", "/en/", "/ja/", "/links/", "/en/links/", "/ja/links/", "/stories/", "/en/stories/", "/ja/stories/", "/songs/", "/en/songs/", "/ja/songs/", "/mv/", "/en/mv/", "/ja/mv/", "/webtoon/", "/en/webtoon/", "/ja/webtoon/", "/games/", "/en/games/", "/ja/games/", "/rainbow-bridge/", "/en/rainbow-bridge/", "/ja/rainbow-bridge/", "/rainbow-bridge/admin/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/manifest.webmanifest", "/en/manifest.webmanifest", "/ja/manifest.webmanifest", "/sw.js", "/css/styles.css", "/data/webtoon.json", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/assets/icons/molly-face-192.png", "/assets/icons/molly-face-512.png", "/assets/icons/molly-face-192-maskable.png", "/assets/icons/molly-face-512-maskable.png", "/js/site.js", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js", "/js/paths.js", "/js/install.js", "/js/overlay-history.js", "/js/stories-page.js", "/js/webtoon-page.js", "/js/songs-page.js", "/js/mv-page.js", "/js/rainbow-page.js", "/js/rainbow-admin.js"];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
@@ -312,6 +340,18 @@ function assertMirror() {
     "games/index.html",
     "rainbow-bridge/index.html",
     "rainbow-bridge/admin/index.html",
+    "links/index.html",
+    "en/links/index.html",
+    "ja/links/index.html",
+    "assets/hero/molly-hero-720.jpg",
+    "assets/hero/molly-hero-1080.jpg",
+    "assets/hero/molly-hero-1440.jpg",
+    "assets/hero/molly-hero-720.webp",
+    "assets/hero/molly-hero-1080.webp",
+    "assets/hero/molly-hero-1440.webp",
+    "assets/hero/molly-hero-720.avif",
+    "assets/hero/molly-hero-1080.avif",
+    "assets/hero/molly-hero-1440.avif",
     "js/rainbow-page.js",
     "js/rainbow-admin.js",
     "data/webtoon.json",
@@ -340,6 +380,9 @@ function assertMirror() {
     "webtoon/index.html",
     "games/index.html",
     "rainbow-bridge/index.html",
+    "links/index.html",
+    "en/links/index.html",
+    "ja/links/index.html",
   ].map((file) => readFileSync(join(ROOT, file), "utf8"));
   for (const html of pages) {
     if (html.includes(SOURCE_HOST)) fail("A mirrored page still points at the Grok Build host.");
@@ -353,6 +396,9 @@ function assertMirror() {
       fail("A mirrored page is missing the Google Analytics tag.");
     }
     if (!html.includes(`${SITE_URL}`)) fail("A mirrored page is missing the yoonmolly.com canonical host.");
+    if (!html.includes('<meta name="naver-site-verification" content="aa64dc50ea662d3cfcf9b19bd6938a2123dafd70" />')) {
+      fail("A mirrored page is missing the Naver site verification tag.");
+    }
     if (html.includes('href="/') || html.includes('src="/') || html.includes('srcset="/') || html.includes("<base ")) {
       fail("A mirrored page still uses a root-absolute path.");
     }
@@ -372,8 +418,11 @@ function assertMirror() {
   if (!japanese.includes('<link rel="stylesheet" href="../css/styles.css" />')) {
     fail("Japanese page is missing the stylesheet link.");
   }
-  if (!english.includes('src="../js/site.js"') || !english.includes("gallery_04.jpg")) {
+  if (!english.includes('src="../js/site.js"') || !english.includes("molly-hero-1440.jpg")) {
     fail("English page paths are not relative to the site root.");
+  }
+  if (!korean.includes('<meta name="naver-site-verification" content="aa64dc50ea662d3cfcf9b19bd6938a2123dafd70" />')) {
+    fail("Korean home page is missing the Naver site verification tag.");
   }
   const story = readFileSync(join(ROOT, "stories/index.html"), "utf8");
   if (!story.includes('href="../css/styles.css"')) fail("Stories index is missing a relative stylesheet.");

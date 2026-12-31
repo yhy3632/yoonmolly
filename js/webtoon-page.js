@@ -67,7 +67,7 @@ function renderList(manifest) {
   const sortBtn = document.querySelector("[data-sort-toggle]");
   if (sortBtn) {
     sortBtn.setAttribute("aria-pressed", newestFirst ? "true" : "false");
-    sortBtn.textContent = newestFirst ? t(lang(), "sortOldest") : t(lang(), "sortNewest");
+    sortBtn.textContent = newestFirst ? t(lang(), "sortNewest") : t(lang(), "sortOldest");
   }
 
   const empty = document.querySelector("[data-webtoon-empty]");

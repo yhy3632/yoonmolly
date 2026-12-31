@@ -40,10 +40,36 @@ html[lang="en"] {
   --font: "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
 }
 
-html[lang="ko"] body,
-html[lang="ja"] body {
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+html[lang="ko"] body {
   word-break: keep-all;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+html[lang="ja"] body,
+html[lang="en"] body {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.wrap,
+main,
+section,
+.hub-card,
+.hub-card strong,
+.card,
+.card-body,
+.menu,
+.bottom-nav,
+.hero-copy,
+.link-button,
+.link-button span {
+  min-width: 0;
 }
 
 button,
@@ -458,13 +484,94 @@ a {
   border: 1px solid #f0e2cc;
 }
 
+.hero-photo picture {
+  display: block;
+  width: 100%;
+}
+
 .hero-photo img {
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 5;
   border-radius: 20px;
-  object-fit: contain;
-  object-position: center top;
+  object-fit: cover;
+  object-position: center 18%;
   background: #f6efe3;
+}
+
+.follow-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--sable-deep);
+  font-weight: 800;
+}
+
+.follow-strip strong {
+  white-space: nowrap;
+}
+
+.follow-strip span {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.86rem;
+  text-align: right;
+}
+
+.link-list {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 20px;
+}
+
+.link-button {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 72px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+
+.link-button svg {
+  width: 36px;
+  height: 36px;
+}
+
+.link-button strong,
+.link-button small {
+  display: block;
+}
+
+.link-button small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.link-cta {
+  font-weight: 800;
+  color: var(--sable-deep);
+  white-space: nowrap;
+}
+
+.privacy-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
 }
 
 .hero-photo figcaption {
@@ -1217,9 +1324,16 @@ a.card:hover,
     padding-bottom: 24px;
   }
 
+  .hero-photo {
+    max-width: 512px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .hero-photo img {
     max-height: 640px;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center 18%;
   }
 
   .gallery {
@@ -1676,7 +1790,55 @@ body.letter-open .install-banner {
 
 .honeypot {
   position: absolute;
-  left: -9999px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body[data-page="songs"],
+body[data-page="mv"],
+body[data-page="webtoon-episode"] {
+  padding-bottom: calc(220px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 719px) {
+  .hero-photo img {
+    width: auto;
+    max-width: 100%;
+    max-height: 42vh;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    padding-top: 18px;
+  }
+
+  .hero-photo {
+    max-width: none;
+    margin: 0;
+  }
+
+  .hero-photo img {
+    width: auto;
+    max-width: 100%;
+    max-height: 70vh;
+    margin: 0 auto;
+  }
+
+  .hero-copy {
+    padding-top: 0;
+  }
 }
 
 .rainbow-music {

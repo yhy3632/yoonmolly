@@ -14,8 +14,8 @@ export const SITE = {
   langs: ["ko", "en", "ja"],
   title: "윤! 몰리 | Yoon! Molly",
   ogImage: sitePath("og.jpg"),
-  heroImage: sitePath("assets/hero-main.jpg"),
-  heroMobileImage: sitePath("assets/hero-mobile.jpg"),
+  heroImage: "assets/hero/molly-hero-1440.jpg"),
+  heroMobileImage: "assets/hero/molly-hero-1440.jpg"),
 };
 
 /** Bump this when image files are replaced under the same names. */
@@ -43,6 +43,7 @@ export const LINKS = {
   },
   webtoon: "https://www.instagram.com/youn_molly/",
   facebook: "https://www.facebook.com/1431265020063019",
+  tiktok: "https://www.tiktok.com/@mollymolly856",
   archive: "",
   games: {
     home: {

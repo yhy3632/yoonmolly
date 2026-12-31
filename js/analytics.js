@@ -95,6 +95,15 @@ function onClick(event) {
     transport_type: "beacon",
   });
 
+  const channel = el.closest("[data-channel]");
+  if (channel) {
+    track("outbound_channel", {
+      platform: clip(channel.getAttribute("data-channel")),
+      link_url: controlUrl(channel),
+      transport_type: "beacon",
+    });
+  }
+
   const nextLang = el.dataset?.lang;
   if (nextLang && nextLang !== pageLang()) {
     track("language_switch", {

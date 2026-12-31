@@ -7,6 +7,7 @@
     <meta name="description" content="Leave a letter for a friend who crossed first. Letters appear on this wall after they are reviewed." />
     <meta name="theme-color" content="#f6efe3" />
     <meta name="robots" content="index,follow" />
+    <meta name="naver-site-verification" content="aa64dc50ea662d3cfcf9b19bd6938a2123dafd70" />
     <link rel="canonical" href="https://yoonmolly.com/en/rainbow-bridge/" />
     <link rel="alternate" hreflang="ko" href="https://yoonmolly.com/rainbow-bridge/" />
     <link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/rainbow-bridge/" />
@@ -80,6 +81,7 @@
         <a href="../../en/stories/" data-nav="stories">Stories</a>
         <a href="../../en/games/" data-nav="games">Games</a>
         <a href="../../en/rainbow-bridge/" data-nav="rainbow" aria-current="page">Rainbow Bridge</a>
+        <a href="../../en/links/" data-nav="links">Channels</a>
       </nav>
     </header>
     <main id="main">
@@ -104,8 +106,9 @@
             <label>Guardian name (optional)<input name="ownerName" maxlength="40" /></label>
             <label>Birth year (optional)<input name="birthYear" inputmode="numeric" maxlength="4" /></label>
             <label>Year they crossed (optional)<input name="passingYear" inputmode="numeric" maxlength="4" /></label>
-            <label class="honeypot">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+            <div class="honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /></label></div>
             <label><input name="consent" type="checkbox" value="yes" required /> I agree that this letter may be published on this site after review.</label>
+            <p class="privacy-note">We collect the photo, guardian name, and letter. They are kept until the owner asks for deletion. Request deletion at <a href="mailto:hyy2220@hotmail.com">hyy2220@hotmail.com</a>.</p>
             <button type="submit" class="play-btn">Send the letter</button>
             <p data-letter-status role="status"></p>
           </form>
@@ -129,6 +132,7 @@
     <footer class="site-footer">
       <div class="wrap">
         <p class="footer-copy">© Yoon! Molly</p>
+        <p class="footer-follow"><a href="../../en/links/">Follow Molly</a></p>
       </div>
     </footer>
     <nav class="bottom-nav" aria-label="Menu">
@@ -142,6 +146,7 @@
       <a href="../../en/mv/" data-nav="mv"><span>MV</span></a>
       <a href="../../en/games/" data-nav="games"><span>Games</span></a>
       <a href="../../en/rainbow-bridge/" data-nav="rainbow" aria-current="page"><span>Rainbow Bridge</span></a>
+      <a href="../../en/links/" data-nav="links"><span>Channels</span></a>
       <button type="button" class="more-install" data-install-open><span>Add to Home Screen like an app</span></button>
     </div>
     <script type="module" src="../../js/site.js"></script>

@@ -7,6 +7,7 @@
     <meta name="description" content="윤몰리, 셸티 몰리의 이야기·노래·웹툰. 브런치 에세이, 노래, 뮤직비디오, 사진을 한곳에서 만나요." />
     <meta name="theme-color" content="#f6efe3" />
     <meta name="robots" content="index,follow" />
+    <meta name="naver-site-verification" content="aa64dc50ea662d3cfcf9b19bd6938a2123dafd70" />
     <link rel="canonical" href="https://yoonmolly.com/" />
     <link rel="alternate" hreflang="ko" href="https://yoonmolly.com/" />
     <link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/" />
@@ -131,20 +132,35 @@
         <a href="stories/" data-nav="stories" data-i18n="navStories">이야기</a>
         <a href="games/" data-nav="games" data-i18n="navGames">게임</a>
         <a href="rainbow-bridge/" data-nav="rainbow" data-i18n="navRainbow">무지개다리</a>
+        <a href="links/" data-nav="links" data-i18n="navLinks">채널</a>
       </nav>
     </header>
 
     <main id="main">
       <section class="hero wrap">
         <figure class="hero-photo">
-          <img
-            src="assets/gallery/gallery_04.jpg?v=eyes-20261230"
-            alt="선명한 눈으로 바라보는 몰리"
-            data-hero-image
-            width="1200"
-            height="1600"
-            fetchpriority="high"
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcset="assets/hero/molly-hero-720.avif?v=hero-20261231 720w, assets/hero/molly-hero-1080.avif?v=hero-20261231 1080w, assets/hero/molly-hero-1440.avif?v=hero-20261231 1440w"
+              sizes="(max-width: 719px) calc(100vw - 48px), 512px"
+            />
+            <source
+              type="image/webp"
+              srcset="assets/hero/molly-hero-720.webp?v=hero-20261231 720w, assets/hero/molly-hero-1080.webp?v=hero-20261231 1080w, assets/hero/molly-hero-1440.webp?v=hero-20261231 1440w"
+              sizes="(max-width: 719px) calc(100vw - 48px), 512px"
+            />
+            <img
+              src="assets/hero/molly-hero-1440.jpg?v=hero-20261231"
+              srcset="assets/hero/molly-hero-720.jpg?v=hero-20261231 720w, assets/hero/molly-hero-1080.jpg?v=hero-20261231 1080w, assets/hero/molly-hero-1440.jpg?v=hero-20261231 1440w"
+              sizes="(max-width: 719px) calc(100vw - 48px), 512px"
+              alt="카메라를 보고 웃는 몰리"
+              data-hero-image
+              width="1440"
+              height="1800"
+              fetchpriority="high"
+            />
+          </picture>
         </figure>
         <div class="hero-copy">
           <h1 data-i18n="heroTitle">윤! 몰리</h1>
@@ -153,6 +169,10 @@
             <a class="play-btn" href="songs/" data-i18n="listenSongs">노래 듣기</a>
             <a class="play-btn secondary" href="stories/" data-i18n="readStories">이야기 읽기</a>
           </div>
+          <a class="follow-strip" href="links/">
+            <strong data-i18n="followMolly">몰리 팔로우</strong>
+            <span data-i18n="followMollyLead">인스타그램, 유튜브, 브런치에서 만나요</span>
+          </a>
         </div>
       </section>
 
@@ -257,6 +277,7 @@
     <footer class="site-footer">
       <div class="wrap">
         <p class="footer-copy" data-i18n="footerCopy">© Yoon! Molly</p>
+        <p class="footer-follow"><a href="links/" data-i18n="followMolly">몰리 팔로우</a></p>
         <nav class="footer-links" data-i18n-aria="footerChannels" aria-label="모든 채널">
           <a href="https://brunch.co.kr/@hyy2220" target="_blank" rel="noopener noreferrer">브런치</a>
           <a href="https://www.youtube.com/channel/UCNMx6rx6-YN7JuBvke1Wibg" target="_blank" rel="noopener noreferrer">견심저격</a>
@@ -279,6 +300,7 @@
       <a href="mv/" data-nav="mv"><span data-i18n="navMv">뮤비</span></a>
       <a href="games/" data-nav="games"><span data-i18n="navGames">게임</span></a>
       <a href="rainbow-bridge/" data-nav="rainbow"><span data-i18n="navRainbow">무지개다리</span></a>
+      <a href="links/" data-nav="links"><span data-i18n="navLinks">채널</span></a>
       <button type="button" class="more-install" data-install-open><span data-i18n="installMenu">앱처럼 홈 화면에 추가</span></button>
     </div>
 

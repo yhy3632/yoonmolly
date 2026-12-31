@@ -27,6 +27,6 @@ export function langFromPath(pathname = window.location.pathname) {
 
 export function sectionFromPath(pathname = window.location.pathname) {
   const path = pathname.replace(/\/index\.html$/, "/");
-  const match = path.match(/\/(webtoon|songs|mv|stories|games|rainbow-bridge)(?:\/|$)/);
+  const match = path.match(/\/(webtoon|songs|mv|stories|games|rainbow-bridge|links)(?:\/|$)/);
   return match ? match[1] : "";
 }

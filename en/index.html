@@ -7,6 +7,7 @@
     <meta name="description" content="Yoon Molly, a Shetland Sheepdog. Molly's stories, songs, music videos, and webtoon in one place." />
     <meta name="theme-color" content="#f6efe3" />
     <meta name="robots" content="index,follow" />
+    <meta name="naver-site-verification" content="aa64dc50ea662d3cfcf9b19bd6938a2123dafd70" />
     <link rel="canonical" href="https://yoonmolly.com/en/" />
     <link rel="alternate" hreflang="ko" href="https://yoonmolly.com/" />
     <link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/" />
@@ -131,20 +132,35 @@
         <a href="../en/stories/" data-nav="stories" data-i18n="navStories">Stories</a>
         <a href="../en/games/" data-nav="games" data-i18n="navGames">Games</a>
         <a href="../en/rainbow-bridge/" data-nav="rainbow" data-i18n="navRainbow">Rainbow Bridge</a>
+        <a href="../en/links/" data-nav="links" data-i18n="navLinks">Channels</a>
       </nav>
     </header>
 
     <main id="main">
       <section class="hero wrap">
         <figure class="hero-photo">
-          <img
-            src="../assets/gallery/gallery_04.jpg?v=eyes-20261230"
-            alt="Molly looking at the camera with bright, clear eyes"
-            data-hero-image
-            width="1200"
-            height="1600"
-            fetchpriority="high"
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcset="../assets/hero/molly-hero-720.avif?v=hero-20261231 720w, ../assets/hero/molly-hero-1080.avif?v=hero-20261231 1080w, ../assets/hero/molly-hero-1440.avif?v=hero-20261231 1440w"
+              sizes="(max-width: 719px) calc(100vw - 48px), 512px"
+            />
+            <source
+              type="image/webp"
+              srcset="../assets/hero/molly-hero-720.webp?v=hero-20261231 720w, ../assets/hero/molly-hero-1080.webp?v=hero-20261231 1080w, ../assets/hero/molly-hero-1440.webp?v=hero-20261231 1440w"
+              sizes="(max-width: 719px) calc(100vw - 48px), 512px"
+            />
+            <img
+              src="../assets/hero/molly-hero-1440.jpg?v=hero-20261231"
+              srcset="../assets/hero/molly-hero-720.jpg?v=hero-20261231 720w, ../assets/hero/molly-hero-1080.jpg?v=hero-20261231 1080w, ../assets/hero/molly-hero-1440.jpg?v=hero-20261231 1440w"
+              sizes="(max-width: 719px) calc(100vw - 48px), 512px"
+              alt="Molly smiling at the camera"
+              data-hero-image
+              width="1440"
+              height="1800"
+              fetchpriority="high"
+            />
+          </picture>
         </figure>
         <div class="hero-copy">
           <h1 data-i18n="heroTitle">Yoon! Molly</h1>
@@ -153,6 +169,10 @@
             <a class="play-btn" href="../en/songs/" data-i18n="listenSongs">Listen to songs</a>
             <a class="play-btn secondary" href="../en/stories/" data-i18n="readStories">Read stories</a>
           </div>
+          <a class="follow-strip" href="../en/links/">
+            <strong data-i18n="followMolly">Follow Molly</strong>
+            <span data-i18n="followMollyLead">Instagram, YouTube, and Brunch</span>
+          </a>
         </div>
       </section>
 
@@ -257,6 +277,7 @@
     <footer class="site-footer">
       <div class="wrap">
         <p class="footer-copy" data-i18n="footerCopy">© Yoon! Molly</p>
+        <p class="footer-follow"><a href="../en/links/" data-i18n="followMolly">Follow Molly</a></p>
         <nav class="footer-links" data-i18n-aria="footerChannels" aria-label="All channels">
           <a href="https://brunch.co.kr/@hyy2220" target="_blank" rel="noopener noreferrer">Brunch</a>
           <a href="https://www.youtube.com/channel/UCNMx6rx6-YN7JuBvke1Wibg" target="_blank" rel="noopener noreferrer">견심저격</a>
@@ -279,6 +300,7 @@
       <a href="../en/mv/" data-nav="mv"><span data-i18n="navMv">MV</span></a>
       <a href="../en/games/" data-nav="games"><span data-i18n="navGames">Games</span></a>
       <a href="../en/rainbow-bridge/" data-nav="rainbow"><span data-i18n="navRainbow">Rainbow Bridge</span></a>
+      <a href="../en/links/" data-nav="links"><span data-i18n="navLinks">Channels</span></a>
       <button type="button" class="more-install" data-install-open><span data-i18n="installMenu">Add to Home Screen like an app</span></button>
     </div>
 
