@@ -3,6 +3,7 @@ const SECTION_ALIAS = {
   stories: "brunch",
   instagram: "sns",
   facebook: "sns",
+  channels: "sns",
   game: "games",
 };
 
@@ -22,19 +23,19 @@ function pageLang() {
   return lang === "en" || lang === "ja" ? lang : "ko";
 }
 
-function send(name, params) {
+export function track(name, params = {}) {
   if (!canTrack()) return;
-  window.gtag("event", name, params);
+  window.gtag("event", name, { page_lang: pageLang(), ...params });
 }
 
 function sectionName(el) {
-  if (el.closest(".site-header, .lang, .jump, .skip")) return "nav";
-  if (el.closest("[data-player]")) return "songs";
+  if (el.closest(".site-header, .lang, .jump, .skip, .menu, .bottom-nav")) return "nav";
+  if (el.closest("[data-player], [data-song-player]")) return "songs";
   if (el.closest(".site-footer")) return "footer";
-  const section = el.closest("section");
+  const section = el.closest("section, article, main");
   if (!section) return "page";
   if (section.classList.contains("hero")) return "hero";
-  const id = section.id || "";
+  const id = section.id || section.dataset.page || "";
   if (SECTION_ALIAS[id]) return SECTION_ALIAS[id];
   if (id) return clip(id);
   const heading = section.querySelector("h1, h2");
@@ -42,7 +43,7 @@ function sectionName(el) {
 }
 
 function linkType(el, href) {
-  if (el.closest(".site-header, .lang, .jump, .skip") || el.hasAttribute("data-lang")) return "nav";
+  if (el.closest(".site-header, .lang, .jump, .skip, .menu, .bottom-nav") || el.hasAttribute("data-lang")) return "nav";
   if (!href) return "internal";
   let url;
   try {
@@ -59,7 +60,7 @@ function linkType(el, href) {
   if (host === "tiktok.com" || host.endsWith(".tiktok.com")) return "tiktok";
   if (host === "youtu.be" || host === "youtube.com" || host.endsWith(".youtube.com")) {
     const path = url.pathname;
-    if (host === "youtu.be" || host === "music.youtube.com" || path.startsWith("/watch") || path.startsWith("/playlist") || path.startsWith("/shorts")) {
+    if (host === "youtu.be" || host === "music.youtube.com" || path.startsWith("/watch") || path.startsWith("/playlist") || path.startsWith("/shorts") || path.startsWith("/embed")) {
       return "music";
     }
     return "youtube";
@@ -86,21 +87,19 @@ function onClick(event) {
   if (!el || el.disabled) return;
 
   const href = el.tagName === "A" ? el.href || el.getAttribute("href") || "" : "";
-  send("portal_click", {
+  track("portal_click", {
     link_text: controlText(el),
     link_url: controlUrl(el),
     section: sectionName(el),
     link_type: linkType(el, href),
-    page_lang: pageLang(),
     transport_type: "beacon",
   });
 
   const nextLang = el.dataset?.lang;
   if (nextLang && nextLang !== pageLang()) {
-    send("language_switch", {
+    track("language_switch", {
       from_lang: pageLang(),
       to_lang: clip(nextLang),
-      page_lang: pageLang(),
       transport_type: "beacon",
     });
   }
@@ -108,15 +107,16 @@ function onClick(event) {
 
 function onSongPlay() {
   queueMicrotask(() => {
-    const title = document.querySelector("[data-player-title]")?.textContent || "";
-    send("song_play", {
-      song_title: clip(title),
-      page_lang: pageLang(),
-    });
+    const title =
+      document.querySelector("[data-song-title]")?.textContent ||
+      document.querySelector("[data-player-title]")?.textContent ||
+      "";
+    track("song_play", { song_title: clip(title) });
   });
 }
 
 export function initAnalytics() {
   document.addEventListener("click", onClick, true);
   document.querySelector("[data-player-audio]")?.addEventListener("play", onSongPlay);
+  document.querySelector("[data-song-audio]")?.addEventListener("play", onSongPlay);
 }

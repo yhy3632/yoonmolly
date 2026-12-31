@@ -1,0 +1,181 @@
+import { SITE, LINKS, GALLERY } from "./data.js";
+import { I18N, t } from "./i18n.js";
+import { initAnalytics } from "./analytics.js";
+import { langFromPath, pageHref, sectionFromPath } from "./paths.js";
+import { initStoriesPage } from "./stories-page.js";
+import { initWebtoonPage } from "./webtoon-page.js";
+import { initSongsPage } from "./songs-page.js";
+import { initMvPage } from "./mv-page.js";
+
+const LANGS = SITE.langs;
+
+function isLang(value) {
+  return LANGS.includes(value);
+}
+
+function readQueryLang() {
+  const value = new URLSearchParams(window.location.search).get("lang");
+  return isLang(value) ? value : null;
+}
+
+function readStoredLang() {
+  try {
+    const value = localStorage.getItem(SITE.storageKey);
+    return isLang(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function storeLang(lang) {
+  try {
+    localStorage.setItem(SITE.storageKey, lang);
+  } catch {
+    /* private mode */
+  }
+}
+
+function applyLanguage(lang) {
+  const dict = I18N[lang] || I18N.ko;
+  document.documentElement.lang = lang;
+  if (document.body.dataset.page === "home" || !document.body.dataset.lockTitle) {
+    if (dict.pageTitle && document.body.dataset.page === "home") document.title = dict.pageTitle;
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key] != null) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.dataset.i18nAria;
+    if (dict[key] != null) el.setAttribute("aria-label", dict[key]);
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const key = el.dataset.i18nAlt;
+    if (dict[key] != null) el.setAttribute("alt", dict[key]);
+  });
+  document.querySelectorAll("[data-lang]").forEach((link) => {
+    const section = sectionFromPath();
+    const storyDetail = section === "stories" && /\/stories\/[^/]+/.test(location.pathname);
+    const webtoonEpisode = location.pathname.match(/\/webtoon\/([^/]+)\/?$/);
+    const targetSection = storyDetail && link.dataset.lang !== "ko"
+      ? "stories"
+      : webtoonEpisode
+        ? `webtoon/${webtoonEpisode[1]}`
+        : section;
+    link.href = pageHref(link.dataset.lang, targetSection);
+    if (link.dataset.lang === lang) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  document.querySelectorAll("[data-gallery-alt]").forEach((img) => {
+    const item = GALLERY[Number(img.dataset.galleryAlt)];
+    if (item) img.alt = item.alt[lang] || item.alt.ko;
+  });
+  const gameHome = document.querySelector("[data-game-home]");
+  if (gameHome) gameHome.href = LINKS.games.home[lang] || LINKS.games.home.ko;
+}
+
+function bindLanguage() {
+  document.querySelectorAll("[data-lang]").forEach((link) => {
+    link.addEventListener("click", () => storeLang(link.dataset.lang));
+  });
+}
+
+function gameGalleries() {
+  return [...document.querySelectorAll("[data-game-gallery]")].map((gallery) => {
+    const track = gallery.querySelector(".game-gallery-track");
+    const slides = [...gallery.querySelectorAll(".game-shot")];
+    return { gallery, track, slides };
+  });
+}
+
+function activeGameSlide(track, slides) {
+  const left = track.scrollLeft;
+  let best = 0;
+  let bestDist = Infinity;
+  slides.forEach((slide, index) => {
+    const dist = Math.abs(slide.offsetLeft - track.offsetLeft - left);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = index;
+    }
+  });
+  return best;
+}
+
+function refreshGameGallery(entry) {
+  const lang = document.documentElement.lang || "ko";
+  const { gallery, track, slides } = entry;
+  if (!track || !slides.length) return;
+  const index = activeGameSlide(track, slides);
+  const caption = gallery.querySelector("[data-game-caption]");
+  const key = slides[index]?.dataset.caption;
+  if (caption && key) caption.textContent = t(lang, key);
+  gallery.querySelectorAll("[data-gallery-dot]").forEach((dot, dotIndex) => {
+    dot.setAttribute("aria-current", dotIndex === index ? "true" : "false");
+  });
+}
+
+function scrollGameGallery(entry, index) {
+  const { track, slides } = entry;
+  const slide = slides[Math.max(0, Math.min(index, slides.length - 1))];
+  if (!track || !slide) return;
+  track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: "smooth" });
+}
+
+function initGameGalleries() {
+  gameGalleries().forEach((entry) => {
+    const { gallery, track, slides } = entry;
+    const dots = gallery.querySelector("[data-gallery-dots]");
+    if (!track || !slides.length || !dots) return;
+    dots.replaceChildren();
+    slides.forEach((_slide, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "game-gallery-dot";
+      dot.addEventListener("click", () => scrollGameGallery(entry, index));
+      dots.append(dot);
+    });
+    gallery.querySelector("[data-gallery-prev]")?.addEventListener("click", () => {
+      scrollGameGallery(entry, activeGameSlide(track, slides) - 1);
+    });
+    gallery.querySelector("[data-gallery-next]")?.addEventListener("click", () => {
+      scrollGameGallery(entry, activeGameSlide(track, slides) + 1);
+    });
+    track.addEventListener("scroll", () => refreshGameGallery(entry), { passive: true });
+    refreshGameGallery(entry);
+  });
+}
+
+function boot() {
+  const queryLang = readQueryLang();
+  const pathLang = langFromPath();
+  const section = sectionFromPath();
+  const onKoreanHome = (location.pathname === "/" || location.pathname === "/index.html") && !section;
+
+  if (queryLang && queryLang !== pathLang) {
+    location.replace(pageHref(queryLang, section));
+    return;
+  }
+  if (onKoreanHome && !queryLang) {
+    const stored = readStoredLang();
+    if (stored && stored !== "ko") {
+      location.replace(pageHref(stored));
+      return;
+    }
+  }
+
+  bindLanguage();
+  initAnalytics();
+  applyLanguage(pathLang);
+  storeLang(pathLang);
+
+  const page = document.body.dataset.page;
+  if (page === "stories" || page === "story") initStoriesPage();
+  if (page === "webtoon" || page === "webtoon-episode") initWebtoonPage();
+  if (page === "songs") initSongsPage();
+  if (page === "mv") initMvPage();
+  if (page === "games") initGameGalleries();
+}
+
+boot();

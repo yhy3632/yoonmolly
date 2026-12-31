@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>윤몰리 노래 | 셸티 몰리</title>
+    <meta name="description" content="듣고 싶은 곡을 고르고, 이어서 또는 섞어서 들을 수 있습니다." />
+    <meta name="theme-color" content="#f6efe3" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://yoonmolly.com/songs/" />
+    <link rel="alternate" hreflang="ko" href="https://yoonmolly.com/songs/" />
+    <link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/songs/" />
+    <link rel="alternate" hreflang="ja" href="https://yoonmolly.com/ja/songs/" />
+    <link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/songs/" />
+    <link rel="icon" href="../assets/favicon.jpg?v=eyes-20261230" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=eyes-20261230" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <!-- Google tag (gtag.js) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      if (location.hostname === 'yoonmolly.com' || location.hostname === 'www.yoonmolly.com') {
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q2N3G3F36R';
+        document.head.appendChild(ga);
+        gtag('js', new Date());
+        gtag('config', 'G-Q2N3G3F36R');
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="윤몰리" />
+    <meta property="og:url" content="https://yoonmolly.com/songs/" />
+    <meta property="og:title" content="윤몰리 노래 | 셸티 몰리" />
+    <meta property="og:description" content="듣고 싶은 곡을 고르고, 이어서 또는 섞어서 들을 수 있습니다." />
+    <meta property="og:image" content="https://yoonmolly.com/og.jpg" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="윤몰리 노래 | 셸티 몰리" />
+    <meta name="twitter:description" content="듣고 싶은 곡을 고르고, 이어서 또는 섞어서 들을 수 있습니다." />
+    <meta name="twitter:image" content="https://yoonmolly.com/og.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "윤몰리 노래 | 셸티 몰리",
+  "url": "https://yoonmolly.com/songs/",
+  "inLanguage": "ko",
+  "description": "듣고 싶은 곡을 고르고, 이어서 또는 섞어서 들을 수 있습니다."
+}
+    </script>
+  </head>
+  <body data-page="songs">
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../">
+          <img src="../assets/favicon.jpg?v=eyes-20261230" alt="" width="40" height="40" />
+          <span class="brand-text">
+            <strong>윤! 몰리</strong>
+            <span>Yoon! Molly</span>
+          </span>
+        </a>
+        <nav class="lang" aria-label="언어">
+          <a href="../songs/" data-lang="ko" aria-current="page" hreflang="ko" lang="ko">한국어</a>
+          <a href="../en/songs/" data-lang="en" hreflang="en" lang="en">EN</a>
+          <a href="../ja/songs/" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+        </nav>
+      </div>
+      <nav class="menu wrap" aria-label="메뉴">
+        <a href="../" data-nav="home">홈</a>
+        <a href="../webtoon/" data-nav="webtoon">웹툰</a>
+        <a href="../songs/" data-nav="songs" aria-current="page">노래</a>
+        <a href="../mv/" data-nav="mv">뮤비</a>
+        <a href="../stories/" data-nav="stories">이야기</a>
+        <a href="../games/" data-nav="games">게임</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="page-main wrap">
+          <h1>노래</h1>
+          <p class="lead">듣고 싶은 곡을 고르고, 이어서 또는 섞어서 들을 수 있습니다.</p>
+          <div class="toolbar">
+            <button type="button" class="play-btn" data-play-selected>선택한 곡 재생</button>
+            <button type="button" class="play-btn secondary" data-song-order aria-pressed="true">순서대로</button>
+            <button type="button" class="play-btn secondary" data-song-shuffle aria-pressed="false">셔플</button>
+            <button type="button" class="play-btn secondary" data-song-repeat="all">전체 반복</button>
+            <button type="button" class="play-btn secondary" data-song-repeat="one">한 곡 반복</button>
+            <button type="button" class="play-btn secondary" data-song-repeat="off">반복 끄기</button>
+          </div>
+          <div class="song-list" data-song-list></div>
+          <h2>가사</h2>
+          <p data-song-lyrics>이 곡의 가사는 아직 올라오지 않았습니다.</p>
+        </section>
+        <div class="song-dock" data-song-player>
+          <audio data-song-audio preload="none"></audio>
+          <div class="song-dock-row">
+            <button type="button" class="player-btn" data-song-prev aria-label="이전 곡">⏮</button>
+            <button type="button" class="player-btn player-play" data-song-play aria-label="재생">▶</button>
+            <button type="button" class="player-btn" data-song-next aria-label="다음 곡">⏭</button>
+            <strong data-song-title></strong>
+          </div>
+          <input data-song-progress type="range" min="0" max="1" step="0.001" value="0" />
+        </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-copy">© Yoon! Molly</p>
+      </div>
+    </footer>
+    <nav class="bottom-nav" aria-label="메뉴">
+      <a href="../" data-nav="home">홈</a>
+      <a href="../webtoon/" data-nav="webtoon">웹툰</a>
+      <a href="../songs/" data-nav="songs" aria-current="page">노래</a>
+      <a href="../mv/" data-nav="mv">뮤비</a>
+      <a href="../stories/" data-nav="stories">이야기</a>
+      <a href="../games/" data-nav="games">게임</a>
+    </nav>
+    <script type="module" src="../js/site.js"></script>
+  </body>
+</html>

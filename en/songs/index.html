@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yoon Molly songs | Shetland Sheepdog</title>
+    <meta name="description" content="Choose songs, then play them in order or shuffled." />
+    <meta name="theme-color" content="#f6efe3" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://yoonmolly.com/en/songs/" />
+    <link rel="alternate" hreflang="ko" href="https://yoonmolly.com/songs/" />
+    <link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/songs/" />
+    <link rel="alternate" hreflang="ja" href="https://yoonmolly.com/ja/songs/" />
+    <link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/songs/" />
+    <link rel="icon" href="../../assets/favicon.jpg?v=eyes-20261230" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=eyes-20261230" />
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <!-- Google tag (gtag.js) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      if (location.hostname === 'yoonmolly.com' || location.hostname === 'www.yoonmolly.com') {
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q2N3G3F36R';
+        document.head.appendChild(ga);
+        gtag('js', new Date());
+        gtag('config', 'G-Q2N3G3F36R');
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yoon Molly" />
+    <meta property="og:url" content="https://yoonmolly.com/en/songs/" />
+    <meta property="og:title" content="Yoon Molly songs | Shetland Sheepdog" />
+    <meta property="og:description" content="Choose songs, then play them in order or shuffled." />
+    <meta property="og:image" content="https://yoonmolly.com/og.jpg" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Yoon Molly songs | Shetland Sheepdog" />
+    <meta name="twitter:description" content="Choose songs, then play them in order or shuffled." />
+    <meta name="twitter:image" content="https://yoonmolly.com/og.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Yoon Molly songs | Shetland Sheepdog",
+  "url": "https://yoonmolly.com/en/songs/",
+  "inLanguage": "en",
+  "description": "Choose songs, then play them in order or shuffled."
+}
+    </script>
+  </head>
+  <body data-page="songs">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../../en/">
+          <img src="../../assets/favicon.jpg?v=eyes-20261230" alt="" width="40" height="40" />
+          <span class="brand-text">
+            <strong>Yoon! Molly</strong>
+            <span>윤! 몰리</span>
+          </span>
+        </a>
+        <nav class="lang" aria-label="Language">
+          <a href="../../songs/" data-lang="ko" hreflang="ko" lang="ko">한국어</a>
+          <a href="../../en/songs/" data-lang="en" aria-current="page" hreflang="en" lang="en">EN</a>
+          <a href="../../ja/songs/" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+        </nav>
+      </div>
+      <nav class="menu wrap" aria-label="Menu">
+        <a href="../../en/" data-nav="home">Home</a>
+        <a href="../../en/webtoon/" data-nav="webtoon">Webtoon</a>
+        <a href="../../en/songs/" data-nav="songs" aria-current="page">Songs</a>
+        <a href="../../en/mv/" data-nav="mv">MV</a>
+        <a href="../../en/stories/" data-nav="stories">Stories</a>
+        <a href="../../en/games/" data-nav="games">Games</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="page-main wrap">
+          <h1>Songs</h1>
+          <p class="lead">Choose songs, then play them in order or shuffled.</p>
+          <div class="toolbar">
+            <button type="button" class="play-btn" data-play-selected>Play selected</button>
+            <button type="button" class="play-btn secondary" data-song-order aria-pressed="true">In order</button>
+            <button type="button" class="play-btn secondary" data-song-shuffle aria-pressed="false">Shuffle</button>
+            <button type="button" class="play-btn secondary" data-song-repeat="all">Repeat all</button>
+            <button type="button" class="play-btn secondary" data-song-repeat="one">Repeat one</button>
+            <button type="button" class="play-btn secondary" data-song-repeat="off">Repeat off</button>
+          </div>
+          <div class="song-list" data-song-list></div>
+          <h2>Lyrics</h2>
+          <p data-song-lyrics>Lyrics for this song are not posted yet.</p>
+        </section>
+        <div class="song-dock" data-song-player>
+          <audio data-song-audio preload="none"></audio>
+          <div class="song-dock-row">
+            <button type="button" class="player-btn" data-song-prev aria-label="Previous song">⏮</button>
+            <button type="button" class="player-btn player-play" data-song-play aria-label="Play">▶</button>
+            <button type="button" class="player-btn" data-song-next aria-label="Next song">⏭</button>
+            <strong data-song-title></strong>
+          </div>
+          <input data-song-progress type="range" min="0" max="1" step="0.001" value="0" />
+        </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-copy">© Yoon! Molly</p>
+      </div>
+    </footer>
+    <nav class="bottom-nav" aria-label="Menu">
+      <a href="../../en/" data-nav="home">Home</a>
+      <a href="../../en/webtoon/" data-nav="webtoon">Webtoon</a>
+      <a href="../../en/songs/" data-nav="songs" aria-current="page">Songs</a>
+      <a href="../../en/mv/" data-nav="mv">MV</a>
+      <a href="../../en/stories/" data-nav="stories">Stories</a>
+      <a href="../../en/games/" data-nav="games">Games</a>
+    </nav>
+    <script type="module" src="../../js/site.js"></script>
+  </body>
+</html>

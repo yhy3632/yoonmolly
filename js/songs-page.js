@@ -1,0 +1,190 @@
+import { PLAYLIST, START_TRACK_BY_LANG, availablePlaylist } from "./data.js";
+import { t } from "./i18n.js";
+import { track } from "./analytics.js";
+import { fromRoot } from "./paths.js";
+
+const MODE_KEY = "yoon-molly-song-mode";
+
+function lang() {
+  const value = document.documentElement.lang;
+  return value === "en" || value === "ja" ? value : "ko";
+}
+
+function orderedTracks() {
+  const list = availablePlaylist();
+  const preferred = lang();
+  return [...list].sort((a, b) => {
+    const aScore = a.lang === preferred ? 0 : 1;
+    const bScore = b.lang === preferred ? 0 : 1;
+    if (aScore !== bScore) return aScore - bScore;
+    return PLAYLIST.findIndex((track) => track.id === a.id) - PLAYLIST.findIndex((track) => track.id === b.id);
+  });
+}
+
+function audioSrc(file) {
+  if (file.startsWith("/__cursor/")) return fromRoot(file.slice(1));
+  if (file.startsWith("assets/audio/")) return fromRoot(file);
+  return file;
+}
+
+export function initSongsPage() {
+  const root = document.querySelector("[data-song-player]");
+  if (!root) return;
+  const audio = root.querySelector("[data-song-audio]");
+  const listEl = document.querySelector("[data-song-list]");
+  const titleEl = root.querySelector("[data-song-title]");
+  const playBtn = root.querySelector("[data-song-play]");
+  const progress = root.querySelector("[data-song-progress]");
+  const lyrics = document.querySelector("[data-song-lyrics]");
+  let tracks = orderedTracks();
+  let queue = tracks.map((track) => track.id);
+  let index = Math.max(0, queue.indexOf(START_TRACK_BY_LANG[lang()] || queue[0]));
+  let shuffle = false;
+  let repeat = "all";
+  let selected = new Set(queue);
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(MODE_KEY) || "{}");
+    shuffle = Boolean(saved.shuffle);
+    if (saved.repeat === "one" || saved.repeat === "all" || saved.repeat === "off") repeat = saved.repeat;
+  } catch {
+    /* ignore */
+  }
+
+  function current() {
+    return tracks.find((track) => track.id === queue[index]) || tracks[0];
+  }
+
+  function saveMode() {
+    try {
+      localStorage.setItem(MODE_KEY, JSON.stringify({ shuffle, repeat }));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function paintModes() {
+    document.querySelector("[data-song-shuffle]")?.setAttribute("aria-pressed", shuffle ? "true" : "false");
+    document.querySelectorAll("[data-song-repeat]").forEach((button) => {
+      button.setAttribute("aria-pressed", button.dataset.songRepeat === repeat ? "true" : "false");
+    });
+    document.querySelector("[data-song-order]")?.setAttribute("aria-pressed", shuffle ? "false" : "true");
+  }
+
+  function renderList() {
+    listEl.replaceChildren();
+    tracks.forEach((track) => {
+      const row = document.createElement("label");
+      row.className = "song-row";
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = selected.has(track.id);
+      box.dataset.songId = track.id;
+      box.addEventListener("change", () => {
+        if (box.checked) selected.add(track.id);
+        else selected.delete(track.id);
+      });
+      const name = document.createElement("span");
+      name.textContent = track.title[lang()] || track.title.ko;
+      const note = document.createElement("span");
+      note.className = "song-lang";
+      note.textContent = track.lang.toUpperCase();
+      row.append(box, name, note);
+      listEl.append(row);
+    });
+  }
+
+  function showTrack(track, { autoplay = false } = {}) {
+    if (!track) return;
+    audio.src = audioSrc(track.file);
+    titleEl.textContent = track.title[lang()] || track.title.ko;
+    if (lyrics) lyrics.textContent = track.lyrics?.[lang()] || track.lyrics?.ko || t(lang(), "lyricsMissing");
+    if (autoplay) audio.play().catch(() => {});
+    playBtn.textContent = audio.paused ? "▶" : "❚❚";
+  }
+
+  function rebuildQueue(startId) {
+    const chosen = tracks.filter((track) => selected.has(track.id));
+    const source = chosen.length ? chosen : tracks;
+    queue = source.map((track) => track.id);
+    if (shuffle) {
+      for (let i = queue.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [queue[i], queue[j]] = [queue[j], queue[i]];
+      }
+    }
+    index = Math.max(0, queue.indexOf(startId || queue[0]));
+  }
+
+  function playSelected() {
+    rebuildQueue([...selected][0] || current()?.id);
+    showTrack(current(), { autoplay: true });
+  }
+
+  function step(delta) {
+    if (!queue.length) return;
+    index = (index + delta + queue.length) % queue.length;
+    showTrack(current(), { autoplay: true });
+  }
+
+  renderList();
+  rebuildQueue(START_TRACK_BY_LANG[lang()]);
+  showTrack(current());
+  paintModes();
+
+  playBtn.addEventListener("click", () => {
+    if (audio.paused) audio.play().catch(() => {});
+    else audio.pause();
+  });
+  root.querySelector("[data-song-prev]")?.addEventListener("click", () => step(-1));
+  root.querySelector("[data-song-next]")?.addEventListener("click", () => step(1));
+  document.querySelector("[data-play-selected]")?.addEventListener("click", playSelected);
+  document.querySelector("[data-song-shuffle]")?.addEventListener("click", () => {
+    shuffle = true;
+    saveMode();
+    paintModes();
+    rebuildQueue(current()?.id);
+    track("song_shuffle", { song_title: titleEl.textContent || "" });
+  });
+  document.querySelector("[data-song-order]")?.addEventListener("click", () => {
+    shuffle = false;
+    saveMode();
+    paintModes();
+    rebuildQueue(current()?.id);
+  });
+  document.querySelectorAll("[data-song-repeat]").forEach((button) => {
+    button.addEventListener("click", () => {
+      repeat = button.dataset.songRepeat;
+      saveMode();
+      paintModes();
+      track("song_repeat", { repeat_mode: repeat });
+    });
+  });
+
+  audio.addEventListener("play", () => {
+    playBtn.textContent = "❚❚";
+  });
+  audio.addEventListener("pause", () => {
+    playBtn.textContent = "▶";
+  });
+  audio.addEventListener("timeupdate", () => {
+    if (!progress || !audio.duration) return;
+    progress.value = String(audio.currentTime / audio.duration);
+  });
+  progress?.addEventListener("input", () => {
+    if (!audio.duration) return;
+    audio.currentTime = Number(progress.value) * audio.duration;
+  });
+  audio.addEventListener("ended", () => {
+    if (repeat === "one") {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+      return;
+    }
+    if (index >= queue.length - 1 && repeat === "off") {
+      audio.pause();
+      return;
+    }
+    step(1);
+  });
+}

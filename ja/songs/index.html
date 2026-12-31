@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ユンモリーの歌 | シェルティ</title>
+    <meta name="description" content="聴きたい曲を選び、順番またはシャッフルで再生できます。" />
+    <meta name="theme-color" content="#f6efe3" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://yoonmolly.com/ja/songs/" />
+    <link rel="alternate" hreflang="ko" href="https://yoonmolly.com/songs/" />
+    <link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/songs/" />
+    <link rel="alternate" hreflang="ja" href="https://yoonmolly.com/ja/songs/" />
+    <link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/songs/" />
+    <link rel="icon" href="../../assets/favicon.jpg?v=eyes-20261230" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=eyes-20261230" />
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <!-- Google tag (gtag.js) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      if (location.hostname === 'yoonmolly.com' || location.hostname === 'www.yoonmolly.com') {
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q2N3G3F36R';
+        document.head.appendChild(ga);
+        gtag('js', new Date());
+        gtag('config', 'G-Q2N3G3F36R');
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ユンモリー" />
+    <meta property="og:url" content="https://yoonmolly.com/ja/songs/" />
+    <meta property="og:title" content="ユンモリーの歌 | シェルティ" />
+    <meta property="og:description" content="聴きたい曲を選び、順番またはシャッフルで再生できます。" />
+    <meta property="og:image" content="https://yoonmolly.com/og.jpg" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ユンモリーの歌 | シェルティ" />
+    <meta name="twitter:description" content="聴きたい曲を選び、順番またはシャッフルで再生できます。" />
+    <meta name="twitter:image" content="https://yoonmolly.com/og.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "ユンモリーの歌 | シェルティ",
+  "url": "https://yoonmolly.com/ja/songs/",
+  "inLanguage": "ja",
+  "description": "聴きたい曲を選び、順番またはシャッフルで再生できます。"
+}
+    </script>
+  </head>
+  <body data-page="songs">
+    <a class="skip" href="#main">本文へスキップ</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../../ja/">
+          <img src="../../assets/favicon.jpg?v=eyes-20261230" alt="" width="40" height="40" />
+          <span class="brand-text">
+            <strong>ユン！モリー</strong>
+            <span>Yoon! Molly</span>
+          </span>
+        </a>
+        <nav class="lang" aria-label="言語">
+          <a href="../../songs/" data-lang="ko" hreflang="ko" lang="ko">한국어</a>
+          <a href="../../en/songs/" data-lang="en" hreflang="en" lang="en">EN</a>
+          <a href="../../ja/songs/" data-lang="ja" aria-current="page" hreflang="ja" lang="ja">日本語</a>
+        </nav>
+      </div>
+      <nav class="menu wrap" aria-label="メニュー">
+        <a href="../../ja/" data-nav="home">ホーム</a>
+        <a href="../../ja/webtoon/" data-nav="webtoon">ウェブトゥーン</a>
+        <a href="../../ja/songs/" data-nav="songs" aria-current="page">歌</a>
+        <a href="../../ja/mv/" data-nav="mv">MV</a>
+        <a href="../../ja/stories/" data-nav="stories">物語</a>
+        <a href="../../ja/games/" data-nav="games">ゲーム</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="page-main wrap">
+          <h1>歌</h1>
+          <p class="lead">聴きたい曲を選び、順番またはシャッフルで再生できます。</p>
+          <div class="toolbar">
+            <button type="button" class="play-btn" data-play-selected>選んだ曲を再生</button>
+            <button type="button" class="play-btn secondary" data-song-order aria-pressed="true">順番に</button>
+            <button type="button" class="play-btn secondary" data-song-shuffle aria-pressed="false">シャッフル</button>
+            <button type="button" class="play-btn secondary" data-song-repeat="all">全曲リピート</button>
+            <button type="button" class="play-btn secondary" data-song-repeat="one">1曲リピート</button>
+            <button type="button" class="play-btn secondary" data-song-repeat="off">リピートなし</button>
+          </div>
+          <div class="song-list" data-song-list></div>
+          <h2>歌詞</h2>
+          <p data-song-lyrics>この曲の歌詞はまだ掲載していません。</p>
+        </section>
+        <div class="song-dock" data-song-player>
+          <audio data-song-audio preload="none"></audio>
+          <div class="song-dock-row">
+            <button type="button" class="player-btn" data-song-prev aria-label="前の曲">⏮</button>
+            <button type="button" class="player-btn player-play" data-song-play aria-label="再生">▶</button>
+            <button type="button" class="player-btn" data-song-next aria-label="次の曲">⏭</button>
+            <strong data-song-title></strong>
+          </div>
+          <input data-song-progress type="range" min="0" max="1" step="0.001" value="0" />
+        </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-copy">© Yoon! Molly</p>
+      </div>
+    </footer>
+    <nav class="bottom-nav" aria-label="メニュー">
+      <a href="../../ja/" data-nav="home">ホーム</a>
+      <a href="../../ja/webtoon/" data-nav="webtoon">ウェブトゥーン</a>
+      <a href="../../ja/songs/" data-nav="songs" aria-current="page">歌</a>
+      <a href="../../ja/mv/" data-nav="mv">MV</a>
+      <a href="../../ja/stories/" data-nav="stories">物語</a>
+      <a href="../../ja/games/" data-nav="games">ゲーム</a>
+    </nav>
+    <script type="module" src="../../js/site.js"></script>
+  </body>
+</html>

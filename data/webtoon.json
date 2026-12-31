@@ -1,0 +1,3581 @@
+{
+  "series": {
+    "ko": "몰리 웹툰",
+    "en": "Molly webtoon",
+    "ja": "モリーのウェブトゥーン"
+  },
+  "cover": "assets/webtoon/ep01/thumb.webp",
+  "episodes": [
+    {
+      "id": "ep01",
+      "number": 1,
+      "ep": 1,
+      "bonus": false,
+      "date": "2026-10-11",
+      "title": {
+        "ko": "프롤로그",
+        "en": "Prologue",
+        "ja": "プロローグ"
+      },
+      "thumbnail": "assets/webtoon/ep01/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep01/en/01.webp",
+          "assets/webtoon/ep01/en/02.webp",
+          "assets/webtoon/ep01/en/03.webp",
+          "assets/webtoon/ep01/en/04.webp",
+          "assets/webtoon/ep01/en/05.webp",
+          "assets/webtoon/ep01/en/06.webp",
+          "assets/webtoon/ep01/en/07.webp",
+          "assets/webtoon/ep01/en/08.webp",
+          "assets/webtoon/ep01/en/09.webp",
+          "assets/webtoon/ep01/en/10.webp",
+          "assets/webtoon/ep01/en/11.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep01/en/01.webp",
+          "assets/webtoon/ep01/en/02.webp",
+          "assets/webtoon/ep01/en/03.webp",
+          "assets/webtoon/ep01/en/04.webp",
+          "assets/webtoon/ep01/en/05.webp",
+          "assets/webtoon/ep01/en/06.webp",
+          "assets/webtoon/ep01/en/07.webp",
+          "assets/webtoon/ep01/en/08.webp",
+          "assets/webtoon/ep01/en/09.webp",
+          "assets/webtoon/ep01/en/10.webp",
+          "assets/webtoon/ep01/en/11.webp"
+        ],
+        "ja": []
+      },
+      "textLanguages": {
+        "ko": [
+          "ko",
+          "en"
+        ],
+        "en": [
+          "ko",
+          "en"
+        ],
+        "ja": []
+      }
+    },
+    {
+      "id": "ep02",
+      "number": 2,
+      "ep": 2,
+      "bonus": false,
+      "date": "2026-10-12",
+      "title": {
+        "ko": "나의 하루",
+        "en": "My Day",
+        "ja": "わたしの一日"
+      },
+      "thumbnail": "assets/webtoon/ep02/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep02/en/01.webp",
+          "assets/webtoon/ep02/en/02.webp",
+          "assets/webtoon/ep02/en/03.webp",
+          "assets/webtoon/ep02/en/04.webp",
+          "assets/webtoon/ep02/en/05.webp",
+          "assets/webtoon/ep02/en/06.webp",
+          "assets/webtoon/ep02/en/07.webp",
+          "assets/webtoon/ep02/en/08.webp",
+          "assets/webtoon/ep02/en/09.webp",
+          "assets/webtoon/ep02/en/10.webp",
+          "assets/webtoon/ep02/en/11.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep02/en/01.webp",
+          "assets/webtoon/ep02/en/02.webp",
+          "assets/webtoon/ep02/en/03.webp",
+          "assets/webtoon/ep02/en/04.webp",
+          "assets/webtoon/ep02/en/05.webp",
+          "assets/webtoon/ep02/en/06.webp",
+          "assets/webtoon/ep02/en/07.webp",
+          "assets/webtoon/ep02/en/08.webp",
+          "assets/webtoon/ep02/en/09.webp",
+          "assets/webtoon/ep02/en/10.webp",
+          "assets/webtoon/ep02/en/11.webp"
+        ],
+        "ja": []
+      },
+      "textLanguages": {
+        "ko": [
+          "ko",
+          "en"
+        ],
+        "en": [
+          "ko",
+          "en"
+        ],
+        "ja": []
+      }
+    },
+    {
+      "id": "ep03",
+      "number": 3,
+      "ep": 3,
+      "bonus": false,
+      "date": "2026-10-15",
+      "title": {
+        "ko": "나의 이름이 캔디였던 시절",
+        "en": "When My Name Was Candy",
+        "ja": "名前がキャンディだったころ"
+      },
+      "thumbnail": "assets/webtoon/ep03/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep03/en/01.webp",
+          "assets/webtoon/ep03/en/02.webp",
+          "assets/webtoon/ep03/en/03.webp",
+          "assets/webtoon/ep03/en/04.webp",
+          "assets/webtoon/ep03/en/05.webp",
+          "assets/webtoon/ep03/en/06.webp",
+          "assets/webtoon/ep03/en/07.webp",
+          "assets/webtoon/ep03/en/08.webp",
+          "assets/webtoon/ep03/en/09.webp",
+          "assets/webtoon/ep03/en/10.webp",
+          "assets/webtoon/ep03/en/11.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep03/en/01.webp",
+          "assets/webtoon/ep03/en/02.webp",
+          "assets/webtoon/ep03/en/03.webp",
+          "assets/webtoon/ep03/en/04.webp",
+          "assets/webtoon/ep03/en/05.webp",
+          "assets/webtoon/ep03/en/06.webp",
+          "assets/webtoon/ep03/en/07.webp",
+          "assets/webtoon/ep03/en/08.webp",
+          "assets/webtoon/ep03/en/09.webp",
+          "assets/webtoon/ep03/en/10.webp",
+          "assets/webtoon/ep03/en/11.webp"
+        ],
+        "ja": []
+      },
+      "textLanguages": {
+        "ko": [
+          "ko",
+          "en"
+        ],
+        "en": [
+          "ko",
+          "en"
+        ],
+        "ja": []
+      }
+    },
+    {
+      "id": "ep04",
+      "number": 4,
+      "ep": 4,
+      "bonus": false,
+      "date": "2026-10-18",
+      "title": {
+        "ko": "새로운 시작",
+        "en": "A New Beginning",
+        "ja": "新しいはじまり"
+      },
+      "thumbnail": "assets/webtoon/ep04/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep04/ko/01.webp",
+          "assets/webtoon/ep04/ko/02.webp",
+          "assets/webtoon/ep04/ko/03.webp",
+          "assets/webtoon/ep04/ko/04.webp",
+          "assets/webtoon/ep04/ko/05.webp",
+          "assets/webtoon/ep04/ko/06.webp",
+          "assets/webtoon/ep04/ko/07.webp",
+          "assets/webtoon/ep04/ko/08.webp",
+          "assets/webtoon/ep04/ko/09.webp",
+          "assets/webtoon/ep04/ko/10.webp",
+          "assets/webtoon/ep04/ko/11.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep04/en/01.webp",
+          "assets/webtoon/ep04/en/02.webp",
+          "assets/webtoon/ep04/en/03.webp",
+          "assets/webtoon/ep04/en/04.webp",
+          "assets/webtoon/ep04/en/05.webp",
+          "assets/webtoon/ep04/en/06.webp",
+          "assets/webtoon/ep04/en/07.webp",
+          "assets/webtoon/ep04/en/08.webp",
+          "assets/webtoon/ep04/en/09.webp",
+          "assets/webtoon/ep04/en/10.webp",
+          "assets/webtoon/ep04/en/11.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep04/en/01.webp",
+          "assets/webtoon/ep04/en/02.webp",
+          "assets/webtoon/ep04/en/03.webp",
+          "assets/webtoon/ep04/en/04.webp",
+          "assets/webtoon/ep04/en/05.webp",
+          "assets/webtoon/ep04/en/06.webp",
+          "assets/webtoon/ep04/en/07.webp",
+          "assets/webtoon/ep04/en/08.webp",
+          "assets/webtoon/ep04/en/09.webp",
+          "assets/webtoon/ep04/en/10.webp",
+          "assets/webtoon/ep04/en/11.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep05",
+      "number": 5,
+      "ep": 5,
+      "bonus": false,
+      "date": "2026-10-20",
+      "title": {
+        "ko": "무서운 도시생활",
+        "en": "Scary City Life",
+        "ja": "こわい都会ぐらし"
+      },
+      "thumbnail": "assets/webtoon/ep05/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep05/ko/01.webp",
+          "assets/webtoon/ep05/ko/02.webp",
+          "assets/webtoon/ep05/ko/03.webp",
+          "assets/webtoon/ep05/ko/04.webp",
+          "assets/webtoon/ep05/ko/05.webp",
+          "assets/webtoon/ep05/ko/06.webp",
+          "assets/webtoon/ep05/ko/07.webp",
+          "assets/webtoon/ep05/ko/08.webp",
+          "assets/webtoon/ep05/ko/09.webp",
+          "assets/webtoon/ep05/ko/10.webp",
+          "assets/webtoon/ep05/ko/11.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep05/en/01.webp",
+          "assets/webtoon/ep05/en/02.webp",
+          "assets/webtoon/ep05/en/03.webp",
+          "assets/webtoon/ep05/en/04.webp",
+          "assets/webtoon/ep05/en/05.webp",
+          "assets/webtoon/ep05/en/06.webp",
+          "assets/webtoon/ep05/en/07.webp",
+          "assets/webtoon/ep05/en/08.webp",
+          "assets/webtoon/ep05/en/09.webp",
+          "assets/webtoon/ep05/en/10.webp",
+          "assets/webtoon/ep05/en/11.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep05/en/01.webp",
+          "assets/webtoon/ep05/en/02.webp",
+          "assets/webtoon/ep05/en/03.webp",
+          "assets/webtoon/ep05/en/04.webp",
+          "assets/webtoon/ep05/en/05.webp",
+          "assets/webtoon/ep05/en/06.webp",
+          "assets/webtoon/ep05/en/07.webp",
+          "assets/webtoon/ep05/en/08.webp",
+          "assets/webtoon/ep05/en/09.webp",
+          "assets/webtoon/ep05/en/10.webp",
+          "assets/webtoon/ep05/en/11.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep06",
+      "number": 6,
+      "ep": 6,
+      "bonus": false,
+      "date": "2026-10-10",
+      "title": {
+        "ko": "짖을 줄 모르는 아이",
+        "en": "The Girl Who Couldn't Bark",
+        "ja": "ほえられない子"
+      },
+      "thumbnail": "assets/webtoon/ep06/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep06/ko/01.webp",
+          "assets/webtoon/ep06/ko/02.webp",
+          "assets/webtoon/ep06/ko/03.webp",
+          "assets/webtoon/ep06/ko/04.webp",
+          "assets/webtoon/ep06/ko/05.webp",
+          "assets/webtoon/ep06/ko/06.webp",
+          "assets/webtoon/ep06/ko/07.webp",
+          "assets/webtoon/ep06/ko/08.webp",
+          "assets/webtoon/ep06/ko/09.webp",
+          "assets/webtoon/ep06/ko/10.webp",
+          "assets/webtoon/ep06/ko/11.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep06/en/01.webp",
+          "assets/webtoon/ep06/en/02.webp",
+          "assets/webtoon/ep06/en/03.webp",
+          "assets/webtoon/ep06/en/04.webp",
+          "assets/webtoon/ep06/en/05.webp",
+          "assets/webtoon/ep06/en/06.webp",
+          "assets/webtoon/ep06/en/07.webp",
+          "assets/webtoon/ep06/en/08.webp",
+          "assets/webtoon/ep06/en/09.webp",
+          "assets/webtoon/ep06/en/10.webp",
+          "assets/webtoon/ep06/en/11.webp",
+          "assets/webtoon/ep06/en/12.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep06/en/01.webp",
+          "assets/webtoon/ep06/en/02.webp",
+          "assets/webtoon/ep06/en/03.webp",
+          "assets/webtoon/ep06/en/04.webp",
+          "assets/webtoon/ep06/en/05.webp",
+          "assets/webtoon/ep06/en/06.webp",
+          "assets/webtoon/ep06/en/07.webp",
+          "assets/webtoon/ep06/en/08.webp",
+          "assets/webtoon/ep06/en/09.webp",
+          "assets/webtoon/ep06/en/10.webp",
+          "assets/webtoon/ep06/en/11.webp",
+          "assets/webtoon/ep06/en/12.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep07",
+      "number": 7,
+      "ep": 7,
+      "bonus": false,
+      "date": "2026-10-22",
+      "title": {
+        "ko": "반려견 놀이터라는 곳",
+        "en": "A Place Called the Dog Park",
+        "ja": "ドッグランという場所"
+      },
+      "thumbnail": "assets/webtoon/ep07/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep07/ko/01.webp",
+          "assets/webtoon/ep07/ko/02.webp",
+          "assets/webtoon/ep07/ko/03.webp",
+          "assets/webtoon/ep07/ko/04.webp",
+          "assets/webtoon/ep07/ko/05.webp",
+          "assets/webtoon/ep07/ko/06.webp",
+          "assets/webtoon/ep07/ko/07.webp",
+          "assets/webtoon/ep07/ko/08.webp",
+          "assets/webtoon/ep07/ko/09.webp",
+          "assets/webtoon/ep07/ko/10.webp",
+          "assets/webtoon/ep07/ko/11.webp",
+          "assets/webtoon/ep07/ko/12.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep07/en/01.webp",
+          "assets/webtoon/ep07/en/02.webp",
+          "assets/webtoon/ep07/en/03.webp",
+          "assets/webtoon/ep07/en/04.webp",
+          "assets/webtoon/ep07/en/05.webp",
+          "assets/webtoon/ep07/en/06.webp",
+          "assets/webtoon/ep07/en/07.webp",
+          "assets/webtoon/ep07/en/08.webp",
+          "assets/webtoon/ep07/en/09.webp",
+          "assets/webtoon/ep07/en/10.webp",
+          "assets/webtoon/ep07/en/11.webp",
+          "assets/webtoon/ep07/en/12.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep07/en/01.webp",
+          "assets/webtoon/ep07/en/02.webp",
+          "assets/webtoon/ep07/en/03.webp",
+          "assets/webtoon/ep07/en/04.webp",
+          "assets/webtoon/ep07/en/05.webp",
+          "assets/webtoon/ep07/en/06.webp",
+          "assets/webtoon/ep07/en/07.webp",
+          "assets/webtoon/ep07/en/08.webp",
+          "assets/webtoon/ep07/en/09.webp",
+          "assets/webtoon/ep07/en/10.webp",
+          "assets/webtoon/ep07/en/11.webp",
+          "assets/webtoon/ep07/en/12.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep08",
+      "number": 8,
+      "ep": 8,
+      "bonus": false,
+      "date": "2026-10-25",
+      "title": {
+        "ko": "쿠키언니와의 첫 만남",
+        "en": "Meeting Cookie",
+        "ja": "クッキーとの出会い"
+      },
+      "thumbnail": "assets/webtoon/ep08/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep08/ko/01.webp",
+          "assets/webtoon/ep08/ko/02.webp",
+          "assets/webtoon/ep08/ko/03.webp",
+          "assets/webtoon/ep08/ko/04.webp",
+          "assets/webtoon/ep08/ko/05.webp",
+          "assets/webtoon/ep08/ko/06.webp",
+          "assets/webtoon/ep08/ko/07.webp",
+          "assets/webtoon/ep08/ko/08.webp",
+          "assets/webtoon/ep08/ko/09.webp",
+          "assets/webtoon/ep08/ko/10.webp",
+          "assets/webtoon/ep08/ko/11.webp",
+          "assets/webtoon/ep08/ko/12.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep08/en/01.webp",
+          "assets/webtoon/ep08/en/02.webp",
+          "assets/webtoon/ep08/en/03.webp",
+          "assets/webtoon/ep08/en/04.webp",
+          "assets/webtoon/ep08/en/05.webp",
+          "assets/webtoon/ep08/en/06.webp",
+          "assets/webtoon/ep08/en/07.webp",
+          "assets/webtoon/ep08/en/08.webp",
+          "assets/webtoon/ep08/en/09.webp",
+          "assets/webtoon/ep08/en/10.webp",
+          "assets/webtoon/ep08/en/11.webp",
+          "assets/webtoon/ep08/en/12.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep08/en/01.webp",
+          "assets/webtoon/ep08/en/02.webp",
+          "assets/webtoon/ep08/en/03.webp",
+          "assets/webtoon/ep08/en/04.webp",
+          "assets/webtoon/ep08/en/05.webp",
+          "assets/webtoon/ep08/en/06.webp",
+          "assets/webtoon/ep08/en/07.webp",
+          "assets/webtoon/ep08/en/08.webp",
+          "assets/webtoon/ep08/en/09.webp",
+          "assets/webtoon/ep08/en/10.webp",
+          "assets/webtoon/ep08/en/11.webp",
+          "assets/webtoon/ep08/en/12.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep09",
+      "number": 9,
+      "ep": 9,
+      "bonus": false,
+      "date": "2026-10-26",
+      "title": {
+        "ko": "나만 남겨진 시간",
+        "en": "Home Alone, Waiting",
+        "ja": "ひとりぼっちの時間"
+      },
+      "thumbnail": "assets/webtoon/ep09/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep09/ko/01.webp",
+          "assets/webtoon/ep09/ko/02.webp",
+          "assets/webtoon/ep09/ko/03.webp",
+          "assets/webtoon/ep09/ko/04.webp",
+          "assets/webtoon/ep09/ko/05.webp",
+          "assets/webtoon/ep09/ko/06.webp",
+          "assets/webtoon/ep09/ko/07.webp",
+          "assets/webtoon/ep09/ko/08.webp",
+          "assets/webtoon/ep09/ko/09.webp",
+          "assets/webtoon/ep09/ko/10.webp",
+          "assets/webtoon/ep09/ko/11.webp",
+          "assets/webtoon/ep09/ko/12.webp",
+          "assets/webtoon/ep09/ko/13.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep09/en/01.webp",
+          "assets/webtoon/ep09/en/02.webp",
+          "assets/webtoon/ep09/en/03.webp",
+          "assets/webtoon/ep09/en/04.webp",
+          "assets/webtoon/ep09/en/05.webp",
+          "assets/webtoon/ep09/en/06.webp",
+          "assets/webtoon/ep09/en/07.webp",
+          "assets/webtoon/ep09/en/08.webp",
+          "assets/webtoon/ep09/en/09.webp",
+          "assets/webtoon/ep09/en/10.webp",
+          "assets/webtoon/ep09/en/11.webp",
+          "assets/webtoon/ep09/en/12.webp",
+          "assets/webtoon/ep09/en/13.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep09/en/01.webp",
+          "assets/webtoon/ep09/en/02.webp",
+          "assets/webtoon/ep09/en/03.webp",
+          "assets/webtoon/ep09/en/04.webp",
+          "assets/webtoon/ep09/en/05.webp",
+          "assets/webtoon/ep09/en/06.webp",
+          "assets/webtoon/ep09/en/07.webp",
+          "assets/webtoon/ep09/en/08.webp",
+          "assets/webtoon/ep09/en/09.webp",
+          "assets/webtoon/ep09/en/10.webp",
+          "assets/webtoon/ep09/en/11.webp",
+          "assets/webtoon/ep09/en/12.webp",
+          "assets/webtoon/ep09/en/13.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep10",
+      "number": 10,
+      "ep": 10,
+      "bonus": false,
+      "date": "2026-10-29",
+      "title": {
+        "ko": "간식은 그냥 주세요",
+        "en": "Just Give Me the Treat!",
+        "ja": "おやつはそのままちょうだい"
+      },
+      "thumbnail": "assets/webtoon/ep10/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep10/ko/01.webp",
+          "assets/webtoon/ep10/ko/02.webp",
+          "assets/webtoon/ep10/ko/03.webp",
+          "assets/webtoon/ep10/ko/04.webp",
+          "assets/webtoon/ep10/ko/05.webp",
+          "assets/webtoon/ep10/ko/06.webp",
+          "assets/webtoon/ep10/ko/07.webp",
+          "assets/webtoon/ep10/ko/08.webp",
+          "assets/webtoon/ep10/ko/09.webp",
+          "assets/webtoon/ep10/ko/10.webp",
+          "assets/webtoon/ep10/ko/11.webp",
+          "assets/webtoon/ep10/ko/12.webp",
+          "assets/webtoon/ep10/ko/13.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep10/en/01.webp",
+          "assets/webtoon/ep10/en/02.webp",
+          "assets/webtoon/ep10/en/03.webp",
+          "assets/webtoon/ep10/en/04.webp",
+          "assets/webtoon/ep10/en/05.webp",
+          "assets/webtoon/ep10/en/06.webp",
+          "assets/webtoon/ep10/en/07.webp",
+          "assets/webtoon/ep10/en/08.webp",
+          "assets/webtoon/ep10/en/09.webp",
+          "assets/webtoon/ep10/en/10.webp",
+          "assets/webtoon/ep10/en/11.webp",
+          "assets/webtoon/ep10/en/12.webp",
+          "assets/webtoon/ep10/en/13.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep10/en/01.webp",
+          "assets/webtoon/ep10/en/02.webp",
+          "assets/webtoon/ep10/en/03.webp",
+          "assets/webtoon/ep10/en/04.webp",
+          "assets/webtoon/ep10/en/05.webp",
+          "assets/webtoon/ep10/en/06.webp",
+          "assets/webtoon/ep10/en/07.webp",
+          "assets/webtoon/ep10/en/08.webp",
+          "assets/webtoon/ep10/en/09.webp",
+          "assets/webtoon/ep10/en/10.webp",
+          "assets/webtoon/ep10/en/11.webp",
+          "assets/webtoon/ep10/en/12.webp",
+          "assets/webtoon/ep10/en/13.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep11",
+      "number": 11,
+      "ep": 11,
+      "bonus": false,
+      "date": "2026-10-31",
+      "title": {
+        "ko": "병원은 무서워요",
+        "en": "The Vet Is Scary",
+        "ja": "病院はこわい"
+      },
+      "thumbnail": "assets/webtoon/ep11/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep11/ko/01.webp",
+          "assets/webtoon/ep11/ko/02.webp",
+          "assets/webtoon/ep11/ko/03.webp",
+          "assets/webtoon/ep11/ko/04.webp",
+          "assets/webtoon/ep11/ko/05.webp",
+          "assets/webtoon/ep11/ko/06.webp",
+          "assets/webtoon/ep11/ko/07.webp",
+          "assets/webtoon/ep11/ko/08.webp",
+          "assets/webtoon/ep11/ko/09.webp",
+          "assets/webtoon/ep11/ko/10.webp",
+          "assets/webtoon/ep11/ko/11.webp",
+          "assets/webtoon/ep11/ko/12.webp",
+          "assets/webtoon/ep11/ko/13.webp",
+          "assets/webtoon/ep11/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep11/en/01.webp",
+          "assets/webtoon/ep11/en/02.webp",
+          "assets/webtoon/ep11/en/03.webp",
+          "assets/webtoon/ep11/en/04.webp",
+          "assets/webtoon/ep11/en/05.webp",
+          "assets/webtoon/ep11/en/06.webp",
+          "assets/webtoon/ep11/en/07.webp",
+          "assets/webtoon/ep11/en/08.webp",
+          "assets/webtoon/ep11/en/09.webp",
+          "assets/webtoon/ep11/en/10.webp",
+          "assets/webtoon/ep11/en/11.webp",
+          "assets/webtoon/ep11/en/12.webp",
+          "assets/webtoon/ep11/en/13.webp",
+          "assets/webtoon/ep11/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep11/en/01.webp",
+          "assets/webtoon/ep11/en/02.webp",
+          "assets/webtoon/ep11/en/03.webp",
+          "assets/webtoon/ep11/en/04.webp",
+          "assets/webtoon/ep11/en/05.webp",
+          "assets/webtoon/ep11/en/06.webp",
+          "assets/webtoon/ep11/en/07.webp",
+          "assets/webtoon/ep11/en/08.webp",
+          "assets/webtoon/ep11/en/09.webp",
+          "assets/webtoon/ep11/en/10.webp",
+          "assets/webtoon/ep11/en/11.webp",
+          "assets/webtoon/ep11/en/12.webp",
+          "assets/webtoon/ep11/en/13.webp",
+          "assets/webtoon/ep11/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep12",
+      "number": 12,
+      "ep": 12,
+      "bonus": false,
+      "date": "2026-11-01",
+      "title": {
+        "ko": "브이, 코, 손, 빵야!",
+        "en": "V, Nose, Paw, Bang!",
+        "ja": "ブイ、鼻、お手、バーン！"
+      },
+      "thumbnail": "assets/webtoon/ep12/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep12/ko/01.webp",
+          "assets/webtoon/ep12/ko/02.webp",
+          "assets/webtoon/ep12/ko/03.webp",
+          "assets/webtoon/ep12/ko/04.webp",
+          "assets/webtoon/ep12/ko/05.webp",
+          "assets/webtoon/ep12/ko/06.webp",
+          "assets/webtoon/ep12/ko/07.webp",
+          "assets/webtoon/ep12/ko/08.webp",
+          "assets/webtoon/ep12/ko/09.webp",
+          "assets/webtoon/ep12/ko/10.webp",
+          "assets/webtoon/ep12/ko/11.webp",
+          "assets/webtoon/ep12/ko/12.webp",
+          "assets/webtoon/ep12/ko/13.webp",
+          "assets/webtoon/ep12/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep12/en/01.webp",
+          "assets/webtoon/ep12/en/02.webp",
+          "assets/webtoon/ep12/en/03.webp",
+          "assets/webtoon/ep12/en/04.webp",
+          "assets/webtoon/ep12/en/05.webp",
+          "assets/webtoon/ep12/en/06.webp",
+          "assets/webtoon/ep12/en/07.webp",
+          "assets/webtoon/ep12/en/08.webp",
+          "assets/webtoon/ep12/en/09.webp",
+          "assets/webtoon/ep12/en/10.webp",
+          "assets/webtoon/ep12/en/11.webp",
+          "assets/webtoon/ep12/en/12.webp",
+          "assets/webtoon/ep12/en/13.webp",
+          "assets/webtoon/ep12/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep12/en/01.webp",
+          "assets/webtoon/ep12/en/02.webp",
+          "assets/webtoon/ep12/en/03.webp",
+          "assets/webtoon/ep12/en/04.webp",
+          "assets/webtoon/ep12/en/05.webp",
+          "assets/webtoon/ep12/en/06.webp",
+          "assets/webtoon/ep12/en/07.webp",
+          "assets/webtoon/ep12/en/08.webp",
+          "assets/webtoon/ep12/en/09.webp",
+          "assets/webtoon/ep12/en/10.webp",
+          "assets/webtoon/ep12/en/11.webp",
+          "assets/webtoon/ep12/en/12.webp",
+          "assets/webtoon/ep12/en/13.webp",
+          "assets/webtoon/ep12/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep13",
+      "number": 13,
+      "ep": 13,
+      "bonus": false,
+      "date": "2026-11-03",
+      "title": {
+        "ko": "친구가 좋은 아이",
+        "en": "A Girl Who Loves Friends",
+        "ja": "友だちが大好きな子"
+      },
+      "thumbnail": "assets/webtoon/ep13/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep13/ko/01.webp",
+          "assets/webtoon/ep13/ko/02.webp",
+          "assets/webtoon/ep13/ko/03.webp",
+          "assets/webtoon/ep13/ko/04.webp",
+          "assets/webtoon/ep13/ko/05.webp",
+          "assets/webtoon/ep13/ko/06.webp",
+          "assets/webtoon/ep13/ko/07.webp",
+          "assets/webtoon/ep13/ko/08.webp",
+          "assets/webtoon/ep13/ko/09.webp",
+          "assets/webtoon/ep13/ko/10.webp",
+          "assets/webtoon/ep13/ko/11.webp",
+          "assets/webtoon/ep13/ko/12.webp",
+          "assets/webtoon/ep13/ko/13.webp",
+          "assets/webtoon/ep13/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep13/en/01.webp",
+          "assets/webtoon/ep13/en/02.webp",
+          "assets/webtoon/ep13/en/03.webp",
+          "assets/webtoon/ep13/en/04.webp",
+          "assets/webtoon/ep13/en/05.webp",
+          "assets/webtoon/ep13/en/06.webp",
+          "assets/webtoon/ep13/en/07.webp",
+          "assets/webtoon/ep13/en/08.webp",
+          "assets/webtoon/ep13/en/09.webp",
+          "assets/webtoon/ep13/en/10.webp",
+          "assets/webtoon/ep13/en/11.webp",
+          "assets/webtoon/ep13/en/12.webp",
+          "assets/webtoon/ep13/en/13.webp",
+          "assets/webtoon/ep13/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep13/en/01.webp",
+          "assets/webtoon/ep13/en/02.webp",
+          "assets/webtoon/ep13/en/03.webp",
+          "assets/webtoon/ep13/en/04.webp",
+          "assets/webtoon/ep13/en/05.webp",
+          "assets/webtoon/ep13/en/06.webp",
+          "assets/webtoon/ep13/en/07.webp",
+          "assets/webtoon/ep13/en/08.webp",
+          "assets/webtoon/ep13/en/09.webp",
+          "assets/webtoon/ep13/en/10.webp",
+          "assets/webtoon/ep13/en/11.webp",
+          "assets/webtoon/ep13/en/12.webp",
+          "assets/webtoon/ep13/en/13.webp",
+          "assets/webtoon/ep13/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep14",
+      "number": 14,
+      "ep": 14,
+      "bonus": false,
+      "date": "2026-11-04",
+      "title": {
+        "ko": "보더콜리 보리오빠",
+        "en": "Bori, My Border Collie Big Bro",
+        "ja": "ボリお兄ちゃん"
+      },
+      "thumbnail": "assets/webtoon/ep14/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep14/ko/01.webp",
+          "assets/webtoon/ep14/ko/02.webp",
+          "assets/webtoon/ep14/ko/03.webp",
+          "assets/webtoon/ep14/ko/04.webp",
+          "assets/webtoon/ep14/ko/05.webp",
+          "assets/webtoon/ep14/ko/06.webp",
+          "assets/webtoon/ep14/ko/07.webp",
+          "assets/webtoon/ep14/ko/08.webp",
+          "assets/webtoon/ep14/ko/09.webp",
+          "assets/webtoon/ep14/ko/10.webp",
+          "assets/webtoon/ep14/ko/11.webp",
+          "assets/webtoon/ep14/ko/12.webp",
+          "assets/webtoon/ep14/ko/13.webp",
+          "assets/webtoon/ep14/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep14/en/01.webp",
+          "assets/webtoon/ep14/en/02.webp",
+          "assets/webtoon/ep14/en/03.webp",
+          "assets/webtoon/ep14/en/04.webp",
+          "assets/webtoon/ep14/en/05.webp",
+          "assets/webtoon/ep14/en/06.webp",
+          "assets/webtoon/ep14/en/07.webp",
+          "assets/webtoon/ep14/en/08.webp",
+          "assets/webtoon/ep14/en/09.webp",
+          "assets/webtoon/ep14/en/10.webp",
+          "assets/webtoon/ep14/en/11.webp",
+          "assets/webtoon/ep14/en/12.webp",
+          "assets/webtoon/ep14/en/13.webp",
+          "assets/webtoon/ep14/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep14/en/01.webp",
+          "assets/webtoon/ep14/en/02.webp",
+          "assets/webtoon/ep14/en/03.webp",
+          "assets/webtoon/ep14/en/04.webp",
+          "assets/webtoon/ep14/en/05.webp",
+          "assets/webtoon/ep14/en/06.webp",
+          "assets/webtoon/ep14/en/07.webp",
+          "assets/webtoon/ep14/en/08.webp",
+          "assets/webtoon/ep14/en/09.webp",
+          "assets/webtoon/ep14/en/10.webp",
+          "assets/webtoon/ep14/en/11.webp",
+          "assets/webtoon/ep14/en/12.webp",
+          "assets/webtoon/ep14/en/13.webp",
+          "assets/webtoon/ep14/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep15",
+      "number": 15,
+      "ep": 15,
+      "bonus": false,
+      "date": "2026-11-05",
+      "title": {
+        "ko": "멀미하는 아이",
+        "en": "The Carsick Pup",
+        "ja": "車酔いする子"
+      },
+      "thumbnail": "assets/webtoon/ep15/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep15/ko/01.webp",
+          "assets/webtoon/ep15/ko/02.webp",
+          "assets/webtoon/ep15/ko/03.webp",
+          "assets/webtoon/ep15/ko/04.webp",
+          "assets/webtoon/ep15/ko/05.webp",
+          "assets/webtoon/ep15/ko/06.webp",
+          "assets/webtoon/ep15/ko/07.webp",
+          "assets/webtoon/ep15/ko/08.webp",
+          "assets/webtoon/ep15/ko/09.webp",
+          "assets/webtoon/ep15/ko/10.webp",
+          "assets/webtoon/ep15/ko/11.webp",
+          "assets/webtoon/ep15/ko/12.webp",
+          "assets/webtoon/ep15/ko/13.webp",
+          "assets/webtoon/ep15/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep15/en/01.webp",
+          "assets/webtoon/ep15/en/02.webp",
+          "assets/webtoon/ep15/en/03.webp",
+          "assets/webtoon/ep15/en/04.webp",
+          "assets/webtoon/ep15/en/05.webp",
+          "assets/webtoon/ep15/en/06.webp",
+          "assets/webtoon/ep15/en/07.webp",
+          "assets/webtoon/ep15/en/08.webp",
+          "assets/webtoon/ep15/en/09.webp",
+          "assets/webtoon/ep15/en/10.webp",
+          "assets/webtoon/ep15/en/11.webp",
+          "assets/webtoon/ep15/en/12.webp",
+          "assets/webtoon/ep15/en/13.webp",
+          "assets/webtoon/ep15/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep15/en/01.webp",
+          "assets/webtoon/ep15/en/02.webp",
+          "assets/webtoon/ep15/en/03.webp",
+          "assets/webtoon/ep15/en/04.webp",
+          "assets/webtoon/ep15/en/05.webp",
+          "assets/webtoon/ep15/en/06.webp",
+          "assets/webtoon/ep15/en/07.webp",
+          "assets/webtoon/ep15/en/08.webp",
+          "assets/webtoon/ep15/en/09.webp",
+          "assets/webtoon/ep15/en/10.webp",
+          "assets/webtoon/ep15/en/11.webp",
+          "assets/webtoon/ep15/en/12.webp",
+          "assets/webtoon/ep15/en/13.webp",
+          "assets/webtoon/ep15/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep16",
+      "number": 16,
+      "ep": 16,
+      "bonus": false,
+      "date": "2026-11-07",
+      "title": {
+        "ko": "아빠의 출장",
+        "en": "Dad's Business Trip",
+        "ja": "パパの出張"
+      },
+      "thumbnail": "assets/webtoon/ep16/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep16/ko/01.webp",
+          "assets/webtoon/ep16/ko/02.webp",
+          "assets/webtoon/ep16/ko/03.webp",
+          "assets/webtoon/ep16/ko/04.webp",
+          "assets/webtoon/ep16/ko/05.webp",
+          "assets/webtoon/ep16/ko/06.webp",
+          "assets/webtoon/ep16/ko/07.webp",
+          "assets/webtoon/ep16/ko/08.webp",
+          "assets/webtoon/ep16/ko/09.webp",
+          "assets/webtoon/ep16/ko/10.webp",
+          "assets/webtoon/ep16/ko/11.webp",
+          "assets/webtoon/ep16/ko/12.webp",
+          "assets/webtoon/ep16/ko/13.webp",
+          "assets/webtoon/ep16/ko/14.webp",
+          "assets/webtoon/ep16/ko/15.webp",
+          "assets/webtoon/ep16/ko/16.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep16/en/01.webp",
+          "assets/webtoon/ep16/en/02.webp",
+          "assets/webtoon/ep16/en/03.webp",
+          "assets/webtoon/ep16/en/04.webp",
+          "assets/webtoon/ep16/en/05.webp",
+          "assets/webtoon/ep16/en/06.webp",
+          "assets/webtoon/ep16/en/07.webp",
+          "assets/webtoon/ep16/en/08.webp",
+          "assets/webtoon/ep16/en/09.webp",
+          "assets/webtoon/ep16/en/10.webp",
+          "assets/webtoon/ep16/en/11.webp",
+          "assets/webtoon/ep16/en/12.webp",
+          "assets/webtoon/ep16/en/13.webp",
+          "assets/webtoon/ep16/en/14.webp",
+          "assets/webtoon/ep16/en/15.webp",
+          "assets/webtoon/ep16/en/16.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep16/en/01.webp",
+          "assets/webtoon/ep16/en/02.webp",
+          "assets/webtoon/ep16/en/03.webp",
+          "assets/webtoon/ep16/en/04.webp",
+          "assets/webtoon/ep16/en/05.webp",
+          "assets/webtoon/ep16/en/06.webp",
+          "assets/webtoon/ep16/en/07.webp",
+          "assets/webtoon/ep16/en/08.webp",
+          "assets/webtoon/ep16/en/09.webp",
+          "assets/webtoon/ep16/en/10.webp",
+          "assets/webtoon/ep16/en/11.webp",
+          "assets/webtoon/ep16/en/12.webp",
+          "assets/webtoon/ep16/en/13.webp",
+          "assets/webtoon/ep16/en/14.webp",
+          "assets/webtoon/ep16/en/15.webp",
+          "assets/webtoon/ep16/en/16.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep17",
+      "number": 17,
+      "ep": 17,
+      "bonus": false,
+      "date": "2026-11-08",
+      "title": {
+        "ko": "소심하고 겁 많은 아이",
+        "en": "A Timid, Easily Scared Pup",
+        "ja": "内気でこわがりな子"
+      },
+      "thumbnail": "assets/webtoon/ep17/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep17/ko/01.webp",
+          "assets/webtoon/ep17/ko/02.webp",
+          "assets/webtoon/ep17/ko/03.webp",
+          "assets/webtoon/ep17/ko/04.webp",
+          "assets/webtoon/ep17/ko/05.webp",
+          "assets/webtoon/ep17/ko/06.webp",
+          "assets/webtoon/ep17/ko/07.webp",
+          "assets/webtoon/ep17/ko/08.webp",
+          "assets/webtoon/ep17/ko/09.webp",
+          "assets/webtoon/ep17/ko/10.webp",
+          "assets/webtoon/ep17/ko/11.webp",
+          "assets/webtoon/ep17/ko/12.webp",
+          "assets/webtoon/ep17/ko/13.webp",
+          "assets/webtoon/ep17/ko/14.webp",
+          "assets/webtoon/ep17/ko/15.webp",
+          "assets/webtoon/ep17/ko/16.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep17/en/01.webp",
+          "assets/webtoon/ep17/en/02.webp",
+          "assets/webtoon/ep17/en/03.webp",
+          "assets/webtoon/ep17/en/04.webp",
+          "assets/webtoon/ep17/en/05.webp",
+          "assets/webtoon/ep17/en/06.webp",
+          "assets/webtoon/ep17/en/07.webp",
+          "assets/webtoon/ep17/en/08.webp",
+          "assets/webtoon/ep17/en/09.webp",
+          "assets/webtoon/ep17/en/10.webp",
+          "assets/webtoon/ep17/en/11.webp",
+          "assets/webtoon/ep17/en/12.webp",
+          "assets/webtoon/ep17/en/13.webp",
+          "assets/webtoon/ep17/en/14.webp",
+          "assets/webtoon/ep17/en/15.webp",
+          "assets/webtoon/ep17/en/16.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep17/en/01.webp",
+          "assets/webtoon/ep17/en/02.webp",
+          "assets/webtoon/ep17/en/03.webp",
+          "assets/webtoon/ep17/en/04.webp",
+          "assets/webtoon/ep17/en/05.webp",
+          "assets/webtoon/ep17/en/06.webp",
+          "assets/webtoon/ep17/en/07.webp",
+          "assets/webtoon/ep17/en/08.webp",
+          "assets/webtoon/ep17/en/09.webp",
+          "assets/webtoon/ep17/en/10.webp",
+          "assets/webtoon/ep17/en/11.webp",
+          "assets/webtoon/ep17/en/12.webp",
+          "assets/webtoon/ep17/en/13.webp",
+          "assets/webtoon/ep17/en/14.webp",
+          "assets/webtoon/ep17/en/15.webp",
+          "assets/webtoon/ep17/en/16.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep18",
+      "number": 18,
+      "ep": 18,
+      "bonus": false,
+      "date": "2026-11-09",
+      "title": {
+        "ko": "우리집에 온 쿠키언니",
+        "en": "Cookie Comes to Stay",
+        "ja": "うちに来たクッキーお姉ちゃん"
+      },
+      "thumbnail": "assets/webtoon/ep18/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep18/ko/01.webp",
+          "assets/webtoon/ep18/ko/02.webp",
+          "assets/webtoon/ep18/ko/03.webp",
+          "assets/webtoon/ep18/ko/04.webp",
+          "assets/webtoon/ep18/ko/05.webp",
+          "assets/webtoon/ep18/ko/06.webp",
+          "assets/webtoon/ep18/ko/07.webp",
+          "assets/webtoon/ep18/ko/08.webp",
+          "assets/webtoon/ep18/ko/09.webp",
+          "assets/webtoon/ep18/ko/10.webp",
+          "assets/webtoon/ep18/ko/11.webp",
+          "assets/webtoon/ep18/ko/12.webp",
+          "assets/webtoon/ep18/ko/13.webp",
+          "assets/webtoon/ep18/ko/14.webp",
+          "assets/webtoon/ep18/ko/15.webp",
+          "assets/webtoon/ep18/ko/16.webp",
+          "assets/webtoon/ep18/ko/17.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep18/en/01.webp",
+          "assets/webtoon/ep18/en/02.webp",
+          "assets/webtoon/ep18/en/03.webp",
+          "assets/webtoon/ep18/en/04.webp",
+          "assets/webtoon/ep18/en/05.webp",
+          "assets/webtoon/ep18/en/06.webp",
+          "assets/webtoon/ep18/en/07.webp",
+          "assets/webtoon/ep18/en/08.webp",
+          "assets/webtoon/ep18/en/09.webp",
+          "assets/webtoon/ep18/en/10.webp",
+          "assets/webtoon/ep18/en/11.webp",
+          "assets/webtoon/ep18/en/12.webp",
+          "assets/webtoon/ep18/en/13.webp",
+          "assets/webtoon/ep18/en/14.webp",
+          "assets/webtoon/ep18/en/15.webp",
+          "assets/webtoon/ep18/en/16.webp",
+          "assets/webtoon/ep18/en/17.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep18/en/01.webp",
+          "assets/webtoon/ep18/en/02.webp",
+          "assets/webtoon/ep18/en/03.webp",
+          "assets/webtoon/ep18/en/04.webp",
+          "assets/webtoon/ep18/en/05.webp",
+          "assets/webtoon/ep18/en/06.webp",
+          "assets/webtoon/ep18/en/07.webp",
+          "assets/webtoon/ep18/en/08.webp",
+          "assets/webtoon/ep18/en/09.webp",
+          "assets/webtoon/ep18/en/10.webp",
+          "assets/webtoon/ep18/en/11.webp",
+          "assets/webtoon/ep18/en/12.webp",
+          "assets/webtoon/ep18/en/13.webp",
+          "assets/webtoon/ep18/en/14.webp",
+          "assets/webtoon/ep18/en/15.webp",
+          "assets/webtoon/ep18/en/16.webp",
+          "assets/webtoon/ep18/en/17.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep19",
+      "number": 19,
+      "ep": 19,
+      "bonus": false,
+      "date": "2026-11-10",
+      "title": {
+        "ko": "마카 : 마음으로 낳고 몸으로 키운 아이(1/3)",
+        "en": "Maca: Born of My Heart (1/3)",
+        "ja": "マカ：心で生んで 体で育てた子（1/3）"
+      },
+      "thumbnail": "assets/webtoon/ep19/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep19/ko/01.webp",
+          "assets/webtoon/ep19/ko/02.webp",
+          "assets/webtoon/ep19/ko/03.webp",
+          "assets/webtoon/ep19/ko/04.webp",
+          "assets/webtoon/ep19/ko/05.webp",
+          "assets/webtoon/ep19/ko/06.webp",
+          "assets/webtoon/ep19/ko/07.webp",
+          "assets/webtoon/ep19/ko/08.webp",
+          "assets/webtoon/ep19/ko/09.webp",
+          "assets/webtoon/ep19/ko/10.webp",
+          "assets/webtoon/ep19/ko/11.webp",
+          "assets/webtoon/ep19/ko/12.webp",
+          "assets/webtoon/ep19/ko/13.webp",
+          "assets/webtoon/ep19/ko/14.webp",
+          "assets/webtoon/ep19/ko/15.webp",
+          "assets/webtoon/ep19/ko/16.webp",
+          "assets/webtoon/ep19/ko/17.webp",
+          "assets/webtoon/ep19/ko/18.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep19/en/01.webp",
+          "assets/webtoon/ep19/en/02.webp",
+          "assets/webtoon/ep19/en/03.webp",
+          "assets/webtoon/ep19/en/04.webp",
+          "assets/webtoon/ep19/en/05.webp",
+          "assets/webtoon/ep19/en/06.webp",
+          "assets/webtoon/ep19/en/07.webp",
+          "assets/webtoon/ep19/en/08.webp",
+          "assets/webtoon/ep19/en/09.webp",
+          "assets/webtoon/ep19/en/10.webp",
+          "assets/webtoon/ep19/en/11.webp",
+          "assets/webtoon/ep19/en/12.webp",
+          "assets/webtoon/ep19/en/13.webp",
+          "assets/webtoon/ep19/en/14.webp",
+          "assets/webtoon/ep19/en/15.webp",
+          "assets/webtoon/ep19/en/16.webp",
+          "assets/webtoon/ep19/en/17.webp",
+          "assets/webtoon/ep19/en/18.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep19/en/01.webp",
+          "assets/webtoon/ep19/en/02.webp",
+          "assets/webtoon/ep19/en/03.webp",
+          "assets/webtoon/ep19/en/04.webp",
+          "assets/webtoon/ep19/en/05.webp",
+          "assets/webtoon/ep19/en/06.webp",
+          "assets/webtoon/ep19/en/07.webp",
+          "assets/webtoon/ep19/en/08.webp",
+          "assets/webtoon/ep19/en/09.webp",
+          "assets/webtoon/ep19/en/10.webp",
+          "assets/webtoon/ep19/en/11.webp",
+          "assets/webtoon/ep19/en/12.webp",
+          "assets/webtoon/ep19/en/13.webp",
+          "assets/webtoon/ep19/en/14.webp",
+          "assets/webtoon/ep19/en/15.webp",
+          "assets/webtoon/ep19/en/16.webp",
+          "assets/webtoon/ep19/en/17.webp",
+          "assets/webtoon/ep19/en/18.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep20",
+      "number": 20,
+      "ep": 20,
+      "bonus": false,
+      "date": "2026-11-11",
+      "title": {
+        "ko": "마카 : 마음으로 낳고 몸으로 키운 아이(2/3)",
+        "en": "Maca: Born of My Heart (2/3)",
+        "ja": "マカ：心で生んで 体で育てた子（2/3）"
+      },
+      "thumbnail": "assets/webtoon/ep20/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep20/ko/01.webp",
+          "assets/webtoon/ep20/ko/02.webp",
+          "assets/webtoon/ep20/ko/03.webp",
+          "assets/webtoon/ep20/ko/04.webp",
+          "assets/webtoon/ep20/ko/05.webp",
+          "assets/webtoon/ep20/ko/06.webp",
+          "assets/webtoon/ep20/ko/07.webp",
+          "assets/webtoon/ep20/ko/08.webp",
+          "assets/webtoon/ep20/ko/09.webp",
+          "assets/webtoon/ep20/ko/10.webp",
+          "assets/webtoon/ep20/ko/11.webp",
+          "assets/webtoon/ep20/ko/12.webp",
+          "assets/webtoon/ep20/ko/13.webp",
+          "assets/webtoon/ep20/ko/14.webp",
+          "assets/webtoon/ep20/ko/15.webp",
+          "assets/webtoon/ep20/ko/16.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep20/en/01.webp",
+          "assets/webtoon/ep20/en/02.webp",
+          "assets/webtoon/ep20/en/03.webp",
+          "assets/webtoon/ep20/en/04.webp",
+          "assets/webtoon/ep20/en/05.webp",
+          "assets/webtoon/ep20/en/06.webp",
+          "assets/webtoon/ep20/en/07.webp",
+          "assets/webtoon/ep20/en/08.webp",
+          "assets/webtoon/ep20/en/09.webp",
+          "assets/webtoon/ep20/en/10.webp",
+          "assets/webtoon/ep20/en/11.webp",
+          "assets/webtoon/ep20/en/12.webp",
+          "assets/webtoon/ep20/en/13.webp",
+          "assets/webtoon/ep20/en/14.webp",
+          "assets/webtoon/ep20/en/15.webp",
+          "assets/webtoon/ep20/en/16.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep20/en/01.webp",
+          "assets/webtoon/ep20/en/02.webp",
+          "assets/webtoon/ep20/en/03.webp",
+          "assets/webtoon/ep20/en/04.webp",
+          "assets/webtoon/ep20/en/05.webp",
+          "assets/webtoon/ep20/en/06.webp",
+          "assets/webtoon/ep20/en/07.webp",
+          "assets/webtoon/ep20/en/08.webp",
+          "assets/webtoon/ep20/en/09.webp",
+          "assets/webtoon/ep20/en/10.webp",
+          "assets/webtoon/ep20/en/11.webp",
+          "assets/webtoon/ep20/en/12.webp",
+          "assets/webtoon/ep20/en/13.webp",
+          "assets/webtoon/ep20/en/14.webp",
+          "assets/webtoon/ep20/en/15.webp",
+          "assets/webtoon/ep20/en/16.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep21",
+      "number": 21,
+      "ep": 21,
+      "bonus": false,
+      "date": "2026-11-12",
+      "title": {
+        "ko": "마카 : 마음으로 낳고 몸으로 키운 아이(3/3)",
+        "en": "Maca: Born of My Heart (3/3)",
+        "ja": "マカ：心で生んで 体で育てた子（3/3）"
+      },
+      "thumbnail": "assets/webtoon/ep21/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep21/ko/01.webp",
+          "assets/webtoon/ep21/ko/02.webp",
+          "assets/webtoon/ep21/ko/03.webp",
+          "assets/webtoon/ep21/ko/04.webp",
+          "assets/webtoon/ep21/ko/05.webp",
+          "assets/webtoon/ep21/ko/06.webp",
+          "assets/webtoon/ep21/ko/07.webp",
+          "assets/webtoon/ep21/ko/08.webp",
+          "assets/webtoon/ep21/ko/09.webp",
+          "assets/webtoon/ep21/ko/10.webp",
+          "assets/webtoon/ep21/ko/11.webp",
+          "assets/webtoon/ep21/ko/12.webp",
+          "assets/webtoon/ep21/ko/13.webp",
+          "assets/webtoon/ep21/ko/14.webp",
+          "assets/webtoon/ep21/ko/15.webp",
+          "assets/webtoon/ep21/ko/16.webp",
+          "assets/webtoon/ep21/ko/17.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep21/en/01.webp",
+          "assets/webtoon/ep21/en/02.webp",
+          "assets/webtoon/ep21/en/03.webp",
+          "assets/webtoon/ep21/en/04.webp",
+          "assets/webtoon/ep21/en/05.webp",
+          "assets/webtoon/ep21/en/06.webp",
+          "assets/webtoon/ep21/en/07.webp",
+          "assets/webtoon/ep21/en/08.webp",
+          "assets/webtoon/ep21/en/09.webp",
+          "assets/webtoon/ep21/en/10.webp",
+          "assets/webtoon/ep21/en/11.webp",
+          "assets/webtoon/ep21/en/12.webp",
+          "assets/webtoon/ep21/en/13.webp",
+          "assets/webtoon/ep21/en/14.webp",
+          "assets/webtoon/ep21/en/15.webp",
+          "assets/webtoon/ep21/en/16.webp",
+          "assets/webtoon/ep21/en/17.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep21/en/01.webp",
+          "assets/webtoon/ep21/en/02.webp",
+          "assets/webtoon/ep21/en/03.webp",
+          "assets/webtoon/ep21/en/04.webp",
+          "assets/webtoon/ep21/en/05.webp",
+          "assets/webtoon/ep21/en/06.webp",
+          "assets/webtoon/ep21/en/07.webp",
+          "assets/webtoon/ep21/en/08.webp",
+          "assets/webtoon/ep21/en/09.webp",
+          "assets/webtoon/ep21/en/10.webp",
+          "assets/webtoon/ep21/en/11.webp",
+          "assets/webtoon/ep21/en/12.webp",
+          "assets/webtoon/ep21/en/13.webp",
+          "assets/webtoon/ep21/en/14.webp",
+          "assets/webtoon/ep21/en/15.webp",
+          "assets/webtoon/ep21/en/16.webp",
+          "assets/webtoon/ep21/en/17.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep22",
+      "number": 22,
+      "ep": 22,
+      "bonus": false,
+      "date": "2026-11-13",
+      "title": {
+        "ko": "시원한 나의 침대",
+        "en": "My Cool Little Bed",
+        "ja": "涼しいわたしのベッド"
+      },
+      "thumbnail": "assets/webtoon/ep22/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep22/ko/01.webp",
+          "assets/webtoon/ep22/ko/02.webp",
+          "assets/webtoon/ep22/ko/03.webp",
+          "assets/webtoon/ep22/ko/04.webp",
+          "assets/webtoon/ep22/ko/05.webp",
+          "assets/webtoon/ep22/ko/06.webp",
+          "assets/webtoon/ep22/ko/07.webp",
+          "assets/webtoon/ep22/ko/08.webp",
+          "assets/webtoon/ep22/ko/09.webp",
+          "assets/webtoon/ep22/ko/10.webp",
+          "assets/webtoon/ep22/ko/11.webp",
+          "assets/webtoon/ep22/ko/12.webp",
+          "assets/webtoon/ep22/ko/13.webp",
+          "assets/webtoon/ep22/ko/14.webp",
+          "assets/webtoon/ep22/ko/15.webp",
+          "assets/webtoon/ep22/ko/16.webp",
+          "assets/webtoon/ep22/ko/17.webp",
+          "assets/webtoon/ep22/ko/18.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep22/en/01.webp",
+          "assets/webtoon/ep22/en/02.webp",
+          "assets/webtoon/ep22/en/03.webp",
+          "assets/webtoon/ep22/en/04.webp",
+          "assets/webtoon/ep22/en/05.webp",
+          "assets/webtoon/ep22/en/06.webp",
+          "assets/webtoon/ep22/en/07.webp",
+          "assets/webtoon/ep22/en/08.webp",
+          "assets/webtoon/ep22/en/09.webp",
+          "assets/webtoon/ep22/en/10.webp",
+          "assets/webtoon/ep22/en/11.webp",
+          "assets/webtoon/ep22/en/12.webp",
+          "assets/webtoon/ep22/en/13.webp",
+          "assets/webtoon/ep22/en/14.webp",
+          "assets/webtoon/ep22/en/15.webp",
+          "assets/webtoon/ep22/en/16.webp",
+          "assets/webtoon/ep22/en/17.webp",
+          "assets/webtoon/ep22/en/18.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep22/en/01.webp",
+          "assets/webtoon/ep22/en/02.webp",
+          "assets/webtoon/ep22/en/03.webp",
+          "assets/webtoon/ep22/en/04.webp",
+          "assets/webtoon/ep22/en/05.webp",
+          "assets/webtoon/ep22/en/06.webp",
+          "assets/webtoon/ep22/en/07.webp",
+          "assets/webtoon/ep22/en/08.webp",
+          "assets/webtoon/ep22/en/09.webp",
+          "assets/webtoon/ep22/en/10.webp",
+          "assets/webtoon/ep22/en/11.webp",
+          "assets/webtoon/ep22/en/12.webp",
+          "assets/webtoon/ep22/en/13.webp",
+          "assets/webtoon/ep22/en/14.webp",
+          "assets/webtoon/ep22/en/15.webp",
+          "assets/webtoon/ep22/en/16.webp",
+          "assets/webtoon/ep22/en/17.webp",
+          "assets/webtoon/ep22/en/18.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep23",
+      "number": 23,
+      "ep": 23,
+      "bonus": false,
+      "date": "2026-11-15",
+      "title": {
+        "ko": "아빠의 핸드폰, 인별그램",
+        "en": "Dad’s Phone, Instagram",
+        "ja": "パパのスマホ、インスタ"
+      },
+      "thumbnail": "assets/webtoon/ep23/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep23/ko/01.webp",
+          "assets/webtoon/ep23/ko/02.webp",
+          "assets/webtoon/ep23/ko/03.webp",
+          "assets/webtoon/ep23/ko/04.webp",
+          "assets/webtoon/ep23/ko/05.webp",
+          "assets/webtoon/ep23/ko/06.webp",
+          "assets/webtoon/ep23/ko/07.webp",
+          "assets/webtoon/ep23/ko/08.webp",
+          "assets/webtoon/ep23/ko/09.webp",
+          "assets/webtoon/ep23/ko/10.webp",
+          "assets/webtoon/ep23/ko/11.webp",
+          "assets/webtoon/ep23/ko/12.webp",
+          "assets/webtoon/ep23/ko/13.webp",
+          "assets/webtoon/ep23/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep23/en/01.webp",
+          "assets/webtoon/ep23/en/02.webp",
+          "assets/webtoon/ep23/en/03.webp",
+          "assets/webtoon/ep23/en/04.webp",
+          "assets/webtoon/ep23/en/05.webp",
+          "assets/webtoon/ep23/en/06.webp",
+          "assets/webtoon/ep23/en/07.webp",
+          "assets/webtoon/ep23/en/08.webp",
+          "assets/webtoon/ep23/en/09.webp",
+          "assets/webtoon/ep23/en/10.webp",
+          "assets/webtoon/ep23/en/11.webp",
+          "assets/webtoon/ep23/en/12.webp",
+          "assets/webtoon/ep23/en/13.webp",
+          "assets/webtoon/ep23/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep23/en/01.webp",
+          "assets/webtoon/ep23/en/02.webp",
+          "assets/webtoon/ep23/en/03.webp",
+          "assets/webtoon/ep23/en/04.webp",
+          "assets/webtoon/ep23/en/05.webp",
+          "assets/webtoon/ep23/en/06.webp",
+          "assets/webtoon/ep23/en/07.webp",
+          "assets/webtoon/ep23/en/08.webp",
+          "assets/webtoon/ep23/en/09.webp",
+          "assets/webtoon/ep23/en/10.webp",
+          "assets/webtoon/ep23/en/11.webp",
+          "assets/webtoon/ep23/en/12.webp",
+          "assets/webtoon/ep23/en/13.webp",
+          "assets/webtoon/ep23/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep24",
+      "number": 24,
+      "ep": 24,
+      "bonus": false,
+      "date": "2026-11-17",
+      "title": {
+        "ko": "아빠의 출근, 베란다",
+        "en": "Dad Leaves for Work, Veranda",
+        "ja": "パパの出勤、ベランダ"
+      },
+      "thumbnail": "assets/webtoon/ep24/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep24/ko/01.webp",
+          "assets/webtoon/ep24/ko/02.webp",
+          "assets/webtoon/ep24/ko/03.webp",
+          "assets/webtoon/ep24/ko/04.webp",
+          "assets/webtoon/ep24/ko/05.webp",
+          "assets/webtoon/ep24/ko/06.webp",
+          "assets/webtoon/ep24/ko/07.webp",
+          "assets/webtoon/ep24/ko/08.webp",
+          "assets/webtoon/ep24/ko/09.webp",
+          "assets/webtoon/ep24/ko/10.webp",
+          "assets/webtoon/ep24/ko/11.webp",
+          "assets/webtoon/ep24/ko/12.webp",
+          "assets/webtoon/ep24/ko/13.webp",
+          "assets/webtoon/ep24/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep24/en/01.webp",
+          "assets/webtoon/ep24/en/02.webp",
+          "assets/webtoon/ep24/en/03.webp",
+          "assets/webtoon/ep24/en/04.webp",
+          "assets/webtoon/ep24/en/05.webp",
+          "assets/webtoon/ep24/en/06.webp",
+          "assets/webtoon/ep24/en/07.webp",
+          "assets/webtoon/ep24/en/08.webp",
+          "assets/webtoon/ep24/en/09.webp",
+          "assets/webtoon/ep24/en/10.webp",
+          "assets/webtoon/ep24/en/11.webp",
+          "assets/webtoon/ep24/en/12.webp",
+          "assets/webtoon/ep24/en/13.webp",
+          "assets/webtoon/ep24/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep24/en/01.webp",
+          "assets/webtoon/ep24/en/02.webp",
+          "assets/webtoon/ep24/en/03.webp",
+          "assets/webtoon/ep24/en/04.webp",
+          "assets/webtoon/ep24/en/05.webp",
+          "assets/webtoon/ep24/en/06.webp",
+          "assets/webtoon/ep24/en/07.webp",
+          "assets/webtoon/ep24/en/08.webp",
+          "assets/webtoon/ep24/en/09.webp",
+          "assets/webtoon/ep24/en/10.webp",
+          "assets/webtoon/ep24/en/11.webp",
+          "assets/webtoon/ep24/en/12.webp",
+          "assets/webtoon/ep24/en/13.webp",
+          "assets/webtoon/ep24/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep25",
+      "number": 25,
+      "ep": 25,
+      "bonus": false,
+      "date": "2026-11-18",
+      "title": {
+        "ko": "하늘나라의 제이",
+        "en": "Jay, Up in the Sky",
+        "ja": "空の上のジェイ"
+      },
+      "thumbnail": "assets/webtoon/ep25/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep25/ko/01.webp",
+          "assets/webtoon/ep25/ko/02.webp",
+          "assets/webtoon/ep25/ko/03.webp",
+          "assets/webtoon/ep25/ko/04.webp",
+          "assets/webtoon/ep25/ko/05.webp",
+          "assets/webtoon/ep25/ko/06.webp",
+          "assets/webtoon/ep25/ko/07.webp",
+          "assets/webtoon/ep25/ko/08.webp",
+          "assets/webtoon/ep25/ko/09.webp",
+          "assets/webtoon/ep25/ko/10.webp",
+          "assets/webtoon/ep25/ko/11.webp",
+          "assets/webtoon/ep25/ko/12.webp",
+          "assets/webtoon/ep25/ko/13.webp",
+          "assets/webtoon/ep25/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep25/en/01.webp",
+          "assets/webtoon/ep25/en/02.webp",
+          "assets/webtoon/ep25/en/03.webp",
+          "assets/webtoon/ep25/en/04.webp",
+          "assets/webtoon/ep25/en/05.webp",
+          "assets/webtoon/ep25/en/06.webp",
+          "assets/webtoon/ep25/en/07.webp",
+          "assets/webtoon/ep25/en/08.webp",
+          "assets/webtoon/ep25/en/09.webp",
+          "assets/webtoon/ep25/en/10.webp",
+          "assets/webtoon/ep25/en/11.webp",
+          "assets/webtoon/ep25/en/12.webp",
+          "assets/webtoon/ep25/en/13.webp",
+          "assets/webtoon/ep25/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep25/en/01.webp",
+          "assets/webtoon/ep25/en/02.webp",
+          "assets/webtoon/ep25/en/03.webp",
+          "assets/webtoon/ep25/en/04.webp",
+          "assets/webtoon/ep25/en/05.webp",
+          "assets/webtoon/ep25/en/06.webp",
+          "assets/webtoon/ep25/en/07.webp",
+          "assets/webtoon/ep25/en/08.webp",
+          "assets/webtoon/ep25/en/09.webp",
+          "assets/webtoon/ep25/en/10.webp",
+          "assets/webtoon/ep25/en/11.webp",
+          "assets/webtoon/ep25/en/12.webp",
+          "assets/webtoon/ep25/en/13.webp",
+          "assets/webtoon/ep25/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep26",
+      "number": 26,
+      "ep": 26,
+      "bonus": false,
+      "date": "2026-11-19",
+      "title": {
+        "ko": "멋지다 잘생겼다",
+        "en": "So Handsome, So Beautiful",
+        "ja": "かっこいい、立派だね"
+      },
+      "thumbnail": "assets/webtoon/ep26/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep26/ko/01.webp",
+          "assets/webtoon/ep26/ko/02.webp",
+          "assets/webtoon/ep26/ko/03.webp",
+          "assets/webtoon/ep26/ko/04.webp",
+          "assets/webtoon/ep26/ko/05.webp",
+          "assets/webtoon/ep26/ko/06.webp",
+          "assets/webtoon/ep26/ko/07.webp",
+          "assets/webtoon/ep26/ko/08.webp",
+          "assets/webtoon/ep26/ko/09.webp",
+          "assets/webtoon/ep26/ko/10.webp",
+          "assets/webtoon/ep26/ko/11.webp",
+          "assets/webtoon/ep26/ko/12.webp",
+          "assets/webtoon/ep26/ko/13.webp",
+          "assets/webtoon/ep26/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep26/en/01.webp",
+          "assets/webtoon/ep26/en/02.webp",
+          "assets/webtoon/ep26/en/03.webp",
+          "assets/webtoon/ep26/en/04.webp",
+          "assets/webtoon/ep26/en/05.webp",
+          "assets/webtoon/ep26/en/06.webp",
+          "assets/webtoon/ep26/en/07.webp",
+          "assets/webtoon/ep26/en/08.webp",
+          "assets/webtoon/ep26/en/09.webp",
+          "assets/webtoon/ep26/en/10.webp",
+          "assets/webtoon/ep26/en/11.webp",
+          "assets/webtoon/ep26/en/12.webp",
+          "assets/webtoon/ep26/en/13.webp",
+          "assets/webtoon/ep26/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep26/en/01.webp",
+          "assets/webtoon/ep26/en/02.webp",
+          "assets/webtoon/ep26/en/03.webp",
+          "assets/webtoon/ep26/en/04.webp",
+          "assets/webtoon/ep26/en/05.webp",
+          "assets/webtoon/ep26/en/06.webp",
+          "assets/webtoon/ep26/en/07.webp",
+          "assets/webtoon/ep26/en/08.webp",
+          "assets/webtoon/ep26/en/09.webp",
+          "assets/webtoon/ep26/en/10.webp",
+          "assets/webtoon/ep26/en/11.webp",
+          "assets/webtoon/ep26/en/12.webp",
+          "assets/webtoon/ep26/en/13.webp",
+          "assets/webtoon/ep26/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "bonus01",
+      "number": 126,
+      "ep": null,
+      "bonus": true,
+      "date": "2026-11-19",
+      "title": {
+        "ko": "쫄보 마카가 몰리를 지킨 날",
+        "en": "The Day Timid Maca Protected Molly",
+        "ja": "怖がりのマカが モリーを守った日"
+      },
+      "thumbnail": "assets/webtoon/bonus01/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/bonus01/ko/01.webp",
+          "assets/webtoon/bonus01/ko/02.webp",
+          "assets/webtoon/bonus01/ko/03.webp",
+          "assets/webtoon/bonus01/ko/04.webp",
+          "assets/webtoon/bonus01/ko/05.webp",
+          "assets/webtoon/bonus01/ko/06.webp",
+          "assets/webtoon/bonus01/ko/07.webp",
+          "assets/webtoon/bonus01/ko/08.webp",
+          "assets/webtoon/bonus01/ko/09.webp",
+          "assets/webtoon/bonus01/ko/10.webp",
+          "assets/webtoon/bonus01/ko/11.webp",
+          "assets/webtoon/bonus01/ko/12.webp",
+          "assets/webtoon/bonus01/ko/13.webp",
+          "assets/webtoon/bonus01/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/bonus01/en/01.webp",
+          "assets/webtoon/bonus01/en/02.webp",
+          "assets/webtoon/bonus01/en/03.webp",
+          "assets/webtoon/bonus01/en/04.webp",
+          "assets/webtoon/bonus01/en/05.webp",
+          "assets/webtoon/bonus01/en/06.webp",
+          "assets/webtoon/bonus01/en/07.webp",
+          "assets/webtoon/bonus01/en/08.webp",
+          "assets/webtoon/bonus01/en/09.webp",
+          "assets/webtoon/bonus01/en/10.webp",
+          "assets/webtoon/bonus01/en/11.webp",
+          "assets/webtoon/bonus01/en/12.webp",
+          "assets/webtoon/bonus01/en/13.webp",
+          "assets/webtoon/bonus01/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/bonus01/en/01.webp",
+          "assets/webtoon/bonus01/en/02.webp",
+          "assets/webtoon/bonus01/en/03.webp",
+          "assets/webtoon/bonus01/en/04.webp",
+          "assets/webtoon/bonus01/en/05.webp",
+          "assets/webtoon/bonus01/en/06.webp",
+          "assets/webtoon/bonus01/en/07.webp",
+          "assets/webtoon/bonus01/en/08.webp",
+          "assets/webtoon/bonus01/en/09.webp",
+          "assets/webtoon/bonus01/en/10.webp",
+          "assets/webtoon/bonus01/en/11.webp",
+          "assets/webtoon/bonus01/en/12.webp",
+          "assets/webtoon/bonus01/en/13.webp",
+          "assets/webtoon/bonus01/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep27",
+      "number": 27,
+      "ep": 27,
+      "bonus": false,
+      "date": "2026-11-25",
+      "title": {
+        "ko": "깔끔 떠는 아이",
+        "en": "The Tidy Girl",
+        "ja": "きれい好きな子"
+      },
+      "thumbnail": "assets/webtoon/ep27/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep27/ko/01.webp",
+          "assets/webtoon/ep27/ko/02.webp",
+          "assets/webtoon/ep27/ko/03.webp",
+          "assets/webtoon/ep27/ko/04.webp",
+          "assets/webtoon/ep27/ko/05.webp",
+          "assets/webtoon/ep27/ko/06.webp",
+          "assets/webtoon/ep27/ko/07.webp",
+          "assets/webtoon/ep27/ko/08.webp",
+          "assets/webtoon/ep27/ko/09.webp",
+          "assets/webtoon/ep27/ko/10.webp",
+          "assets/webtoon/ep27/ko/11.webp",
+          "assets/webtoon/ep27/ko/12.webp",
+          "assets/webtoon/ep27/ko/13.webp",
+          "assets/webtoon/ep27/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep27/en/01.webp",
+          "assets/webtoon/ep27/en/02.webp",
+          "assets/webtoon/ep27/en/03.webp",
+          "assets/webtoon/ep27/en/04.webp",
+          "assets/webtoon/ep27/en/05.webp",
+          "assets/webtoon/ep27/en/06.webp",
+          "assets/webtoon/ep27/en/07.webp",
+          "assets/webtoon/ep27/en/08.webp",
+          "assets/webtoon/ep27/en/09.webp",
+          "assets/webtoon/ep27/en/10.webp",
+          "assets/webtoon/ep27/en/11.webp",
+          "assets/webtoon/ep27/en/12.webp",
+          "assets/webtoon/ep27/en/13.webp",
+          "assets/webtoon/ep27/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep27/en/01.webp",
+          "assets/webtoon/ep27/en/02.webp",
+          "assets/webtoon/ep27/en/03.webp",
+          "assets/webtoon/ep27/en/04.webp",
+          "assets/webtoon/ep27/en/05.webp",
+          "assets/webtoon/ep27/en/06.webp",
+          "assets/webtoon/ep27/en/07.webp",
+          "assets/webtoon/ep27/en/08.webp",
+          "assets/webtoon/ep27/en/09.webp",
+          "assets/webtoon/ep27/en/10.webp",
+          "assets/webtoon/ep27/en/11.webp",
+          "assets/webtoon/ep27/en/12.webp",
+          "assets/webtoon/ep27/en/13.webp",
+          "assets/webtoon/ep27/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep28",
+      "number": 28,
+      "ep": 28,
+      "bonus": false,
+      "date": "2026-11-25",
+      "title": {
+        "ko": "아빠는 나의 친구들을 좋아해요",
+        "en": "Dad Loves My Friends",
+        "ja": "パパは私の 友だちが大好き"
+      },
+      "thumbnail": "assets/webtoon/ep28/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep28/ko/01.webp",
+          "assets/webtoon/ep28/ko/02.webp",
+          "assets/webtoon/ep28/ko/03.webp",
+          "assets/webtoon/ep28/ko/04.webp",
+          "assets/webtoon/ep28/ko/05.webp",
+          "assets/webtoon/ep28/ko/06.webp",
+          "assets/webtoon/ep28/ko/07.webp",
+          "assets/webtoon/ep28/ko/08.webp",
+          "assets/webtoon/ep28/ko/09.webp",
+          "assets/webtoon/ep28/ko/10.webp",
+          "assets/webtoon/ep28/ko/11.webp",
+          "assets/webtoon/ep28/ko/12.webp",
+          "assets/webtoon/ep28/ko/13.webp",
+          "assets/webtoon/ep28/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep28/en/01.webp",
+          "assets/webtoon/ep28/en/02.webp",
+          "assets/webtoon/ep28/en/03.webp",
+          "assets/webtoon/ep28/en/04.webp",
+          "assets/webtoon/ep28/en/05.webp",
+          "assets/webtoon/ep28/en/06.webp",
+          "assets/webtoon/ep28/en/07.webp",
+          "assets/webtoon/ep28/en/08.webp",
+          "assets/webtoon/ep28/en/09.webp",
+          "assets/webtoon/ep28/en/10.webp",
+          "assets/webtoon/ep28/en/11.webp",
+          "assets/webtoon/ep28/en/12.webp",
+          "assets/webtoon/ep28/en/13.webp",
+          "assets/webtoon/ep28/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep28/en/01.webp",
+          "assets/webtoon/ep28/en/02.webp",
+          "assets/webtoon/ep28/en/03.webp",
+          "assets/webtoon/ep28/en/04.webp",
+          "assets/webtoon/ep28/en/05.webp",
+          "assets/webtoon/ep28/en/06.webp",
+          "assets/webtoon/ep28/en/07.webp",
+          "assets/webtoon/ep28/en/08.webp",
+          "assets/webtoon/ep28/en/09.webp",
+          "assets/webtoon/ep28/en/10.webp",
+          "assets/webtoon/ep28/en/11.webp",
+          "assets/webtoon/ep28/en/12.webp",
+          "assets/webtoon/ep28/en/13.webp",
+          "assets/webtoon/ep28/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep29",
+      "number": 29,
+      "ep": 29,
+      "bonus": false,
+      "date": "2026-11-26",
+      "title": {
+        "ko": "석구 이야기",
+        "en": "Seokgu's Story",
+        "ja": "ソック物語"
+      },
+      "thumbnail": "assets/webtoon/ep29/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep29/ko/01.webp",
+          "assets/webtoon/ep29/ko/02.webp",
+          "assets/webtoon/ep29/ko/03.webp",
+          "assets/webtoon/ep29/ko/04.webp",
+          "assets/webtoon/ep29/ko/05.webp",
+          "assets/webtoon/ep29/ko/06.webp",
+          "assets/webtoon/ep29/ko/07.webp",
+          "assets/webtoon/ep29/ko/08.webp",
+          "assets/webtoon/ep29/ko/09.webp",
+          "assets/webtoon/ep29/ko/10.webp",
+          "assets/webtoon/ep29/ko/11.webp",
+          "assets/webtoon/ep29/ko/12.webp",
+          "assets/webtoon/ep29/ko/13.webp",
+          "assets/webtoon/ep29/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep29/en/01.webp",
+          "assets/webtoon/ep29/en/02.webp",
+          "assets/webtoon/ep29/en/03.webp",
+          "assets/webtoon/ep29/en/04.webp",
+          "assets/webtoon/ep29/en/05.webp",
+          "assets/webtoon/ep29/en/06.webp",
+          "assets/webtoon/ep29/en/07.webp",
+          "assets/webtoon/ep29/en/08.webp",
+          "assets/webtoon/ep29/en/09.webp",
+          "assets/webtoon/ep29/en/10.webp",
+          "assets/webtoon/ep29/en/11.webp",
+          "assets/webtoon/ep29/en/12.webp",
+          "assets/webtoon/ep29/en/13.webp",
+          "assets/webtoon/ep29/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep29/en/01.webp",
+          "assets/webtoon/ep29/en/02.webp",
+          "assets/webtoon/ep29/en/03.webp",
+          "assets/webtoon/ep29/en/04.webp",
+          "assets/webtoon/ep29/en/05.webp",
+          "assets/webtoon/ep29/en/06.webp",
+          "assets/webtoon/ep29/en/07.webp",
+          "assets/webtoon/ep29/en/08.webp",
+          "assets/webtoon/ep29/en/09.webp",
+          "assets/webtoon/ep29/en/10.webp",
+          "assets/webtoon/ep29/en/11.webp",
+          "assets/webtoon/ep29/en/12.webp",
+          "assets/webtoon/ep29/en/13.webp",
+          "assets/webtoon/ep29/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep30",
+      "number": 30,
+      "ep": 30,
+      "bonus": false,
+      "date": "2026-11-28",
+      "title": {
+        "ko": "남친? 절친? 구찌!",
+        "en": "Boyfriend? Best Friend? Gucci!",
+        "ja": "彼氏？親友？ グッチ！"
+      },
+      "thumbnail": "assets/webtoon/ep30/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep30/ko/01.webp",
+          "assets/webtoon/ep30/ko/02.webp",
+          "assets/webtoon/ep30/ko/03.webp",
+          "assets/webtoon/ep30/ko/04.webp",
+          "assets/webtoon/ep30/ko/05.webp",
+          "assets/webtoon/ep30/ko/06.webp",
+          "assets/webtoon/ep30/ko/07.webp",
+          "assets/webtoon/ep30/ko/08.webp",
+          "assets/webtoon/ep30/ko/09.webp",
+          "assets/webtoon/ep30/ko/10.webp",
+          "assets/webtoon/ep30/ko/11.webp",
+          "assets/webtoon/ep30/ko/12.webp",
+          "assets/webtoon/ep30/ko/13.webp",
+          "assets/webtoon/ep30/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep30/en/01.webp",
+          "assets/webtoon/ep30/en/02.webp",
+          "assets/webtoon/ep30/en/03.webp",
+          "assets/webtoon/ep30/en/04.webp",
+          "assets/webtoon/ep30/en/05.webp",
+          "assets/webtoon/ep30/en/06.webp",
+          "assets/webtoon/ep30/en/07.webp",
+          "assets/webtoon/ep30/en/08.webp",
+          "assets/webtoon/ep30/en/09.webp",
+          "assets/webtoon/ep30/en/10.webp",
+          "assets/webtoon/ep30/en/11.webp",
+          "assets/webtoon/ep30/en/12.webp",
+          "assets/webtoon/ep30/en/13.webp",
+          "assets/webtoon/ep30/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep30/en/01.webp",
+          "assets/webtoon/ep30/en/02.webp",
+          "assets/webtoon/ep30/en/03.webp",
+          "assets/webtoon/ep30/en/04.webp",
+          "assets/webtoon/ep30/en/05.webp",
+          "assets/webtoon/ep30/en/06.webp",
+          "assets/webtoon/ep30/en/07.webp",
+          "assets/webtoon/ep30/en/08.webp",
+          "assets/webtoon/ep30/en/09.webp",
+          "assets/webtoon/ep30/en/10.webp",
+          "assets/webtoon/ep30/en/11.webp",
+          "assets/webtoon/ep30/en/12.webp",
+          "assets/webtoon/ep30/en/13.webp",
+          "assets/webtoon/ep30/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep31",
+      "number": 31,
+      "ep": 31,
+      "bonus": false,
+      "date": "2026-11-29",
+      "title": {
+        "ko": "중성화 수술",
+        "en": "Spay Surgery",
+        "ja": "避妊手術"
+      },
+      "thumbnail": "assets/webtoon/ep31/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep31/ko/01.webp",
+          "assets/webtoon/ep31/ko/02.webp",
+          "assets/webtoon/ep31/ko/03.webp",
+          "assets/webtoon/ep31/ko/04.webp",
+          "assets/webtoon/ep31/ko/05.webp",
+          "assets/webtoon/ep31/ko/06.webp",
+          "assets/webtoon/ep31/ko/07.webp",
+          "assets/webtoon/ep31/ko/08.webp",
+          "assets/webtoon/ep31/ko/09.webp",
+          "assets/webtoon/ep31/ko/10.webp",
+          "assets/webtoon/ep31/ko/11.webp",
+          "assets/webtoon/ep31/ko/12.webp",
+          "assets/webtoon/ep31/ko/13.webp",
+          "assets/webtoon/ep31/ko/14.webp",
+          "assets/webtoon/ep31/ko/15.webp",
+          "assets/webtoon/ep31/ko/16.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep31/en/01.webp",
+          "assets/webtoon/ep31/en/02.webp",
+          "assets/webtoon/ep31/en/03.webp",
+          "assets/webtoon/ep31/en/04.webp",
+          "assets/webtoon/ep31/en/05.webp",
+          "assets/webtoon/ep31/en/06.webp",
+          "assets/webtoon/ep31/en/07.webp",
+          "assets/webtoon/ep31/en/08.webp",
+          "assets/webtoon/ep31/en/09.webp",
+          "assets/webtoon/ep31/en/10.webp",
+          "assets/webtoon/ep31/en/11.webp",
+          "assets/webtoon/ep31/en/12.webp",
+          "assets/webtoon/ep31/en/13.webp",
+          "assets/webtoon/ep31/en/14.webp",
+          "assets/webtoon/ep31/en/15.webp",
+          "assets/webtoon/ep31/en/16.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep31/en/01.webp",
+          "assets/webtoon/ep31/en/02.webp",
+          "assets/webtoon/ep31/en/03.webp",
+          "assets/webtoon/ep31/en/04.webp",
+          "assets/webtoon/ep31/en/05.webp",
+          "assets/webtoon/ep31/en/06.webp",
+          "assets/webtoon/ep31/en/07.webp",
+          "assets/webtoon/ep31/en/08.webp",
+          "assets/webtoon/ep31/en/09.webp",
+          "assets/webtoon/ep31/en/10.webp",
+          "assets/webtoon/ep31/en/11.webp",
+          "assets/webtoon/ep31/en/12.webp",
+          "assets/webtoon/ep31/en/13.webp",
+          "assets/webtoon/ep31/en/14.webp",
+          "assets/webtoon/ep31/en/15.webp",
+          "assets/webtoon/ep31/en/16.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep32",
+      "number": 32,
+      "ep": 32,
+      "bonus": false,
+      "date": "2026-12-01",
+      "title": {
+        "ko": "집에 갈까?",
+        "en": "Shall We Go Home?",
+        "ja": "おうち帰る？"
+      },
+      "thumbnail": "assets/webtoon/ep32/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep32/ko/01.webp",
+          "assets/webtoon/ep32/ko/02.webp",
+          "assets/webtoon/ep32/ko/03.webp",
+          "assets/webtoon/ep32/ko/04.webp",
+          "assets/webtoon/ep32/ko/05.webp",
+          "assets/webtoon/ep32/ko/06.webp",
+          "assets/webtoon/ep32/ko/07.webp",
+          "assets/webtoon/ep32/ko/08.webp",
+          "assets/webtoon/ep32/ko/09.webp",
+          "assets/webtoon/ep32/ko/10.webp",
+          "assets/webtoon/ep32/ko/11.webp",
+          "assets/webtoon/ep32/ko/12.webp",
+          "assets/webtoon/ep32/ko/13.webp",
+          "assets/webtoon/ep32/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep32/en/01.webp",
+          "assets/webtoon/ep32/en/02.webp",
+          "assets/webtoon/ep32/en/03.webp",
+          "assets/webtoon/ep32/en/04.webp",
+          "assets/webtoon/ep32/en/05.webp",
+          "assets/webtoon/ep32/en/06.webp",
+          "assets/webtoon/ep32/en/07.webp",
+          "assets/webtoon/ep32/en/08.webp",
+          "assets/webtoon/ep32/en/09.webp",
+          "assets/webtoon/ep32/en/10.webp",
+          "assets/webtoon/ep32/en/11.webp",
+          "assets/webtoon/ep32/en/12.webp",
+          "assets/webtoon/ep32/en/13.webp",
+          "assets/webtoon/ep32/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep32/en/01.webp",
+          "assets/webtoon/ep32/en/02.webp",
+          "assets/webtoon/ep32/en/03.webp",
+          "assets/webtoon/ep32/en/04.webp",
+          "assets/webtoon/ep32/en/05.webp",
+          "assets/webtoon/ep32/en/06.webp",
+          "assets/webtoon/ep32/en/07.webp",
+          "assets/webtoon/ep32/en/08.webp",
+          "assets/webtoon/ep32/en/09.webp",
+          "assets/webtoon/ep32/en/10.webp",
+          "assets/webtoon/ep32/en/11.webp",
+          "assets/webtoon/ep32/en/12.webp",
+          "assets/webtoon/ep32/en/13.webp",
+          "assets/webtoon/ep32/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "bonus02",
+      "number": 133,
+      "ep": null,
+      "bonus": true,
+      "date": "2026-12-03",
+      "title": {
+        "ko": "아빠가 맛있는 음식을 입으로 줘요",
+        "en": "Dad Shares a Treat from His Lips",
+        "ja": "パパがおいしいものを 口からくれる"
+      },
+      "thumbnail": "assets/webtoon/bonus02/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/bonus02/ko/01.webp",
+          "assets/webtoon/bonus02/ko/02.webp",
+          "assets/webtoon/bonus02/ko/03.webp",
+          "assets/webtoon/bonus02/ko/04.webp",
+          "assets/webtoon/bonus02/ko/05.webp",
+          "assets/webtoon/bonus02/ko/06.webp",
+          "assets/webtoon/bonus02/ko/07.webp",
+          "assets/webtoon/bonus02/ko/08.webp",
+          "assets/webtoon/bonus02/ko/09.webp",
+          "assets/webtoon/bonus02/ko/10.webp",
+          "assets/webtoon/bonus02/ko/11.webp",
+          "assets/webtoon/bonus02/ko/12.webp",
+          "assets/webtoon/bonus02/ko/13.webp",
+          "assets/webtoon/bonus02/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/bonus02/en/01.webp",
+          "assets/webtoon/bonus02/en/02.webp",
+          "assets/webtoon/bonus02/en/03.webp",
+          "assets/webtoon/bonus02/en/04.webp",
+          "assets/webtoon/bonus02/en/05.webp",
+          "assets/webtoon/bonus02/en/06.webp",
+          "assets/webtoon/bonus02/en/07.webp",
+          "assets/webtoon/bonus02/en/08.webp",
+          "assets/webtoon/bonus02/en/09.webp",
+          "assets/webtoon/bonus02/en/10.webp",
+          "assets/webtoon/bonus02/en/11.webp",
+          "assets/webtoon/bonus02/en/12.webp",
+          "assets/webtoon/bonus02/en/13.webp",
+          "assets/webtoon/bonus02/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/bonus02/en/01.webp",
+          "assets/webtoon/bonus02/en/02.webp",
+          "assets/webtoon/bonus02/en/03.webp",
+          "assets/webtoon/bonus02/en/04.webp",
+          "assets/webtoon/bonus02/en/05.webp",
+          "assets/webtoon/bonus02/en/06.webp",
+          "assets/webtoon/bonus02/en/07.webp",
+          "assets/webtoon/bonus02/en/08.webp",
+          "assets/webtoon/bonus02/en/09.webp",
+          "assets/webtoon/bonus02/en/10.webp",
+          "assets/webtoon/bonus02/en/11.webp",
+          "assets/webtoon/bonus02/en/12.webp",
+          "assets/webtoon/bonus02/en/13.webp",
+          "assets/webtoon/bonus02/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep33",
+      "number": 33,
+      "ep": 33,
+      "bonus": false,
+      "date": "2026-12-05",
+      "title": {
+        "ko": "쿠키언니가 이사 갔어요",
+        "en": "Cookie Moved Away",
+        "ja": "クッキーお姉ちゃんが お引っ越しした"
+      },
+      "thumbnail": "assets/webtoon/ep33/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep33/ko/01.webp",
+          "assets/webtoon/ep33/ko/02.webp",
+          "assets/webtoon/ep33/ko/03.webp",
+          "assets/webtoon/ep33/ko/04.webp",
+          "assets/webtoon/ep33/ko/05.webp",
+          "assets/webtoon/ep33/ko/06.webp",
+          "assets/webtoon/ep33/ko/07.webp",
+          "assets/webtoon/ep33/ko/08.webp",
+          "assets/webtoon/ep33/ko/09.webp",
+          "assets/webtoon/ep33/ko/10.webp",
+          "assets/webtoon/ep33/ko/11.webp",
+          "assets/webtoon/ep33/ko/12.webp",
+          "assets/webtoon/ep33/ko/13.webp",
+          "assets/webtoon/ep33/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep33/en/01.webp",
+          "assets/webtoon/ep33/en/02.webp",
+          "assets/webtoon/ep33/en/03.webp",
+          "assets/webtoon/ep33/en/04.webp",
+          "assets/webtoon/ep33/en/05.webp",
+          "assets/webtoon/ep33/en/06.webp",
+          "assets/webtoon/ep33/en/07.webp",
+          "assets/webtoon/ep33/en/08.webp",
+          "assets/webtoon/ep33/en/09.webp",
+          "assets/webtoon/ep33/en/10.webp",
+          "assets/webtoon/ep33/en/11.webp",
+          "assets/webtoon/ep33/en/12.webp",
+          "assets/webtoon/ep33/en/13.webp",
+          "assets/webtoon/ep33/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep33/en/01.webp",
+          "assets/webtoon/ep33/en/02.webp",
+          "assets/webtoon/ep33/en/03.webp",
+          "assets/webtoon/ep33/en/04.webp",
+          "assets/webtoon/ep33/en/05.webp",
+          "assets/webtoon/ep33/en/06.webp",
+          "assets/webtoon/ep33/en/07.webp",
+          "assets/webtoon/ep33/en/08.webp",
+          "assets/webtoon/ep33/en/09.webp",
+          "assets/webtoon/ep33/en/10.webp",
+          "assets/webtoon/ep33/en/11.webp",
+          "assets/webtoon/ep33/en/12.webp",
+          "assets/webtoon/ep33/en/13.webp",
+          "assets/webtoon/ep33/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep34",
+      "number": 34,
+      "ep": 34,
+      "bonus": false,
+      "date": "2026-12-10",
+      "title": {
+        "ko": "자동차 둔감화 훈련",
+        "en": "Getting Used to Car Sounds",
+        "ja": "車の音に慣れる練習"
+      },
+      "thumbnail": "assets/webtoon/ep34/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep34/ko/01.webp",
+          "assets/webtoon/ep34/ko/02.webp",
+          "assets/webtoon/ep34/ko/03.webp",
+          "assets/webtoon/ep34/ko/04.webp",
+          "assets/webtoon/ep34/ko/05.webp",
+          "assets/webtoon/ep34/ko/06.webp",
+          "assets/webtoon/ep34/ko/07.webp",
+          "assets/webtoon/ep34/ko/08.webp",
+          "assets/webtoon/ep34/ko/09.webp",
+          "assets/webtoon/ep34/ko/10.webp",
+          "assets/webtoon/ep34/ko/11.webp",
+          "assets/webtoon/ep34/ko/12.webp",
+          "assets/webtoon/ep34/ko/13.webp",
+          "assets/webtoon/ep34/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep34/en/01.webp",
+          "assets/webtoon/ep34/en/02.webp",
+          "assets/webtoon/ep34/en/03.webp",
+          "assets/webtoon/ep34/en/04.webp",
+          "assets/webtoon/ep34/en/05.webp",
+          "assets/webtoon/ep34/en/06.webp",
+          "assets/webtoon/ep34/en/07.webp",
+          "assets/webtoon/ep34/en/08.webp",
+          "assets/webtoon/ep34/en/09.webp",
+          "assets/webtoon/ep34/en/10.webp",
+          "assets/webtoon/ep34/en/11.webp",
+          "assets/webtoon/ep34/en/12.webp",
+          "assets/webtoon/ep34/en/13.webp",
+          "assets/webtoon/ep34/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep34/en/01.webp",
+          "assets/webtoon/ep34/en/02.webp",
+          "assets/webtoon/ep34/en/03.webp",
+          "assets/webtoon/ep34/en/04.webp",
+          "assets/webtoon/ep34/en/05.webp",
+          "assets/webtoon/ep34/en/06.webp",
+          "assets/webtoon/ep34/en/07.webp",
+          "assets/webtoon/ep34/en/08.webp",
+          "assets/webtoon/ep34/en/09.webp",
+          "assets/webtoon/ep34/en/10.webp",
+          "assets/webtoon/ep34/en/11.webp",
+          "assets/webtoon/ep34/en/12.webp",
+          "assets/webtoon/ep34/en/13.webp",
+          "assets/webtoon/ep34/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep35",
+      "number": 35,
+      "ep": 35,
+      "bonus": false,
+      "date": "2026-12-12",
+      "title": {
+        "ko": "아빠가 빗을 들고 와요",
+        "en": "Dad Comes In with the Comb",
+        "ja": "パパがブラシを 持ってくる"
+      },
+      "thumbnail": "assets/webtoon/ep35/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep35/ko/01.webp",
+          "assets/webtoon/ep35/ko/02.webp",
+          "assets/webtoon/ep35/ko/03.webp",
+          "assets/webtoon/ep35/ko/04.webp",
+          "assets/webtoon/ep35/ko/05.webp",
+          "assets/webtoon/ep35/ko/06.webp",
+          "assets/webtoon/ep35/ko/07.webp",
+          "assets/webtoon/ep35/ko/08.webp",
+          "assets/webtoon/ep35/ko/09.webp",
+          "assets/webtoon/ep35/ko/10.webp",
+          "assets/webtoon/ep35/ko/11.webp",
+          "assets/webtoon/ep35/ko/12.webp",
+          "assets/webtoon/ep35/ko/13.webp",
+          "assets/webtoon/ep35/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep35/en/01.webp",
+          "assets/webtoon/ep35/en/02.webp",
+          "assets/webtoon/ep35/en/03.webp",
+          "assets/webtoon/ep35/en/04.webp",
+          "assets/webtoon/ep35/en/05.webp",
+          "assets/webtoon/ep35/en/06.webp",
+          "assets/webtoon/ep35/en/07.webp",
+          "assets/webtoon/ep35/en/08.webp",
+          "assets/webtoon/ep35/en/09.webp",
+          "assets/webtoon/ep35/en/10.webp",
+          "assets/webtoon/ep35/en/11.webp",
+          "assets/webtoon/ep35/en/12.webp",
+          "assets/webtoon/ep35/en/13.webp",
+          "assets/webtoon/ep35/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep35/en/01.webp",
+          "assets/webtoon/ep35/en/02.webp",
+          "assets/webtoon/ep35/en/03.webp",
+          "assets/webtoon/ep35/en/04.webp",
+          "assets/webtoon/ep35/en/05.webp",
+          "assets/webtoon/ep35/en/06.webp",
+          "assets/webtoon/ep35/en/07.webp",
+          "assets/webtoon/ep35/en/08.webp",
+          "assets/webtoon/ep35/en/09.webp",
+          "assets/webtoon/ep35/en/10.webp",
+          "assets/webtoon/ep35/en/11.webp",
+          "assets/webtoon/ep35/en/12.webp",
+          "assets/webtoon/ep35/en/13.webp",
+          "assets/webtoon/ep35/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep36",
+      "number": 36,
+      "ep": 36,
+      "bonus": false,
+      "date": "2026-12-14",
+      "title": {
+        "ko": "요즘 우린 서로 말을 안 해요",
+        "en": "Dad and I Don't Talk Much These Days",
+        "ja": "最近、私たちは あまり話さない"
+      },
+      "thumbnail": "assets/webtoon/ep36/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep36/ko/01.webp",
+          "assets/webtoon/ep36/ko/02.webp",
+          "assets/webtoon/ep36/ko/03.webp",
+          "assets/webtoon/ep36/ko/04.webp",
+          "assets/webtoon/ep36/ko/05.webp",
+          "assets/webtoon/ep36/ko/06.webp",
+          "assets/webtoon/ep36/ko/07.webp",
+          "assets/webtoon/ep36/ko/08.webp",
+          "assets/webtoon/ep36/ko/09.webp",
+          "assets/webtoon/ep36/ko/10.webp",
+          "assets/webtoon/ep36/ko/11.webp",
+          "assets/webtoon/ep36/ko/12.webp",
+          "assets/webtoon/ep36/ko/13.webp",
+          "assets/webtoon/ep36/ko/14.webp",
+          "assets/webtoon/ep36/ko/15.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep36/en/01.webp",
+          "assets/webtoon/ep36/en/02.webp",
+          "assets/webtoon/ep36/en/03.webp",
+          "assets/webtoon/ep36/en/04.webp",
+          "assets/webtoon/ep36/en/05.webp",
+          "assets/webtoon/ep36/en/06.webp",
+          "assets/webtoon/ep36/en/07.webp",
+          "assets/webtoon/ep36/en/08.webp",
+          "assets/webtoon/ep36/en/09.webp",
+          "assets/webtoon/ep36/en/10.webp",
+          "assets/webtoon/ep36/en/11.webp",
+          "assets/webtoon/ep36/en/12.webp",
+          "assets/webtoon/ep36/en/13.webp",
+          "assets/webtoon/ep36/en/14.webp",
+          "assets/webtoon/ep36/en/15.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep36/en/01.webp",
+          "assets/webtoon/ep36/en/02.webp",
+          "assets/webtoon/ep36/en/03.webp",
+          "assets/webtoon/ep36/en/04.webp",
+          "assets/webtoon/ep36/en/05.webp",
+          "assets/webtoon/ep36/en/06.webp",
+          "assets/webtoon/ep36/en/07.webp",
+          "assets/webtoon/ep36/en/08.webp",
+          "assets/webtoon/ep36/en/09.webp",
+          "assets/webtoon/ep36/en/10.webp",
+          "assets/webtoon/ep36/en/11.webp",
+          "assets/webtoon/ep36/en/12.webp",
+          "assets/webtoon/ep36/en/13.webp",
+          "assets/webtoon/ep36/en/14.webp",
+          "assets/webtoon/ep36/en/15.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep37",
+      "number": 37,
+      "ep": 37,
+      "bonus": false,
+      "date": "2026-12-16",
+      "title": {
+        "ko": "나만의 자동차가 생겼어요",
+        "en": "I Got My Very Own Car",
+        "ja": "私だけの車が できました"
+      },
+      "thumbnail": "assets/webtoon/ep37/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep37/ko/01.webp",
+          "assets/webtoon/ep37/ko/02.webp",
+          "assets/webtoon/ep37/ko/03.webp",
+          "assets/webtoon/ep37/ko/04.webp",
+          "assets/webtoon/ep37/ko/05.webp",
+          "assets/webtoon/ep37/ko/06.webp",
+          "assets/webtoon/ep37/ko/07.webp",
+          "assets/webtoon/ep37/ko/08.webp",
+          "assets/webtoon/ep37/ko/09.webp",
+          "assets/webtoon/ep37/ko/10.webp",
+          "assets/webtoon/ep37/ko/11.webp",
+          "assets/webtoon/ep37/ko/12.webp",
+          "assets/webtoon/ep37/ko/13.webp",
+          "assets/webtoon/ep37/ko/14.webp",
+          "assets/webtoon/ep37/ko/15.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep37/en/01.webp",
+          "assets/webtoon/ep37/en/02.webp",
+          "assets/webtoon/ep37/en/03.webp",
+          "assets/webtoon/ep37/en/04.webp",
+          "assets/webtoon/ep37/en/05.webp",
+          "assets/webtoon/ep37/en/06.webp",
+          "assets/webtoon/ep37/en/07.webp",
+          "assets/webtoon/ep37/en/08.webp",
+          "assets/webtoon/ep37/en/09.webp",
+          "assets/webtoon/ep37/en/10.webp",
+          "assets/webtoon/ep37/en/11.webp",
+          "assets/webtoon/ep37/en/12.webp",
+          "assets/webtoon/ep37/en/13.webp",
+          "assets/webtoon/ep37/en/14.webp",
+          "assets/webtoon/ep37/en/15.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep37/en/01.webp",
+          "assets/webtoon/ep37/en/02.webp",
+          "assets/webtoon/ep37/en/03.webp",
+          "assets/webtoon/ep37/en/04.webp",
+          "assets/webtoon/ep37/en/05.webp",
+          "assets/webtoon/ep37/en/06.webp",
+          "assets/webtoon/ep37/en/07.webp",
+          "assets/webtoon/ep37/en/08.webp",
+          "assets/webtoon/ep37/en/09.webp",
+          "assets/webtoon/ep37/en/10.webp",
+          "assets/webtoon/ep37/en/11.webp",
+          "assets/webtoon/ep37/en/12.webp",
+          "assets/webtoon/ep37/en/13.webp",
+          "assets/webtoon/ep37/en/14.webp",
+          "assets/webtoon/ep37/en/15.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep38",
+      "number": 38,
+      "ep": 38,
+      "bonus": false,
+      "date": "2026-12-17",
+      "title": {
+        "ko": "아빠의 선물 보따리",
+        "en": "Dad's Bag of Presents",
+        "ja": "パパのおみやげぶくろ"
+      },
+      "thumbnail": "assets/webtoon/ep38/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep38/ko/01.webp",
+          "assets/webtoon/ep38/ko/02.webp",
+          "assets/webtoon/ep38/ko/03.webp",
+          "assets/webtoon/ep38/ko/04.webp",
+          "assets/webtoon/ep38/ko/05.webp",
+          "assets/webtoon/ep38/ko/06.webp",
+          "assets/webtoon/ep38/ko/07.webp",
+          "assets/webtoon/ep38/ko/08.webp",
+          "assets/webtoon/ep38/ko/09.webp",
+          "assets/webtoon/ep38/ko/10.webp",
+          "assets/webtoon/ep38/ko/11.webp",
+          "assets/webtoon/ep38/ko/12.webp",
+          "assets/webtoon/ep38/ko/13.webp",
+          "assets/webtoon/ep38/ko/14.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep38/en/01.webp",
+          "assets/webtoon/ep38/en/02.webp",
+          "assets/webtoon/ep38/en/03.webp",
+          "assets/webtoon/ep38/en/04.webp",
+          "assets/webtoon/ep38/en/05.webp",
+          "assets/webtoon/ep38/en/06.webp",
+          "assets/webtoon/ep38/en/07.webp",
+          "assets/webtoon/ep38/en/08.webp",
+          "assets/webtoon/ep38/en/09.webp",
+          "assets/webtoon/ep38/en/10.webp",
+          "assets/webtoon/ep38/en/11.webp",
+          "assets/webtoon/ep38/en/12.webp",
+          "assets/webtoon/ep38/en/13.webp",
+          "assets/webtoon/ep38/en/14.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep38/en/01.webp",
+          "assets/webtoon/ep38/en/02.webp",
+          "assets/webtoon/ep38/en/03.webp",
+          "assets/webtoon/ep38/en/04.webp",
+          "assets/webtoon/ep38/en/05.webp",
+          "assets/webtoon/ep38/en/06.webp",
+          "assets/webtoon/ep38/en/07.webp",
+          "assets/webtoon/ep38/en/08.webp",
+          "assets/webtoon/ep38/en/09.webp",
+          "assets/webtoon/ep38/en/10.webp",
+          "assets/webtoon/ep38/en/11.webp",
+          "assets/webtoon/ep38/en/12.webp",
+          "assets/webtoon/ep38/en/13.webp",
+          "assets/webtoon/ep38/en/14.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep39",
+      "number": 39,
+      "ep": 39,
+      "bonus": false,
+      "date": "2026-12-19",
+      "title": {
+        "ko": "수영 못하는 아이",
+        "en": "The Puppy Who Couldn't Swim",
+        "ja": "泳げない子"
+      },
+      "thumbnail": "assets/webtoon/ep39/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep39/ko/01.webp",
+          "assets/webtoon/ep39/ko/02.webp",
+          "assets/webtoon/ep39/ko/03.webp",
+          "assets/webtoon/ep39/ko/04.webp",
+          "assets/webtoon/ep39/ko/05.webp",
+          "assets/webtoon/ep39/ko/06.webp",
+          "assets/webtoon/ep39/ko/07.webp",
+          "assets/webtoon/ep39/ko/08.webp",
+          "assets/webtoon/ep39/ko/09.webp",
+          "assets/webtoon/ep39/ko/10.webp",
+          "assets/webtoon/ep39/ko/11.webp",
+          "assets/webtoon/ep39/ko/12.webp",
+          "assets/webtoon/ep39/ko/13.webp",
+          "assets/webtoon/ep39/ko/14.webp",
+          "assets/webtoon/ep39/ko/15.webp",
+          "assets/webtoon/ep39/ko/16.webp",
+          "assets/webtoon/ep39/ko/17.webp",
+          "assets/webtoon/ep39/ko/18.webp",
+          "assets/webtoon/ep39/ko/19.webp",
+          "assets/webtoon/ep39/ko/20.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep39/en/01.webp",
+          "assets/webtoon/ep39/en/02.webp",
+          "assets/webtoon/ep39/en/03.webp",
+          "assets/webtoon/ep39/en/04.webp",
+          "assets/webtoon/ep39/en/05.webp",
+          "assets/webtoon/ep39/en/06.webp",
+          "assets/webtoon/ep39/en/07.webp",
+          "assets/webtoon/ep39/en/08.webp",
+          "assets/webtoon/ep39/en/09.webp",
+          "assets/webtoon/ep39/en/10.webp",
+          "assets/webtoon/ep39/en/11.webp",
+          "assets/webtoon/ep39/en/12.webp",
+          "assets/webtoon/ep39/en/13.webp",
+          "assets/webtoon/ep39/en/14.webp",
+          "assets/webtoon/ep39/en/15.webp",
+          "assets/webtoon/ep39/en/16.webp",
+          "assets/webtoon/ep39/en/17.webp",
+          "assets/webtoon/ep39/en/18.webp",
+          "assets/webtoon/ep39/en/19.webp",
+          "assets/webtoon/ep39/en/20.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep39/en/01.webp",
+          "assets/webtoon/ep39/en/02.webp",
+          "assets/webtoon/ep39/en/03.webp",
+          "assets/webtoon/ep39/en/04.webp",
+          "assets/webtoon/ep39/en/05.webp",
+          "assets/webtoon/ep39/en/06.webp",
+          "assets/webtoon/ep39/en/07.webp",
+          "assets/webtoon/ep39/en/08.webp",
+          "assets/webtoon/ep39/en/09.webp",
+          "assets/webtoon/ep39/en/10.webp",
+          "assets/webtoon/ep39/en/11.webp",
+          "assets/webtoon/ep39/en/12.webp",
+          "assets/webtoon/ep39/en/13.webp",
+          "assets/webtoon/ep39/en/14.webp",
+          "assets/webtoon/ep39/en/15.webp",
+          "assets/webtoon/ep39/en/16.webp",
+          "assets/webtoon/ep39/en/17.webp",
+          "assets/webtoon/ep39/en/18.webp",
+          "assets/webtoon/ep39/en/19.webp",
+          "assets/webtoon/ep39/en/20.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep40",
+      "number": 40,
+      "ep": 40,
+      "bonus": false,
+      "date": "2026-12-22",
+      "title": {
+        "ko": "작은 오빠의 친구들",
+        "en": "My Little Brother's Friends",
+        "ja": "小さいお兄ちゃんのお友だち"
+      },
+      "thumbnail": "assets/webtoon/ep40/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep40/ko/01.webp",
+          "assets/webtoon/ep40/ko/02.webp",
+          "assets/webtoon/ep40/ko/03.webp",
+          "assets/webtoon/ep40/ko/04.webp",
+          "assets/webtoon/ep40/ko/05.webp",
+          "assets/webtoon/ep40/ko/06.webp",
+          "assets/webtoon/ep40/ko/07.webp",
+          "assets/webtoon/ep40/ko/08.webp",
+          "assets/webtoon/ep40/ko/09.webp",
+          "assets/webtoon/ep40/ko/10.webp",
+          "assets/webtoon/ep40/ko/11.webp",
+          "assets/webtoon/ep40/ko/12.webp",
+          "assets/webtoon/ep40/ko/13.webp",
+          "assets/webtoon/ep40/ko/14.webp",
+          "assets/webtoon/ep40/ko/15.webp",
+          "assets/webtoon/ep40/ko/16.webp",
+          "assets/webtoon/ep40/ko/17.webp",
+          "assets/webtoon/ep40/ko/18.webp",
+          "assets/webtoon/ep40/ko/19.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep40/en/01.webp",
+          "assets/webtoon/ep40/en/02.webp",
+          "assets/webtoon/ep40/en/03.webp",
+          "assets/webtoon/ep40/en/04.webp",
+          "assets/webtoon/ep40/en/05.webp",
+          "assets/webtoon/ep40/en/06.webp",
+          "assets/webtoon/ep40/en/07.webp",
+          "assets/webtoon/ep40/en/08.webp",
+          "assets/webtoon/ep40/en/09.webp",
+          "assets/webtoon/ep40/en/10.webp",
+          "assets/webtoon/ep40/en/11.webp",
+          "assets/webtoon/ep40/en/12.webp",
+          "assets/webtoon/ep40/en/13.webp",
+          "assets/webtoon/ep40/en/14.webp",
+          "assets/webtoon/ep40/en/15.webp",
+          "assets/webtoon/ep40/en/16.webp",
+          "assets/webtoon/ep40/en/17.webp",
+          "assets/webtoon/ep40/en/18.webp",
+          "assets/webtoon/ep40/en/19.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep40/en/01.webp",
+          "assets/webtoon/ep40/en/02.webp",
+          "assets/webtoon/ep40/en/03.webp",
+          "assets/webtoon/ep40/en/04.webp",
+          "assets/webtoon/ep40/en/05.webp",
+          "assets/webtoon/ep40/en/06.webp",
+          "assets/webtoon/ep40/en/07.webp",
+          "assets/webtoon/ep40/en/08.webp",
+          "assets/webtoon/ep40/en/09.webp",
+          "assets/webtoon/ep40/en/10.webp",
+          "assets/webtoon/ep40/en/11.webp",
+          "assets/webtoon/ep40/en/12.webp",
+          "assets/webtoon/ep40/en/13.webp",
+          "assets/webtoon/ep40/en/14.webp",
+          "assets/webtoon/ep40/en/15.webp",
+          "assets/webtoon/ep40/en/16.webp",
+          "assets/webtoon/ep40/en/17.webp",
+          "assets/webtoon/ep40/en/18.webp",
+          "assets/webtoon/ep40/en/19.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep41",
+      "number": 41,
+      "ep": 41,
+      "bonus": false,
+      "date": "2026-12-24",
+      "title": {
+        "ko": "약먹는건 정말 싫어요",
+        "en": "I Really Hate Taking Medicine",
+        "ja": "お薬を飲むのは本当にイヤ"
+      },
+      "thumbnail": "assets/webtoon/ep41/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep41/ko/01.webp",
+          "assets/webtoon/ep41/ko/02.webp",
+          "assets/webtoon/ep41/ko/03.webp",
+          "assets/webtoon/ep41/ko/04.webp",
+          "assets/webtoon/ep41/ko/05.webp",
+          "assets/webtoon/ep41/ko/06.webp",
+          "assets/webtoon/ep41/ko/07.webp",
+          "assets/webtoon/ep41/ko/08.webp",
+          "assets/webtoon/ep41/ko/09.webp",
+          "assets/webtoon/ep41/ko/10.webp",
+          "assets/webtoon/ep41/ko/11.webp",
+          "assets/webtoon/ep41/ko/12.webp",
+          "assets/webtoon/ep41/ko/13.webp",
+          "assets/webtoon/ep41/ko/14.webp",
+          "assets/webtoon/ep41/ko/15.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep41/en/01.webp",
+          "assets/webtoon/ep41/en/02.webp",
+          "assets/webtoon/ep41/en/03.webp",
+          "assets/webtoon/ep41/en/04.webp",
+          "assets/webtoon/ep41/en/05.webp",
+          "assets/webtoon/ep41/en/06.webp",
+          "assets/webtoon/ep41/en/07.webp",
+          "assets/webtoon/ep41/en/08.webp",
+          "assets/webtoon/ep41/en/09.webp",
+          "assets/webtoon/ep41/en/10.webp",
+          "assets/webtoon/ep41/en/11.webp",
+          "assets/webtoon/ep41/en/12.webp",
+          "assets/webtoon/ep41/en/13.webp",
+          "assets/webtoon/ep41/en/14.webp",
+          "assets/webtoon/ep41/en/15.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep41/en/01.webp",
+          "assets/webtoon/ep41/en/02.webp",
+          "assets/webtoon/ep41/en/03.webp",
+          "assets/webtoon/ep41/en/04.webp",
+          "assets/webtoon/ep41/en/05.webp",
+          "assets/webtoon/ep41/en/06.webp",
+          "assets/webtoon/ep41/en/07.webp",
+          "assets/webtoon/ep41/en/08.webp",
+          "assets/webtoon/ep41/en/09.webp",
+          "assets/webtoon/ep41/en/10.webp",
+          "assets/webtoon/ep41/en/11.webp",
+          "assets/webtoon/ep41/en/12.webp",
+          "assets/webtoon/ep41/en/13.webp",
+          "assets/webtoon/ep41/en/14.webp",
+          "assets/webtoon/ep41/en/15.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep42",
+      "number": 42,
+      "ep": 42,
+      "bonus": false,
+      "date": "2026-12-25",
+      "title": {
+        "ko": "쿠키언니 생일파티",
+        "en": "Cookie's Birthday Party",
+        "ja": "クッキー姉ちゃんの 誕生日パーティー"
+      },
+      "thumbnail": "assets/webtoon/ep42/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep42/ko/01.webp",
+          "assets/webtoon/ep42/ko/02.webp",
+          "assets/webtoon/ep42/ko/03.webp",
+          "assets/webtoon/ep42/ko/04.webp",
+          "assets/webtoon/ep42/ko/05.webp",
+          "assets/webtoon/ep42/ko/06.webp",
+          "assets/webtoon/ep42/ko/07.webp",
+          "assets/webtoon/ep42/ko/08.webp",
+          "assets/webtoon/ep42/ko/09.webp",
+          "assets/webtoon/ep42/ko/10.webp",
+          "assets/webtoon/ep42/ko/11.webp",
+          "assets/webtoon/ep42/ko/12.webp",
+          "assets/webtoon/ep42/ko/13.webp",
+          "assets/webtoon/ep42/ko/14.webp",
+          "assets/webtoon/ep42/ko/15.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep42/en/01.webp",
+          "assets/webtoon/ep42/en/02.webp",
+          "assets/webtoon/ep42/en/03.webp",
+          "assets/webtoon/ep42/en/04.webp",
+          "assets/webtoon/ep42/en/05.webp",
+          "assets/webtoon/ep42/en/06.webp",
+          "assets/webtoon/ep42/en/07.webp",
+          "assets/webtoon/ep42/en/08.webp",
+          "assets/webtoon/ep42/en/09.webp",
+          "assets/webtoon/ep42/en/10.webp",
+          "assets/webtoon/ep42/en/11.webp",
+          "assets/webtoon/ep42/en/12.webp",
+          "assets/webtoon/ep42/en/13.webp",
+          "assets/webtoon/ep42/en/14.webp",
+          "assets/webtoon/ep42/en/15.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep42/en/01.webp",
+          "assets/webtoon/ep42/en/02.webp",
+          "assets/webtoon/ep42/en/03.webp",
+          "assets/webtoon/ep42/en/04.webp",
+          "assets/webtoon/ep42/en/05.webp",
+          "assets/webtoon/ep42/en/06.webp",
+          "assets/webtoon/ep42/en/07.webp",
+          "assets/webtoon/ep42/en/08.webp",
+          "assets/webtoon/ep42/en/09.webp",
+          "assets/webtoon/ep42/en/10.webp",
+          "assets/webtoon/ep42/en/11.webp",
+          "assets/webtoon/ep42/en/12.webp",
+          "assets/webtoon/ep42/en/13.webp",
+          "assets/webtoon/ep42/en/14.webp",
+          "assets/webtoon/ep42/en/15.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep43",
+      "number": 43,
+      "ep": 43,
+      "bonus": false,
+      "date": "2026-12-26",
+      "title": {
+        "ko": "하늘이, 사랑이, 마음이",
+        "en": "Haneul, Sarang, and Maeum",
+        "ja": "ハヌリ、サランイ、マウミ"
+      },
+      "thumbnail": "assets/webtoon/ep43/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep43/ko/01.webp",
+          "assets/webtoon/ep43/ko/02.webp",
+          "assets/webtoon/ep43/ko/03.webp",
+          "assets/webtoon/ep43/ko/04.webp",
+          "assets/webtoon/ep43/ko/05.webp",
+          "assets/webtoon/ep43/ko/06.webp",
+          "assets/webtoon/ep43/ko/07.webp",
+          "assets/webtoon/ep43/ko/08.webp",
+          "assets/webtoon/ep43/ko/09.webp",
+          "assets/webtoon/ep43/ko/10.webp",
+          "assets/webtoon/ep43/ko/11.webp",
+          "assets/webtoon/ep43/ko/12.webp",
+          "assets/webtoon/ep43/ko/13.webp",
+          "assets/webtoon/ep43/ko/14.webp",
+          "assets/webtoon/ep43/ko/15.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep43/en/01.webp",
+          "assets/webtoon/ep43/en/02.webp",
+          "assets/webtoon/ep43/en/03.webp",
+          "assets/webtoon/ep43/en/04.webp",
+          "assets/webtoon/ep43/en/05.webp",
+          "assets/webtoon/ep43/en/06.webp",
+          "assets/webtoon/ep43/en/07.webp",
+          "assets/webtoon/ep43/en/08.webp",
+          "assets/webtoon/ep43/en/09.webp",
+          "assets/webtoon/ep43/en/10.webp",
+          "assets/webtoon/ep43/en/11.webp",
+          "assets/webtoon/ep43/en/12.webp",
+          "assets/webtoon/ep43/en/13.webp",
+          "assets/webtoon/ep43/en/14.webp",
+          "assets/webtoon/ep43/en/15.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep43/en/01.webp",
+          "assets/webtoon/ep43/en/02.webp",
+          "assets/webtoon/ep43/en/03.webp",
+          "assets/webtoon/ep43/en/04.webp",
+          "assets/webtoon/ep43/en/05.webp",
+          "assets/webtoon/ep43/en/06.webp",
+          "assets/webtoon/ep43/en/07.webp",
+          "assets/webtoon/ep43/en/08.webp",
+          "assets/webtoon/ep43/en/09.webp",
+          "assets/webtoon/ep43/en/10.webp",
+          "assets/webtoon/ep43/en/11.webp",
+          "assets/webtoon/ep43/en/12.webp",
+          "assets/webtoon/ep43/en/13.webp",
+          "assets/webtoon/ep43/en/14.webp",
+          "assets/webtoon/ep43/en/15.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "ep44",
+      "number": 44,
+      "ep": 44,
+      "bonus": false,
+      "date": "2026-12-30",
+      "title": {
+        "ko": "나도 아빠와 같이 자고 싶은데 너무 더워요",
+        "en": "I Want to Sleep with Dad Too, but It’s Too Hot",
+        "ja": "パパと一緒に寝たいのに 暑すぎるの"
+      },
+      "thumbnail": "assets/webtoon/ep44/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep44/ko/01.webp",
+          "assets/webtoon/ep44/ko/02.webp",
+          "assets/webtoon/ep44/ko/03.webp",
+          "assets/webtoon/ep44/ko/04.webp",
+          "assets/webtoon/ep44/ko/05.webp",
+          "assets/webtoon/ep44/ko/06.webp",
+          "assets/webtoon/ep44/ko/07.webp",
+          "assets/webtoon/ep44/ko/08.webp",
+          "assets/webtoon/ep44/ko/09.webp",
+          "assets/webtoon/ep44/ko/10.webp",
+          "assets/webtoon/ep44/ko/11.webp",
+          "assets/webtoon/ep44/ko/12.webp",
+          "assets/webtoon/ep44/ko/13.webp",
+          "assets/webtoon/ep44/ko/14.webp",
+          "assets/webtoon/ep44/ko/15.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep44/en/01.webp",
+          "assets/webtoon/ep44/en/02.webp",
+          "assets/webtoon/ep44/en/03.webp",
+          "assets/webtoon/ep44/en/04.webp",
+          "assets/webtoon/ep44/en/05.webp",
+          "assets/webtoon/ep44/en/06.webp",
+          "assets/webtoon/ep44/en/07.webp",
+          "assets/webtoon/ep44/en/08.webp",
+          "assets/webtoon/ep44/en/09.webp",
+          "assets/webtoon/ep44/en/10.webp",
+          "assets/webtoon/ep44/en/11.webp",
+          "assets/webtoon/ep44/en/12.webp",
+          "assets/webtoon/ep44/en/13.webp",
+          "assets/webtoon/ep44/en/14.webp",
+          "assets/webtoon/ep44/en/15.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep44/en/01.webp",
+          "assets/webtoon/ep44/en/02.webp",
+          "assets/webtoon/ep44/en/03.webp",
+          "assets/webtoon/ep44/en/04.webp",
+          "assets/webtoon/ep44/en/05.webp",
+          "assets/webtoon/ep44/en/06.webp",
+          "assets/webtoon/ep44/en/07.webp",
+          "assets/webtoon/ep44/en/08.webp",
+          "assets/webtoon/ep44/en/09.webp",
+          "assets/webtoon/ep44/en/10.webp",
+          "assets/webtoon/ep44/en/11.webp",
+          "assets/webtoon/ep44/en/12.webp",
+          "assets/webtoon/ep44/en/13.webp",
+          "assets/webtoon/ep44/en/14.webp",
+          "assets/webtoon/ep44/en/15.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
+      "id": "bonus03",
+      "number": 146,
+      "ep": null,
+      "bonus": true,
+      "date": "2026-12-28",
+      "title": {
+        "ko": "몰리가 챗GPT한테 자기 평가를 물어봤다",
+        "en": "몰리가 챗GPT한테 자기 평가를 물어봤다",
+        "ja": "몰리가 챗GPT한테 자기 평가를 물어봤다"
+      },
+      "thumbnail": "assets/webtoon/bonus03/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/bonus03/ko/01.webp",
+          "assets/webtoon/bonus03/ko/02.webp",
+          "assets/webtoon/bonus03/ko/03.webp",
+          "assets/webtoon/bonus03/ko/04.webp",
+          "assets/webtoon/bonus03/ko/05.webp",
+          "assets/webtoon/bonus03/ko/06.webp",
+          "assets/webtoon/bonus03/ko/07.webp",
+          "assets/webtoon/bonus03/ko/08.webp",
+          "assets/webtoon/bonus03/ko/09.webp"
+        ],
+        "en": [],
+        "ja": []
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "id": "bonus04",
+      "number": 147,
+      "ep": null,
+      "bonus": true,
+      "date": "2026-12-29",
+      "title": {
+        "ko": "몰리가 챗GPT한테 아빠 평가를 물어봤다",
+        "en": "몰리가 챗GPT한테 아빠 평가를 물어봤다",
+        "ja": "몰리가 챗GPT한테 아빠 평가를 물어봤다"
+      },
+      "thumbnail": "assets/webtoon/bonus04/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/bonus04/ko/01.webp",
+          "assets/webtoon/bonus04/ko/02.webp",
+          "assets/webtoon/bonus04/ko/03.webp",
+          "assets/webtoon/bonus04/ko/04.webp",
+          "assets/webtoon/bonus04/ko/05.webp",
+          "assets/webtoon/bonus04/ko/06.webp",
+          "assets/webtoon/bonus04/ko/07.webp",
+          "assets/webtoon/bonus04/ko/08.webp",
+          "assets/webtoon/bonus04/ko/09.webp"
+        ],
+        "en": [],
+        "ja": []
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [],
+        "ja": []
+      }
+    }
+  ]
+}

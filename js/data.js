@@ -207,9 +207,21 @@ export const FEATURED_SONGS = [
       ja: "屋外で一緒にいるモリーとマカ",
     },
   },
+  {
+    id: "UhJ5QflzRa4",
+    lang: "ko",
+    title: "「몰리와 마카가 만나는 모든 순간」",
+    photoAlt: {
+      ko: "운동장에 함께 있는 몰리와 마카",
+      en: "Molly and Maca together on the playground",
+      ja: "運動場で一緒にいるモリーとマカ",
+    },
+  },
   { id: "5kVGJo50xZY", lang: "en", title: "How'd I Get So Lucky?" },
   { id: "UTU7Z59cuM4", lang: "ja", title: "「おかえり、ただいま」" },
 ];
+
+export const MENU_PAGES = ["webtoon", "songs", "mv", "stories", "games"];
 
 export const GALLERY = [
   {

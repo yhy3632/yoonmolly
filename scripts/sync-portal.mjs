@@ -67,11 +67,18 @@ function ensureStylesheet(html, prefix) {
   return html.replace("</head>", `${tag}  </head>`);
 }
 
-function prefixNestedPaths(html) {
-  return html.replace(/\b(href|src|srcset)="([^"]*)"/g, (all, attr, value) => {
-    if (!value || /^(https?:|mailto:|data:|#)/.test(value) || value.startsWith("../")) return all;
-    if (value === "./") return `${attr}="../"`;
-    return `${attr}="../${value}"`;
+function pathPrefix(rel) {
+  const depth = rel.split("/").length - 1;
+  return depth > 0 ? "../".repeat(depth) : "";
+}
+
+function prefixNestedPaths(html, prefix) {
+  if (!prefix) return html;
+  return html.replace(/\b(href|src|srcset|data-story-base)="([^"]*)"/g, (all, attr, value) => {
+    if (!value || /^(https?:|mailto:|data:|#)/.test(value) || value.startsWith("../") || value.startsWith(prefix)) return all;
+    if (value === "./") return `${attr}="${prefix}"`;
+    if (value.startsWith("./")) return `${attr}="${prefix}${value.slice(2)}"`;
+    return `${attr}="${prefix}${value}"`;
   });
 }
 
@@ -143,6 +150,7 @@ function patchData(js) {
 
 `;
   let next = js
+    .replaceAll('"/__cursor/assets/', '"assets/')
     .replaceAll('"/__cursor/assets/audio/', '"assets/audio/')
     .replaceAll('"/assets/', '"assets/')
     .replaceAll("`/assets/", "`assets/")
@@ -190,7 +198,7 @@ function collectRefs(text, baseUrl) {
     /(?:href|src|srcset)=["']([^"']+)["']/g,
     /url\(["']?([^"')]+)["']?\)/g,
     /["'](\/(?:assets|css|js)\/[^"']+)["']/g,
-    /["'](\/__cursor\/assets\/audio\/[^"']+)["']/g,
+    /["'](\/__cursor\/assets\/[^"']+)["']/g,
     /["'](\/(?:og\.jpg|favicon\.ico|apple-touch-icon\.png|robots\.txt|sitemap\.xml))["']/g,
   ];
   for (const pattern of patterns) {
@@ -198,7 +206,7 @@ function collectRefs(text, baseUrl) {
       const raw = match[1].split(",")[0].trim().split(/\s+/)[0];
       if (!raw || raw.startsWith("http") || raw.startsWith("data:") || raw.startsWith("#") || raw.startsWith("mailto:")) continue;
       const path = new URL(raw, baseUrl).pathname;
-      if (path.endsWith("/") && path !== "/" && path !== "/en/" && path !== "/ja/") continue;
+      if (path.endsWith("/") && !/^\/(?:(?:en|ja)\/)?(?:stories|songs|mv|webtoon|games)?\/?$/.test(path) && !/^\/stories\/[^/]+\/$/.test(path) && !/^\/(?:en|ja)\/stories\/[^/]+\/$/.test(path)) continue;
       refs.add(path);
     }
   }
@@ -207,7 +215,7 @@ function collectRefs(text, baseUrl) {
 
 async function fetchLive(liveUrl, staging) {
   const origin = liveUrl.replace(/\/$/, "");
-  const queue = ["/", "/en/", "/ja/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/css/styles.css", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js"];
+  const queue = ["/", "/en/", "/ja/", "/stories/", "/en/stories/", "/ja/stories/", "/songs/", "/en/songs/", "/ja/songs/", "/mv/", "/en/mv/", "/ja/mv/", "/webtoon/", "/en/webtoon/", "/ja/webtoon/", "/games/", "/en/games/", "/ja/games/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/css/styles.css", "/data/webtoon.json", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/js/site.js", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js", "/js/paths.js", "/js/stories-page.js", "/js/webtoon-page.js", "/js/songs-page.js", "/js/mv-page.js"];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
@@ -226,6 +234,18 @@ async function fetchLive(liveUrl, staging) {
   for (const file of AUDIO) {
     await download(`${origin}/__cursor/assets/audio/${file}`, join(staging, "assets/audio", file));
   }
+  const manifest = JSON.parse(readFileSync(join(staging, "data/webtoon.json"), "utf8"));
+  const webtoonFiles = new Set();
+  for (const episode of manifest.episodes || []) {
+    webtoonFiles.add(episode.thumbnail);
+    for (const lang of ["ko", "en", "ja"]) {
+      for (const panel of episode.panels?.[lang] || []) webtoonFiles.add(panel);
+    }
+  }
+  for (const src of webtoonFiles) {
+    const path = String(src).replace(/^\/?__cursor\/assets\//, "").replace(/^assets\//, "");
+    await download(`${origin}/__cursor/assets/${path}`, join(staging, "assets", path));
+  }
 }
 
 function publishFromStaging(staging) {
@@ -239,9 +259,10 @@ function publishFromStaging(staging) {
       let html = readFileSync(file, "utf8");
       html = rewriteSiteUrls(html);
       html = rewriteRootPaths(html);
-      const nested = rel === "en/index.html" || rel === "ja/index.html";
-      if (nested) html = prefixNestedPaths(html);
-      html = ensureStylesheet(html, nested ? "../" : "");
+      const prefix = pathPrefix(rel);
+      html = prefixNestedPaths(html, prefix);
+      html = html.replaceAll("__cursor/assets/", "assets/");
+      html = ensureStylesheet(html, prefix);
       writeFileSync(dest, html);
     } else if (rel === "js/app.js") {
       writeFileSync(dest, patchApp(readFileSync(file, "utf8")));
@@ -249,6 +270,8 @@ function publishFromStaging(staging) {
       writeFileSync(dest, patchData(readFileSync(file, "utf8")));
     } else if (rel === "robots.txt" || rel === "sitemap.xml") {
       writeFileSync(dest, rewriteSiteUrls(readFileSync(file, "utf8")));
+    } else if (/\.(json|js|css|html)$/.test(rel)) {
+      writeFileSync(dest, readFileSync(file, "utf8").replaceAll("/__cursor/assets/", "assets/").replaceAll("__cursor/assets/", "assets/"));
     } else {
       cpSync(file, dest);
     }
@@ -267,6 +290,18 @@ function assertMirror() {
     "og.jpg",
     "css/styles.css",
     "js/analytics.js",
+    "js/site.js",
+    "stories/index.html",
+    "en/stories/index.html",
+    "ja/stories/index.html",
+    "songs/index.html",
+    "mv/index.html",
+    "webtoon/index.html",
+    "games/index.html",
+    "data/webtoon.json",
+    "webtoon/ep01/index.html",
+    "assets/webtoon/ep01/thumb.webp",
+    "assets/stories/25/cover.jpg",
     "assets/fonts/Pretendard-subset.woff2",
     "assets/fonts/NotoSansJP-subset.woff2",
     "CNAME",
@@ -278,7 +313,17 @@ function assertMirror() {
   for (const file of AUDIO) {
     if (!existsSync(join(ROOT, "assets/audio", file))) fail(`Mirror is missing assets/audio/${file}`);
   }
-  const pages = ["index.html", "en/index.html", "ja/index.html"].map((file) => readFileSync(join(ROOT, file), "utf8"));
+  const pages = [
+    "index.html",
+    "en/index.html",
+    "ja/index.html",
+    "stories/index.html",
+    "en/stories/index.html",
+    "songs/index.html",
+    "mv/index.html",
+    "webtoon/index.html",
+    "games/index.html",
+  ].map((file) => readFileSync(join(ROOT, file), "utf8"));
   for (const html of pages) {
     if (html.includes(SOURCE_HOST)) fail("A mirrored page still points at the Grok Build host.");
     if (html.includes("noindex")) fail("A mirrored page contains noindex.");
@@ -307,12 +352,20 @@ function assertMirror() {
   if (!japanese.includes('<link rel="stylesheet" href="../css/styles.css" />')) {
     fail("Japanese page is missing the stylesheet link.");
   }
-  if (!english.includes('src="../js/app.js"') || !english.includes('src="../assets/hero-main.jpg')) {
+  if (!english.includes('src="../js/site.js"') || !english.includes("gallery_04.jpg")) {
     fail("English page paths are not relative to the site root.");
   }
+  const story = readFileSync(join(ROOT, "stories/index.html"), "utf8");
+  if (!story.includes('href="../css/styles.css"')) fail("Stories index is missing a relative stylesheet.");
+  const englishStories = readFileSync(join(ROOT, "en/stories/index.html"), "utf8");
+  if (!englishStories.includes('href="../../css/styles.css"')) fail("English stories index is missing a relative stylesheet.");
   const data = readFileSync(join(ROOT, "js/data.js"), "utf8");
   if (data.includes("`/assets/") || data.includes('"/assets/') || data.includes("/__cursor/")) {
     fail("Mirrored data.js still uses a host-root asset path.");
+  }
+  const webtoon = readFileSync(join(ROOT, "data/webtoon.json"), "utf8");
+  if (webtoon.includes("/__cursor/") || webtoon.includes('"/assets/')) {
+    fail("Mirrored webtoon manifest still uses a host-root asset path.");
   }
   const sitemap = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
   const robots = readFileSync(join(ROOT, "robots.txt"), "utf8");
@@ -338,6 +391,12 @@ if (source) {
   const audioDir = join(source, "__cursor/assets/audio");
   if (!existsSync(audioDir)) fail(`Song files are missing from ${audioDir}`);
   copyTree(audioDir, join(staging, "assets/audio"));
+  const webtoonDir = join(source, "__cursor/assets/webtoon");
+  if (!existsSync(webtoonDir)) fail(`Webtoon files are missing from ${webtoonDir}`);
+  copyTree(webtoonDir, join(staging, "assets/webtoon"));
+  const storiesDir = join(source, "__cursor/assets/stories");
+  if (!existsSync(storiesDir)) fail(`Story photos are missing from ${storiesDir}`);
+  copyTree(storiesDir, join(staging, "assets/stories"));
 } else {
   await fetchLive(live, staging);
 }
