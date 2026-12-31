@@ -380,9 +380,9 @@ function bindMusic() {
   });
   audio.addEventListener("play", paint);
   audio.addEventListener("pause", paint);
-  if (lyrics) lyrics.hidden = false;
-  lyricsToggle?.setAttribute("aria-expanded", "true");
-  if (lyricsToggle) lyricsToggle.textContent = t(lang(), "rainbowLyricsHide");
+  if (lyrics) lyrics.hidden = true;
+  lyricsToggle?.setAttribute("aria-expanded", "false");
+  if (lyricsToggle) lyricsToggle.textContent = t(lang(), "rainbowLyricsShow");
   bindLyricSeek(lyrics, audio);
   audio.addEventListener("timeupdate", () => {
     if (!lyrics || lyrics.hidden || !lyricLines.length) return;
@@ -397,6 +397,9 @@ function bindMusic() {
     if (lyrics) lyrics.hidden = !opening;
     lyricsToggle.setAttribute("aria-expanded", opening ? "true" : "false");
     lyricsToggle.textContent = opening ? t(lang(), "rainbowLyricsHide") : t(lang(), "rainbowLyricsShow");
+    if (opening && lyrics && lyricLines.length) {
+      lyricPainted = paintLyrics(lyrics, lyricLines, audio.currentTime || 0, { scroll: true });
+    }
   });
   button.addEventListener("click", async () => {
     if (audio.paused) {

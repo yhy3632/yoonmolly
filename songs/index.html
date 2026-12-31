@@ -96,9 +96,16 @@
             <button type="button" class="play-btn secondary" data-song-repeat="one">한 곡 반복</button>
             <button type="button" class="play-btn secondary" data-song-repeat="off">반복 끄기</button>
           </div>
-          <h2>가사</h2>
-          <div class="lyric-lines" data-song-lyrics>이 곡의 가사는 아직 올라오지 않았습니다.</div>
-          <div class="song-list" data-song-list></div>
+          <div class="songs-layout">
+            <div class="song-list" data-song-list></div>
+            <section class="lyrics-panel" data-lyrics-panel>
+              <div class="lyrics-panel-head">
+                <h2>가사</h2>
+                <button type="button" class="play-btn secondary lyrics-close" data-lyrics-close>가사 접기</button>
+              </div>
+              <div class="lyric-lines" data-song-lyrics>이 곡의 가사는 아직 올라오지 않았습니다.</div>
+            </section>
+          </div>
         </section>
         <div class="song-dock" data-song-player>
           <audio data-song-audio preload="none"></audio>
@@ -109,6 +116,10 @@
             <strong data-song-title></strong>
           </div>
           <input data-song-progress type="range" min="0" max="1" step="0.001" value="0" />
+          <div class="lyric-compact" data-lyric-compact>
+            <button type="button" class="lyric-compact-toggle" data-lyrics-expand aria-expanded="false">전체 가사</button>
+            <div class="lyric-lines lyric-compact-window" data-song-lyrics-compact>이 곡의 가사는 아직 올라오지 않았습니다.</div>
+          </div>
         </div>
     </main>
     <footer class="site-footer">

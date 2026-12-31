@@ -2,6 +2,7 @@ import { PLAYLIST, START_TRACK_BY_LANG, availablePlaylist } from "./data.js";
 import { t } from "./i18n.js";
 import { track } from "./analytics.js";
 import { fromRoot } from "./paths.js";
+import { closeOverlay, overlayIs, pushOverlay } from "./overlay-history.js";
 import { bindLyricSeek, loadLyrics, paintLyrics, renderLyrics } from "./synced-lyrics.js";
 
 const MODE_KEY = "yoon-molly-song-mode";
@@ -37,6 +38,10 @@ export function initSongsPage() {
   const playBtn = root.querySelector("[data-song-play]");
   const progress = root.querySelector("[data-song-progress]");
   const lyrics = document.querySelector("[data-song-lyrics]");
+  const compact = document.querySelector("[data-song-lyrics-compact]");
+  const expandBtn = document.querySelector("[data-lyrics-expand]");
+  const closeBtn = document.querySelector("[data-lyrics-close]");
+  const lyricViews = [lyrics, compact].filter(Boolean);
   let tracks = orderedTracks();
   let queue = tracks.map((track) => track.id);
   let index = Math.max(0, queue.indexOf(START_TRACK_BY_LANG[lang()] || queue[0]));
@@ -140,6 +145,39 @@ export function initSongsPage() {
     });
   }
 
+  function phoneLayout() {
+    return window.matchMedia("(max-width: 719px)").matches;
+  }
+
+  function centerCompact() {
+    const active = compact?.querySelector(".lyric-line.is-current");
+    if (!active || !compact) return;
+    const top = active.getBoundingClientRect().top - compact.getBoundingClientRect().top + compact.scrollTop - (compact.clientHeight - active.offsetHeight) / 2;
+    compact.scrollTop = Math.max(0, top);
+  }
+
+  function paintLyricViews({ scroll = true } = {}) {
+    let current = -1;
+    const followFull = scroll && (!phoneLayout() || document.body.classList.contains("lyrics-open"));
+    if (lyrics) current = paintLyrics(lyrics, lyricLines, audio.currentTime || 0, { scroll: followFull });
+    if (compact) {
+      paintLyrics(compact, lyricLines, audio.currentTime || 0, { scroll: false });
+      if (scroll) centerCompact();
+    }
+    return current;
+  }
+
+  function setLyricsOpen(open) {
+    document.body.classList.toggle("lyrics-open", open);
+    expandBtn?.setAttribute("aria-expanded", open ? "true" : "false");
+    if (expandBtn) expandBtn.textContent = open ? t(lang(), "lyricsClose") : t(lang(), "lyricsExpand");
+    if (open && lyrics && lyricLines.length) paintLyrics(lyrics, lyricLines, audio.currentTime || 0, { scroll: true });
+  }
+
+  function requestCloseLyrics() {
+    if (!closeOverlay("lyrics")) setLyricsOpen(false);
+  }
+
   function showTrack(track, { autoplay = false } = {}) {
     if (!track) return;
     audio.src = audioSrc(track.file);
@@ -147,12 +185,12 @@ export function initSongsPage() {
     lyricSong = track.id;
     lyricLines = [];
     lyricPainted = -2;
-    if (lyrics) renderLyrics(lyrics, [], t(lang(), "lyricsMissing"));
+    lyricViews.forEach((view) => renderLyrics(view, [], t(lang(), "lyricsMissing")));
     loadLyrics(track.id).then((lines) => {
-      if (lyricSong !== track.id || !lyrics) return;
+      if (lyricSong !== track.id || !lyricViews.length) return;
       lyricLines = lines;
-      renderLyrics(lyrics, lines, t(lang(), "lyricsMissing"));
-      lyricPainted = paintLyrics(lyrics, lyricLines, audio.currentTime || 0);
+      lyricViews.forEach((view) => renderLyrics(view, lines, t(lang(), "lyricsMissing")));
+      lyricPainted = paintLyricViews({ scroll: true });
     });
     if (autoplay) audio.play().catch(() => {});
     playBtn.textContent = audio.paused ? "▶" : "❚❚";
@@ -227,14 +265,40 @@ export function initSongsPage() {
   });
   audio.addEventListener("timeupdate", () => {
     if (progress && audio.duration) progress.value = String(audio.currentTime / audio.duration);
-    if (!lyrics || !lyricLines.length) return;
-    const next = paintLyrics(lyrics, lyricLines, audio.currentTime, { scroll: false });
+    if (!lyricLines.length) return;
+    const next = paintLyricViews({ scroll: false });
     if (next !== lyricPainted) {
       lyricPainted = next;
-      paintLyrics(lyrics, lyricLines, audio.currentTime, { scroll: true });
+      paintLyricViews({ scroll: true });
     }
   });
-  bindLyricSeek(lyrics, audio);
+  lyricViews.forEach((view) => bindLyricSeek(view, audio));
+  expandBtn?.addEventListener("click", () => {
+    const opening = !document.body.classList.contains("lyrics-open");
+    if (opening) {
+      setLyricsOpen(true);
+      if (!overlayIs("lyrics")) pushOverlay("lyrics");
+    } else {
+      requestCloseLyrics();
+    }
+  });
+  closeBtn?.addEventListener("click", requestCloseLyrics);
+  compact?.addEventListener("click", (event) => {
+    if (event.target.closest(".lyric-line") || !phoneLayout()) return;
+    if (document.body.classList.contains("lyrics-open")) return;
+    setLyricsOpen(true);
+    if (!overlayIs("lyrics")) pushOverlay("lyrics");
+  });
+  window.addEventListener("popstate", () => {
+    if (overlayIs("lyrics")) setLyricsOpen(true);
+    else if (document.body.classList.contains("lyrics-open")) setLyricsOpen(false);
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.body.classList.contains("lyrics-open")) requestCloseLyrics();
+  });
+  window.matchMedia("(max-width: 719px)").addEventListener("change", () => {
+    if (!phoneLayout() && document.body.classList.contains("lyrics-open")) requestCloseLyrics();
+  });
   progress?.addEventListener("input", () => {
     if (!audio.duration) return;
     audio.currentTime = Number(progress.value) * audio.duration;
