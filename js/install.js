@@ -176,6 +176,11 @@ export function initInstall() {
     }
     if (!banner.hidden) hideBanner();
   });
+  window.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !banner || banner.hidden) return;
+    rememberDismiss();
+    if (!closeOverlay("install")) hideBanner();
+  });
   window.addEventListener("appinstalled", () => {
     trackInstall("appinstalled");
     hideBanner();

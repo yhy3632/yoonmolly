@@ -6,6 +6,16 @@ import { closeOverlay, overlayIs, pushOverlay, replaceOverlay } from "./overlay-
 
 const MUSIC_KEY = "yoon-molly-rainbow-music";
 const MUSIC_VOLUME = 0.5;
+
+function clampVolume(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return 0;
+  return Math.min(1, Math.max(0, number));
+}
+
+function setVolume(audio, value) {
+  audio.volume = clampVolume(value);
+}
 const GESTURES = ["pointerdown", "touchstart", "keydown", "scroll"];
 
 function lang() {
@@ -269,7 +279,7 @@ function bindMusic() {
   audio.preload = "auto";
   audio.playsInline = true;
   audio.setAttribute("playsinline", "");
-  audio.volume = 0;
+  setVolume(audio, 0);
   let hint = document.querySelector("[data-rainbow-music-hint]");
   if (!hint) {
     hint = document.createElement("p");
@@ -309,12 +319,12 @@ function bindMusic() {
   const fadeIn = () => {
     cancelAnimationFrame(fadeFrame);
     const startedAt = performance.now();
-    const from = audio.volume;
+    const from = clampVolume(audio.volume);
     const step = (now) => {
-      const progress = Math.min(1, (now - startedAt) / 1400);
-      audio.volume = from + (MUSIC_VOLUME - from) * progress;
+      const progress = Math.min(1, Math.max(0, (now - startedAt) / 1400));
+      setVolume(audio, from + (MUSIC_VOLUME - from) * progress);
       if (progress < 1 && !audio.paused) fadeFrame = requestAnimationFrame(step);
-      else audio.volume = MUSIC_VOLUME;
+      else setVolume(audio, MUSIC_VOLUME);
     };
     fadeFrame = requestAnimationFrame(step);
   };
@@ -342,7 +352,7 @@ function bindMusic() {
         markStarted();
         track("rainbow_music_play", { song_title: t(lang(), "rainbowSongTitle") });
       } else {
-        audio.volume = MUSIC_VOLUME;
+        setVolume(audio, MUSIC_VOLUME);
         paint();
       }
       return true;
@@ -375,7 +385,7 @@ function bindMusic() {
   audio.addEventListener("ended", () => {
     trackIndex = (trackIndex + 1) % tracks.length;
     loadTrack();
-    audio.volume = MUSIC_VOLUME;
+    setVolume(audio, MUSIC_VOLUME);
     audio.play().catch(() => {});
   });
   audio.addEventListener("play", paint);
@@ -432,6 +442,13 @@ export async function initRainbowPage() {
   });
   window.addEventListener("popstate", syncLetterFromHistory);
   window.addEventListener("hashchange", syncLetterFromHistory);
+  window.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const detail = document.querySelector("[data-letter-detail]");
+    if (!detail || detail.hidden) return;
+    event.preventDefault();
+    closeLetter();
+  });
   try {
     const letters = await loadLetters();
     wallLetters = letters;

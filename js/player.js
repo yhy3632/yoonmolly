@@ -49,6 +49,17 @@ function storeVolume(value) {
   }
 }
 
+function clampVolume(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return 0;
+  return Math.min(1, Math.max(0, number));
+}
+
+function setVolume(value) {
+  volume = clampVolume(value);
+  if (audio) audio.volume = volume;
+}
+
 function tracks() {
   return availablePlaylist();
 }
@@ -109,7 +120,7 @@ async function playCurrent() {
   if (!audio.src.endsWith(track.file)) {
     audio.src = track.file;
   }
-  audio.volume = volume;
+  setVolume(volume);
   try {
     await audio.play();
     started = true;
@@ -173,7 +184,7 @@ export function initPlayer(initialLang) {
   trackId = list[index]?.id || "";
   const track = currentTrack();
   if (track) audio.src = track.file;
-  audio.volume = volume;
+  setVolume(volume);
 
   if (!root) return;
 
@@ -197,8 +208,7 @@ export function initPlayer(initialLang) {
   });
 
   root.querySelector("[data-player-volume]")?.addEventListener("input", (event) => {
-    volume = Number(event.target.value);
-    audio.volume = volume;
+    setVolume(event.target.value);
     storeVolume(volume);
   });
 

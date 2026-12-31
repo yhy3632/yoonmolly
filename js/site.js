@@ -22,6 +22,8 @@ function readQueryLang() {
   return isLang(value) ? value : null;
 }
 
+const FIRST_VISIT_KEY = "yoon-molly-first-visit";
+
 function readStoredLang() {
   try {
     const value = localStorage.getItem(SITE.storageKey);
@@ -37,6 +39,38 @@ function storeLang(lang) {
   } catch {
     /* private mode */
   }
+}
+
+function firstVisitSeen() {
+  try {
+    return localStorage.getItem(FIRST_VISIT_KEY) === "1";
+  } catch {
+    return true;
+  }
+}
+
+function markFirstVisit() {
+  try {
+    localStorage.setItem(FIRST_VISIT_KEY, "1");
+  } catch {
+    /* private mode */
+  }
+}
+
+function isCrawler() {
+  const ua = navigator.userAgent || "";
+  return /bot|spider|crawl|slurp|bingpreview|facebookexternalhit|embedly|quora|pinterest|redditbot|applebot|yandex|baidu|duckduck|semrush|ahrefs|mj12bot|dotbot|petalbot|bytespider|gptbot|claudebot|anthropic|google-inspectiontool|mediapartners/i.test(ua);
+}
+
+function browserLang() {
+  const list = [...(navigator.languages || []), navigator.language].filter(Boolean);
+  for (const item of list) {
+    const code = String(item).toLowerCase();
+    if (code === "ko" || code.startsWith("ko-")) return "ko";
+    if (code === "ja" || code.startsWith("ja-")) return "ja";
+    if (code === "en" || code.startsWith("en-")) return "en";
+  }
+  return "ko";
 }
 
 function applyLanguage(lang) {
@@ -225,16 +259,21 @@ function boot() {
   const onKoreanHome = (location.pathname === "/" || location.pathname === "/index.html") && !section;
 
   if (queryLang && queryLang !== pathLang) {
+    markFirstVisit();
     location.replace(pageHref(queryLang, section));
     return;
   }
-  if (onKoreanHome && !queryLang) {
-    const stored = readStoredLang();
-    if (stored && stored !== "ko") {
-      location.replace(pageHref(stored));
+  // An opened URL stays put. Browser language may choose a home only on the
+  // first visit to "/", and never for crawlers or after a saved switcher choice.
+  if (onKoreanHome && !queryLang && !firstVisitSeen() && !readStoredLang() && !isCrawler()) {
+    markFirstVisit();
+    const detected = browserLang();
+    if (detected !== "ko") {
+      location.replace(pageHref(detected));
       return;
     }
   }
+  markFirstVisit();
 
   bindLanguage();
   bindMoreNav();
@@ -242,7 +281,6 @@ function boot() {
   applyLanguage(pathLang);
   softenBottomLabels();
   markCurrentNav();
-  storeLang(pathLang);
 
   const page = document.body.dataset.page;
   if (page === "stories" || page === "story") initStoriesPage();

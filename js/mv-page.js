@@ -2,7 +2,7 @@ import { FEATURED_SONGS, songThumbUrl } from "./data.js";
 import { t } from "./i18n.js";
 import { track } from "./analytics.js";
 import { fromRoot } from "./paths.js";
-import { overlayIs, pushOverlay } from "./overlay-history.js";
+import { closeOverlay, overlayIs, pushOverlay } from "./overlay-history.js";
 
 function lang() {
   const value = document.documentElement.lang;
@@ -190,12 +190,20 @@ export function initMvPage() {
     shuffle = event.target.checked;
   });
   document.querySelector("[data-mv-next]")?.addEventListener("click", playNext);
-  window.addEventListener("popstate", () => {
-    if (overlayIs("mv")) return;
+  function hideStage() {
     if (stage.hidden) return;
     stage.hidden = true;
     playingId = "";
     paintPlaying();
     player?.stopVideo?.();
+  }
+
+  window.addEventListener("popstate", () => {
+    if (overlayIs("mv")) return;
+    hideStage();
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || stage.hidden) return;
+    if (!closeOverlay("mv")) hideStage();
   });
 }

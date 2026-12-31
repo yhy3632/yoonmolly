@@ -33,6 +33,7 @@ export function initSongsPage() {
   const root = document.querySelector("[data-song-player]");
   if (!root) return;
   const audio = root.querySelector("[data-song-audio]");
+  if (audio) audio.volume = Math.min(1, Math.max(0, Number(audio.volume)));
   const listEl = document.querySelector("[data-song-list]");
   const titleEl = root.querySelector("[data-song-title]");
   const playBtn = root.querySelector("[data-song-play]");

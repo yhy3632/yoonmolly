@@ -25,6 +25,8 @@ function readQueryLang() {
   return isLang(value) ? value : null;
 }
 
+const FIRST_VISIT_KEY = "yoon-molly-first-visit";
+
 function readStoredLang() {
   try {
     const value = localStorage.getItem(SITE.storageKey);
@@ -40,6 +42,38 @@ function storeLang(lang) {
   } catch {
     /* private mode */
   }
+}
+
+function firstVisitSeen() {
+  try {
+    return localStorage.getItem(FIRST_VISIT_KEY) === "1";
+  } catch {
+    return true;
+  }
+}
+
+function markFirstVisit() {
+  try {
+    localStorage.setItem(FIRST_VISIT_KEY, "1");
+  } catch {
+    /* private mode */
+  }
+}
+
+function isCrawler() {
+  const ua = navigator.userAgent || "";
+  return /bot|spider|crawl|slurp|bingpreview|facebookexternalhit|embedly|quora|pinterest|redditbot|applebot|yandex|baidu|duckduck|semrush|ahrefs|mj12bot|dotbot|petalbot|bytespider|gptbot|claudebot|anthropic|google-inspectiontool|mediapartners/i.test(ua);
+}
+
+function browserLang() {
+  const list = [...(navigator.languages || []), navigator.language].filter(Boolean);
+  for (const item of list) {
+    const code = String(item).toLowerCase();
+    if (code === "ko" || code.startsWith("ko-")) return "ko";
+    if (code === "ja" || code.startsWith("ja-")) return "ja";
+    if (code === "en" || code.startsWith("en-")) return "en";
+  }
+  return "ko";
 }
 
 function langPath(lang) {
@@ -406,16 +440,19 @@ function boot() {
   const onKoreanHome = homePath === "/" || homePath === "/yoonmolly" || homePath === "/yoonmolly/";
 
   if (queryLang && queryLang !== pathLang) {
+    markFirstVisit();
     window.location.replace(langPath(queryLang) + window.location.hash);
     return;
   }
-  if (onKoreanHome && !queryLang) {
-    const stored = readStoredLang();
-    if (stored && stored !== "ko") {
-      window.location.replace(langPath(stored) + window.location.hash);
+  if (onKoreanHome && !queryLang && !firstVisitSeen() && !readStoredLang() && !isCrawler()) {
+    markFirstVisit();
+    const detected = browserLang();
+    if (detected !== "ko") {
+      window.location.replace(langPath(detected) + window.location.hash);
       return;
     }
   }
+  markFirstVisit();
 
   applyAssetVersion();
   applyLinks();
@@ -423,7 +460,7 @@ function boot() {
   initGameGalleries();
   initPlayer(pathLang);
   initAnalytics();
-  applyLanguage(pathLang, { persist: true, updateUrl: false });
+  applyLanguage(pathLang, { persist: false, updateUrl: false });
   mobileHero.addEventListener("change", () => {
     applyHero(document.documentElement.lang || SITE.defaultLang);
   });
