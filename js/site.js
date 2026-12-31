@@ -60,11 +60,11 @@ function applyLanguage(lang) {
   });
   document.querySelectorAll("[data-lang]").forEach((link) => {
     const section = sectionFromPath();
-    const storyDetail = section === "stories" && /\/stories\/[^/]+/.test(location.pathname);
+    const storySlug = location.pathname.match(/\/stories\/([^/]+)\/?$/);
     const webtoonEpisode = location.pathname.match(/\/webtoon\/([^/]+)\/?$/);
     const rainbowAdmin = /\/rainbow-bridge\/admin\/?$/.test(location.pathname);
-    const targetSection = storyDetail && link.dataset.lang !== "ko"
-      ? "stories"
+    const targetSection = storySlug
+      ? `stories/${storySlug[1]}`
       : webtoonEpisode
         ? `webtoon/${webtoonEpisode[1]}`
         : rainbowAdmin

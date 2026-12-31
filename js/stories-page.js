@@ -21,8 +21,15 @@ function writeJson(key, value) {
   }
 }
 
-function essayId() {
+function essaySlug() {
   return document.body.dataset.essay || "";
+}
+
+function essayId() {
+  const id = essaySlug();
+  if (!id) return "";
+  const lang = document.documentElement.lang;
+  return lang === "en" || lang === "ja" ? `${lang}:${id}` : id;
 }
 
 function savePosition() {
@@ -31,7 +38,7 @@ function savePosition() {
   const positions = readJson(POS_KEY, {});
   positions[id] = Math.round(window.scrollY);
   writeJson(POS_KEY, positions);
-  writeJson(LAST_KEY, { id, y: positions[id], title: document.body.dataset.essayTitle || "" });
+  writeJson(LAST_KEY, { id: essaySlug(), y: positions[id], title: document.body.dataset.essayTitle || "" });
 }
 
 function restorePosition() {

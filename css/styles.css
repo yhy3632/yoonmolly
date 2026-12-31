@@ -1903,6 +1903,12 @@ body[data-page="webtoon-episode"] {
   color: var(--muted);
 }
 
+.story-fallback {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
 .rainbow-lyrics {
   margin: 8px 0 16px;
   padding: 14px 16px;
