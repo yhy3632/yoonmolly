@@ -186,8 +186,8 @@ function patchData(js) {
   if (!next.includes("function sitePath(")) next = helper + next;
   next = next
     .replace('ogImage: "og.jpg"', 'ogImage: sitePath("og.jpg")')
-    .replace('heroImage: "assets/hero-main.jpg"', 'heroImage: sitePath("assets/hero-main.jpg")')
-    .replace('heroMobileImage: "assets/hero-mobile.jpg"', 'heroMobileImage: sitePath("assets/hero-mobile.jpg")')
+    .replace(/heroImage: "(assets\/[^"]+)"/, 'heroImage: sitePath("$1")')
+    .replace(/heroMobileImage: "(assets\/[^"]+)"/, 'heroMobileImage: sitePath("$1")')
     .replaceAll('file: "assets/', 'file: sitePath("assets/')
     .replaceAll('.mp3",', '.mp3"),')
     .replaceAll('.jpg",', '.jpg"),');
@@ -431,6 +431,9 @@ function assertMirror() {
   const data = readFileSync(join(ROOT, "js/data.js"), "utf8");
   if (data.includes("`/assets/") || data.includes('"/assets/') || data.includes("/__cursor/")) {
     fail("Mirrored data.js still uses a host-root asset path.");
+  }
+  if (!data.includes('heroImage: sitePath("assets/hero/molly-hero-1440.jpg")')) {
+    fail("Mirrored data.js hero paths were not rewritten.");
   }
   const webtoon = readFileSync(join(ROOT, "data/webtoon.json"), "utf8");
   if (webtoon.includes("/__cursor/") || webtoon.includes('"/assets/')) {

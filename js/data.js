@@ -14,8 +14,8 @@ export const SITE = {
   langs: ["ko", "en", "ja"],
   title: "윤! 몰리 | Yoon! Molly",
   ogImage: sitePath("og.jpg"),
-  heroImage: "assets/hero/molly-hero-1440.jpg"),
-  heroMobileImage: "assets/hero/molly-hero-1440.jpg"),
+  heroImage: sitePath("assets/hero/molly-hero-1440.jpg"),
+  heroMobileImage: sitePath("assets/hero/molly-hero-1440.jpg"),
 };
 
 /** Bump this when image files are replaced under the same names. */
