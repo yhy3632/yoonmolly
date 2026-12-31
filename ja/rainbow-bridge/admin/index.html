@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>手紙の確認 | 虹の橋の向こうへの手紙</title>
+    <meta name="description" content="手紙の確認" />
+    <meta name="theme-color" content="#f6efe3" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="canonical" href="https://yoonmolly.com/ja/rainbow-bridge/admin/" />
+    <link rel="alternate" hreflang="ko" href="https://yoonmolly.com/rainbow-bridge/admin/" />
+    <link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/rainbow-bridge/admin/" />
+    <link rel="alternate" hreflang="ja" href="https://yoonmolly.com/ja/rainbow-bridge/admin/" />
+    <link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/rainbow-bridge/admin/" />
+    <link rel="icon" href="../../../assets/favicon.jpg?v=eyes-20261230" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=eyes-20261230" />
+    <link rel="stylesheet" href="../../../css/styles.css" />
+    <!-- Google tag (gtag.js) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      if (location.hostname === 'yoonmolly.com' || location.hostname === 'www.yoonmolly.com') {
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q2N3G3F36R';
+        document.head.appendChild(ga);
+        gtag('js', new Date());
+        gtag('config', 'G-Q2N3G3F36R');
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ユンモリー" />
+    <meta property="og:url" content="https://yoonmolly.com/ja/rainbow-bridge/admin/" />
+    <meta property="og:title" content="手紙の確認 | 虹の橋の向こうへの手紙" />
+    <meta property="og:description" content="手紙の確認" />
+    <meta property="og:image" content="https://yoonmolly.com/og.jpg" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="手紙の確認 | 虹の橋の向こうへの手紙" />
+    <meta name="twitter:description" content="手紙の確認" />
+    <meta name="twitter:image" content="https://yoonmolly.com/og.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "手紙の確認",
+  "url": "https://yoonmolly.com/ja/rainbow-bridge/admin/"
+}
+    </script>
+  </head>
+  <body data-page="rainbow-admin">
+    <a class="skip" href="#main">本文へスキップ</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../../../ja/">
+          <img src="../../../assets/favicon.jpg?v=eyes-20261230" alt="" width="40" height="40" />
+          <span class="brand-text">
+            <strong>ユン！モリー</strong>
+            <span>Yoon! Molly</span>
+          </span>
+        </a>
+        <nav class="lang" aria-label="言語">
+          <a href="../../../rainbow-bridge/admin/" data-lang="ko" hreflang="ko" lang="ko">한국어</a>
+          <a href="../../../en/rainbow-bridge/admin/" data-lang="en" hreflang="en" lang="en">EN</a>
+          <a href="../../../ja/rainbow-bridge/admin/" data-lang="ja" aria-current="page" hreflang="ja" lang="ja">日本語</a>
+        </nav>
+      </div>
+      <nav class="menu wrap" aria-label="メニュー">
+        <a href="../../../ja/" data-nav="home">ホーム</a>
+        <a href="../../../ja/webtoon/" data-nav="webtoon">ウェブトゥーン</a>
+        <a href="../../../ja/songs/" data-nav="songs">歌</a>
+        <a href="../../../ja/mv/" data-nav="mv">MV</a>
+        <a href="../../../ja/stories/" data-nav="stories">物語</a>
+        <a href="../../../ja/games/" data-nav="games">ゲーム</a>
+        <a href="../../../ja/rainbow-bridge/" data-nav="rainbow" aria-current="page">虹の橋</a>
+      </nav>
+    </header>
+    <main id="main" class="page-main wrap">
+      <h1>手紙の確認</h1>
+      <form class="letter-form admin-key" data-admin-form>
+        <label>管理キー<input data-admin-key type="password" autocomplete="current-password" required /></label>
+        <button type="submit" class="play-btn">確認リストを開く</button>
+        <p data-admin-status role="status"></p>
+      </form>
+      <section data-admin-panel hidden>
+        <label>すべて
+          <select data-admin-filter>
+            <option value="pending">確認待ち</option>
+            <option value="approved">公開</option>
+            <option value="rejected">却下</option>
+            <option value="all">すべて</option>
+          </select>
+        </label>
+        <p data-admin-empty>確認待ちの手紙はありません。</p>
+        <div data-admin-list></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-copy">© Yoon! Molly</p>
+      </div>
+    </footer>
+    <nav class="bottom-nav" aria-label="メニュー">
+      <a href="../../../ja/" data-nav="home">ホーム</a>
+      <a href="../../../ja/webtoon/" data-nav="webtoon">ウェブトゥーン</a>
+      <a href="../../../ja/songs/" data-nav="songs">歌</a>
+      <a href="../../../ja/mv/" data-nav="mv">MV</a>
+      <a href="../../../ja/stories/" data-nav="stories">物語</a>
+      <a href="../../../ja/games/" data-nav="games">ゲーム</a>
+      <a href="../../../ja/rainbow-bridge/" data-nav="rainbow" aria-current="page">虹の橋</a>
+    </nav>
+    <script type="module" src="../../../js/site.js"></script>
+  </body>
+</html>

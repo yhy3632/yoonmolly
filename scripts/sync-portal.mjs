@@ -26,6 +26,7 @@ const AUDIO = [
   "04_okaeri_tadaima.mp3",
   "05_na_da_keotgeodeun.mp3",
   "06_unni_tto_mannaseo.mp3",
+  "rainbow_bridge.mp3",
 ];
 
 function arg(name) {
@@ -206,7 +207,7 @@ function collectRefs(text, baseUrl) {
       const raw = match[1].split(",")[0].trim().split(/\s+/)[0];
       if (!raw || raw.startsWith("http") || raw.startsWith("data:") || raw.startsWith("#") || raw.startsWith("mailto:")) continue;
       const path = new URL(raw, baseUrl).pathname;
-      if (path.endsWith("/") && !/^\/(?:(?:en|ja)\/)?(?:stories|songs|mv|webtoon|games)?\/?$/.test(path) && !/^\/stories\/[^/]+\/$/.test(path) && !/^\/(?:en|ja)\/stories\/[^/]+\/$/.test(path)) continue;
+      if (path.endsWith("/") && !/^\/(?:(?:en|ja)\/)?(?:stories|songs|mv|webtoon|games|rainbow-bridge)?\/?$/.test(path) && !/^\/(?:(?:en|ja)\/)?rainbow-bridge\/admin\/$/.test(path) && !/^\/stories\/[^/]+\/$/.test(path) && !/^\/(?:en|ja)\/stories\/[^/]+\/$/.test(path) && !/^\/(?:(?:en|ja)\/)?webtoon\/[^/]+\/$/.test(path)) continue;
       refs.add(path);
     }
   }
@@ -215,7 +216,7 @@ function collectRefs(text, baseUrl) {
 
 async function fetchLive(liveUrl, staging) {
   const origin = liveUrl.replace(/\/$/, "");
-  const queue = ["/", "/en/", "/ja/", "/stories/", "/en/stories/", "/ja/stories/", "/songs/", "/en/songs/", "/ja/songs/", "/mv/", "/en/mv/", "/ja/mv/", "/webtoon/", "/en/webtoon/", "/ja/webtoon/", "/games/", "/en/games/", "/ja/games/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/css/styles.css", "/data/webtoon.json", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/js/site.js", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js", "/js/paths.js", "/js/stories-page.js", "/js/webtoon-page.js", "/js/songs-page.js", "/js/mv-page.js"];
+  const queue = ["/", "/en/", "/ja/", "/stories/", "/en/stories/", "/ja/stories/", "/songs/", "/en/songs/", "/ja/songs/", "/mv/", "/en/mv/", "/ja/mv/", "/webtoon/", "/en/webtoon/", "/ja/webtoon/", "/games/", "/en/games/", "/ja/games/", "/rainbow-bridge/", "/en/rainbow-bridge/", "/ja/rainbow-bridge/", "/rainbow-bridge/admin/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/css/styles.css", "/data/webtoon.json", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/js/site.js", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js", "/js/paths.js", "/js/stories-page.js", "/js/webtoon-page.js", "/js/songs-page.js", "/js/mv-page.js", "/js/rainbow-page.js", "/js/rainbow-admin.js"];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
@@ -298,6 +299,10 @@ function assertMirror() {
     "mv/index.html",
     "webtoon/index.html",
     "games/index.html",
+    "rainbow-bridge/index.html",
+    "rainbow-bridge/admin/index.html",
+    "js/rainbow-page.js",
+    "js/rainbow-admin.js",
     "data/webtoon.json",
     "webtoon/ep01/index.html",
     "assets/webtoon/ep01/thumb.webp",
@@ -323,6 +328,7 @@ function assertMirror() {
     "mv/index.html",
     "webtoon/index.html",
     "games/index.html",
+    "rainbow-bridge/index.html",
   ].map((file) => readFileSync(join(ROOT, file), "utf8"));
   for (const html of pages) {
     if (html.includes(SOURCE_HOST)) fail("A mirrored page still points at the Grok Build host.");

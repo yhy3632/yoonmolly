@@ -127,6 +127,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/games/" />
   </url>
   <url>
+    <loc>https://yoonmolly.com/rainbow-bridge/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/rainbow-bridge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/rainbow-bridge/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yoonmolly.com/ja/rainbow-bridge/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/rainbow-bridge/" />
+  </url>
+  <url>
+    <loc>https://yoonmolly.com/en/rainbow-bridge/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/rainbow-bridge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/rainbow-bridge/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yoonmolly.com/ja/rainbow-bridge/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/rainbow-bridge/" />
+  </url>
+  <url>
+    <loc>https://yoonmolly.com/ja/rainbow-bridge/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/rainbow-bridge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/rainbow-bridge/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yoonmolly.com/ja/rainbow-bridge/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/rainbow-bridge/" />
+  </url>
+  <url>
     <loc>https://yoonmolly.com/stories/24-friends-preface/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yoonmolly.com/stories/24-friends-preface/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/stories/24-friends-preface/" />

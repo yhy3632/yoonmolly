@@ -6,6 +6,8 @@ import { initStoriesPage } from "./stories-page.js";
 import { initWebtoonPage } from "./webtoon-page.js";
 import { initSongsPage } from "./songs-page.js";
 import { initMvPage } from "./mv-page.js";
+import { initRainbowPage } from "./rainbow-page.js";
+import { initRainbowAdmin } from "./rainbow-admin.js";
 
 const LANGS = SITE.langs;
 
@@ -58,11 +60,14 @@ function applyLanguage(lang) {
     const section = sectionFromPath();
     const storyDetail = section === "stories" && /\/stories\/[^/]+/.test(location.pathname);
     const webtoonEpisode = location.pathname.match(/\/webtoon\/([^/]+)\/?$/);
+    const rainbowAdmin = /\/rainbow-bridge\/admin\/?$/.test(location.pathname);
     const targetSection = storyDetail && link.dataset.lang !== "ko"
       ? "stories"
       : webtoonEpisode
         ? `webtoon/${webtoonEpisode[1]}`
-        : section;
+        : rainbowAdmin
+          ? "rainbow-bridge/admin"
+          : section;
     link.href = pageHref(link.dataset.lang, targetSection);
     if (link.dataset.lang === lang) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -176,6 +181,8 @@ function boot() {
   if (page === "songs") initSongsPage();
   if (page === "mv") initMvPage();
   if (page === "games") initGameGalleries();
+  if (page === "rainbow-bridge") initRainbowPage();
+  if (page === "rainbow-admin") initRainbowAdmin();
 }
 
 boot();

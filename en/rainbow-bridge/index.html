@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Letters Beyond the Rainbow Bridge | Yoon Molly</title>
+    <meta name="description" content="Leave a letter for a friend who crossed first. Letters appear on this wall after they are reviewed." />
+    <meta name="theme-color" content="#f6efe3" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://yoonmolly.com/en/rainbow-bridge/" />
+    <link rel="alternate" hreflang="ko" href="https://yoonmolly.com/rainbow-bridge/" />
+    <link rel="alternate" hreflang="en" href="https://yoonmolly.com/en/rainbow-bridge/" />
+    <link rel="alternate" hreflang="ja" href="https://yoonmolly.com/ja/rainbow-bridge/" />
+    <link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/rainbow-bridge/" />
+    <link rel="icon" href="../../assets/favicon.jpg?v=eyes-20261230" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=eyes-20261230" />
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <!-- Google tag (gtag.js) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      if (location.hostname === 'yoonmolly.com' || location.hostname === 'www.yoonmolly.com') {
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q2N3G3F36R';
+        document.head.appendChild(ga);
+        gtag('js', new Date());
+        gtag('config', 'G-Q2N3G3F36R');
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yoon Molly" />
+    <meta property="og:url" content="https://yoonmolly.com/en/rainbow-bridge/" />
+    <meta property="og:title" content="Letters Beyond the Rainbow Bridge | Yoon Molly" />
+    <meta property="og:description" content="Leave a letter for a friend who crossed first. Letters appear on this wall after they are reviewed." />
+    <meta property="og:image" content="https://yoonmolly.com/og.jpg" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Letters Beyond the Rainbow Bridge | Yoon Molly" />
+    <meta name="twitter:description" content="Leave a letter for a friend who crossed first. Letters appear on this wall after they are reviewed." />
+    <meta name="twitter:image" content="https://yoonmolly.com/og.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Letters Beyond the Rainbow Bridge | Yoon Molly",
+  "url": "https://yoonmolly.com/en/rainbow-bridge/",
+  "inLanguage": "en",
+  "description": "Leave a letter for a friend who crossed first. Letters appear on this wall after they are reviewed."
+}
+    </script>
+  </head>
+  <body data-page="rainbow-bridge">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../../en/">
+          <img src="../../assets/favicon.jpg?v=eyes-20261230" alt="" width="40" height="40" />
+          <span class="brand-text">
+            <strong>Yoon! Molly</strong>
+            <span>윤! 몰리</span>
+          </span>
+        </a>
+        <nav class="lang" aria-label="Language">
+          <a href="../../rainbow-bridge/" data-lang="ko" hreflang="ko" lang="ko">한국어</a>
+          <a href="../../en/rainbow-bridge/" data-lang="en" aria-current="page" hreflang="en" lang="en">EN</a>
+          <a href="../../ja/rainbow-bridge/" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+        </nav>
+      </div>
+      <nav class="menu wrap" aria-label="Menu">
+        <a href="../../en/" data-nav="home">Home</a>
+        <a href="../../en/webtoon/" data-nav="webtoon">Webtoon</a>
+        <a href="../../en/songs/" data-nav="songs">Songs</a>
+        <a href="../../en/mv/" data-nav="mv">MV</a>
+        <a href="../../en/stories/" data-nav="stories">Stories</a>
+        <a href="../../en/games/" data-nav="games">Games</a>
+        <a href="../../en/rainbow-bridge/" data-nav="rainbow" aria-current="page">Rainbow Bridge</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="page-main wrap rainbow-hero">
+          <h1>Letters Beyond the Rainbow Bridge</h1>
+          <p class="lead">Leave a letter for a friend who crossed first. Letters appear on this wall after they are reviewed.</p>
+          <div class="rainbow-music">
+            <button type="button" class="play-btn secondary" data-rainbow-music aria-pressed="false">Play music</button>
+            <audio data-rainbow-audio preload="none" loop></audio>
+            <p class="story-meta" data-rainbow-music-note hidden>The song file has not arrived yet.</p>
+          </div>
+          <p data-letter-empty>No letters are hanging here yet. Leave the first letter.</p>
+          <div class="letter-wall" data-letter-wall></div>
+          <h2>Leave a letter</h2>
+          <form class="letter-form" data-letter-form>
+            <label>Pet name<input name="petName" maxlength="40" required /></label>
+            <label>Photo<input data-letter-photo name="photo" type="file" accept="image/*" required /></label>
+            <label>Letter<textarea name="letter" rows="7" maxlength="4000" required></textarea></label>
+            <label>Guardian name (optional)<input name="ownerName" maxlength="40" /></label>
+            <label>Birth year (optional)<input name="birthYear" inputmode="numeric" maxlength="4" /></label>
+            <label>Year they crossed (optional)<input name="passingYear" inputmode="numeric" maxlength="4" /></label>
+            <label class="honeypot">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+            <label><input name="consent" type="checkbox" value="yes" required /> I agree that this letter may be published on this site after review.</label>
+            <button type="submit" class="play-btn">Send the letter</button>
+            <p data-letter-status role="status"></p>
+          </form>
+        </section>
+        <div class="letter-detail" data-letter-detail hidden>
+          <article class="letter-sheet">
+            <img data-detail-photo alt="" />
+            <h2 data-detail-name></h2>
+            <p class="story-meta" data-detail-owner hidden></p>
+            <p class="story-meta" data-detail-years hidden></p>
+            <p class="story-meta" data-detail-date></p>
+            <p data-detail-letter></p>
+            <div class="toolbar">
+              <button type="button" class="play-btn secondary" data-detail-prev>Previous letter</button>
+              <button type="button" class="play-btn secondary" data-detail-next>Next letter</button>
+              <button type="button" class="play-btn" data-detail-close>Close</button>
+            </div>
+          </article>
+        </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-copy">© Yoon! Molly</p>
+      </div>
+    </footer>
+    <nav class="bottom-nav" aria-label="Menu">
+      <a href="../../en/" data-nav="home">Home</a>
+      <a href="../../en/webtoon/" data-nav="webtoon">Webtoon</a>
+      <a href="../../en/songs/" data-nav="songs">Songs</a>
+      <a href="../../en/mv/" data-nav="mv">MV</a>
+      <a href="../../en/stories/" data-nav="stories">Stories</a>
+      <a href="../../en/games/" data-nav="games">Games</a>
+      <a href="../../en/rainbow-bridge/" data-nav="rainbow" aria-current="page">Rainbow Bridge</a>
+    </nav>
+    <script type="module" src="../../js/site.js"></script>
+  </body>
+</html>

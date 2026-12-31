@@ -247,7 +247,7 @@ a {
   bottom: 0;
   z-index: 14;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 2px;
   padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
   background: rgba(255, 250, 243, 0.96);
@@ -259,8 +259,9 @@ a {
   display: grid;
   place-items: center;
   border-radius: 12px;
-  font-size: 0.72rem;
+  font-size: 0.64rem;
   text-align: center;
+  padding: 0 2px;
 }
 
 .hero {
@@ -819,6 +820,11 @@ a.card:hover,
   color: var(--sable-deep);
 }
 
+.play-btn[hidden],
+.letter-detail [hidden] {
+  display: none;
+}
+
 .game-apk {
   display: inline-flex;
   align-items: center;
@@ -1289,4 +1295,169 @@ a.card:hover,
   .game-gallery-track {
     scroll-behavior: auto;
   }
+}
+
+body[data-page="rainbow-bridge"],
+body[data-page="rainbow-admin"] {
+  background:
+    linear-gradient(180deg, rgba(255, 250, 243, 0.2), rgba(246, 239, 227, 0.92)),
+    radial-gradient(700px 240px at 50% -40px, rgba(217, 164, 65, 0.18), transparent 70%),
+    var(--cream);
+}
+
+.rainbow-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 8px;
+}
+
+.rainbow-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 8% auto;
+  height: 120px;
+  background: linear-gradient(90deg, rgba(232, 164, 164, 0.18), rgba(239, 196, 74, 0.16), rgba(164, 196, 168, 0.16), rgba(164, 184, 214, 0.16));
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.letter-wall {
+  columns: 2;
+  column-gap: 12px;
+  margin: 18px 0 28px;
+}
+
+.polaroid {
+  break-inside: avoid;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 10px 10px 14px;
+  border: 0;
+  background: #fffdf8;
+  box-shadow: 0 10px 24px rgba(90, 55, 38, 0.1);
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.polaroid:nth-child(2n) { transform: rotate(1.2deg); }
+.polaroid:nth-child(2n+1) { transform: rotate(-1deg); }
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #f3e6d4;
+}
+
+.polaroid strong,
+.polaroid span {
+  display: block;
+}
+
+.polaroid strong {
+  margin-top: 8px;
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Songti SC", serif;
+}
+
+.polaroid span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.letter-form,
+.admin-letter {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.letter-form label,
+.admin-letter input,
+.admin-letter textarea,
+.letter-form input,
+.letter-form textarea {
+  width: 100%;
+}
+
+.letter-form input,
+.letter-form textarea,
+.admin-letter input,
+.admin-letter textarea,
+.admin-key input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.letter-form input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.letter-detail {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(59, 42, 34, 0.42);
+}
+
+.letter-detail[hidden] { display: none; }
+
+body.letter-open .site-header,
+body.letter-open .bottom-nav {
+  visibility: hidden;
+}
+
+.letter-sheet {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  padding: 18px;
+  background: #fffaf3;
+  border-radius: 22px;
+}
+
+.letter-sheet img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+.letter-sheet p[data-detail-letter] {
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Songti SC", serif;
+  font-size: 1.12rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+.rainbow-music {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0 4px;
+}
+
+@media (min-width: 720px) {
+  .letter-wall { columns: 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid { transform: none; }
 }
