@@ -76,10 +76,10 @@ function pathPrefix(rel) {
 
 function prefixNestedPaths(html, prefix) {
   if (!prefix) return html;
-  return html.replace(/\b(href|src|srcset|data-story-base)="([^"]*)"/g, (all, attr, value) => {
+  return html.replace(/\b(href|src|srcset|data-story-base|data-episode-base)="([^"]*)"/g, (all, attr, value) => {
     if (!value || /^(https?:|mailto:|data:|#)/.test(value) || value.startsWith("../") || value.startsWith(prefix)) return all;
-    if (value === "./") return `${attr}="${prefix}"`;
-    if (value.startsWith("./")) return `${attr}="${prefix}${value.slice(2)}"`;
+    // "./ep01/" is relative to the current page, not the site root.
+    if (value === "./" || value.startsWith("./")) return all;
     return `${attr}="${prefix}${value}"`;
   });
 }
