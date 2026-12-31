@@ -207,7 +207,7 @@ function collectRefs(text, baseUrl) {
 
 async function fetchLive(liveUrl, staging) {
   const origin = liveUrl.replace(/\/$/, "");
-  const queue = ["/", "/en/", "/ja/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/css/styles.css", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/js/app.js", "/js/data.js", "/js/i18n.js", "/js/player.js"];
+  const queue = ["/", "/en/", "/ja/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/css/styles.css", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js"];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
@@ -266,6 +266,7 @@ function assertMirror() {
     "robots.txt",
     "og.jpg",
     "css/styles.css",
+    "js/analytics.js",
     "assets/fonts/Pretendard-subset.woff2",
     "assets/fonts/NotoSansJP-subset.woff2",
     "CNAME",
@@ -282,6 +283,13 @@ function assertMirror() {
     if (html.includes(SOURCE_HOST)) fail("A mirrored page still points at the Grok Build host.");
     if (html.includes("noindex")) fail("A mirrored page contains noindex.");
     if (!html.includes('content="index,follow"')) fail("A mirrored page is missing index,follow.");
+    if (
+      !html.includes("https://www.googletagmanager.com/gtag/js?id=G-Q2N3G3F36R") ||
+      !html.includes("gtag('config', 'G-Q2N3G3F36R')") ||
+      !html.includes("location.hostname === 'yoonmolly.com'")
+    ) {
+      fail("A mirrored page is missing the Google Analytics tag.");
+    }
     if (!html.includes(`${SITE_URL}`)) fail("A mirrored page is missing the yoonmolly.com canonical host.");
     if (html.includes('href="/') || html.includes('src="/') || html.includes('srcset="/') || html.includes("<base ")) {
       fail("A mirrored page still uses a root-absolute path.");

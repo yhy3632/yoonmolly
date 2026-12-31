@@ -14,6 +14,21 @@
     <link rel="alternate" hreflang="x-default" href="https://yoonmolly.com/" />
     <link rel="icon" href="../assets/favicon.jpg?v=eyes-20261230" type="image/jpeg" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=eyes-20261230" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <!-- Google tag (gtag.js) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      if (location.hostname === 'yoonmolly.com' || location.hostname === 'www.yoonmolly.com') {
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q2N3G3F36R';
+        document.head.appendChild(ga);
+        gtag('js', new Date());
+        gtag('config', 'G-Q2N3G3F36R');
+      }
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Yoon! Molly" />
     <meta property="og:url" content="https://yoonmolly.com/en/" />
@@ -85,7 +100,6 @@
         ]
       }
     </script>
-      <link rel="stylesheet" href="../css/styles.css" />
   </head>
   <body>
     <a class="skip" href="#main" data-i18n="skip">Skip to content</a>

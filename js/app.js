@@ -11,6 +11,7 @@ import {
 } from "./data.js";
 import { I18N, t } from "./i18n.js";
 import { initPlayer, setPlayerLang } from "./player.js";
+import { initAnalytics } from "./analytics.js";
 
 const LANGS = SITE.langs;
 const mobileHero = window.matchMedia("(max-width: 719px)");
@@ -421,6 +422,7 @@ function boot() {
   bindLanguageToggle();
   initGameGalleries();
   initPlayer(pathLang);
+  initAnalytics();
   applyLanguage(pathLang, { persist: true, updateUrl: false });
   mobileHero.addEventListener("change", () => {
     applyHero(document.documentElement.lang || SITE.defaultLang);
