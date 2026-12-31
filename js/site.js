@@ -9,6 +9,7 @@ import { initMvPage } from "./mv-page.js";
 import { initRainbowPage } from "./rainbow-page.js";
 import { initRainbowAdmin } from "./rainbow-admin.js";
 import { initInstall } from "./install.js";
+import { closeOverlay, overlayIs, pushOverlay } from "./overlay-history.js";
 
 const LANGS = SITE.langs;
 
@@ -114,18 +115,34 @@ function bindMoreNav() {
     sheet.hidden = true;
     toggle.setAttribute("aria-expanded", "false");
   };
+  const requestClose = () => {
+    if (!closeOverlay("more")) close();
+  };
   toggle.addEventListener("click", () => {
     const open = sheet.hidden;
-    sheet.hidden = !open;
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      sheet.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      if (!overlayIs("more")) pushOverlay("more");
+    } else {
+      requestClose();
+    }
   });
   document.addEventListener("click", (event) => {
     if (sheet.hidden) return;
     if (event.target.closest("[data-more-sheet], [data-more-toggle]")) return;
-    close();
+    requestClose();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") close();
+    if (event.key === "Escape" && !sheet.hidden) requestClose();
+  });
+  window.addEventListener("popstate", () => {
+    if (overlayIs("more")) {
+      sheet.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      return;
+    }
+    close();
   });
 }
 

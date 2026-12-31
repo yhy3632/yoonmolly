@@ -217,7 +217,7 @@ function collectRefs(text, baseUrl) {
 
 async function fetchLive(liveUrl, staging) {
   const origin = liveUrl.replace(/\/$/, "");
-  const queue = ["/", "/en/", "/ja/", "/stories/", "/en/stories/", "/ja/stories/", "/songs/", "/en/songs/", "/ja/songs/", "/mv/", "/en/mv/", "/ja/mv/", "/webtoon/", "/en/webtoon/", "/ja/webtoon/", "/games/", "/en/games/", "/ja/games/", "/rainbow-bridge/", "/en/rainbow-bridge/", "/ja/rainbow-bridge/", "/rainbow-bridge/admin/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/manifest.webmanifest", "/en/manifest.webmanifest", "/ja/manifest.webmanifest", "/sw.js", "/css/styles.css", "/data/webtoon.json", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/assets/icons/icon-192.png", "/assets/icons/icon-512.png", "/assets/icons/icon-192-maskable.png", "/assets/icons/icon-512-maskable.png", "/js/site.js", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js", "/js/paths.js", "/js/install.js", "/js/stories-page.js", "/js/webtoon-page.js", "/js/songs-page.js", "/js/mv-page.js", "/js/rainbow-page.js", "/js/rainbow-admin.js"];
+  const queue = ["/", "/en/", "/ja/", "/stories/", "/en/stories/", "/ja/stories/", "/songs/", "/en/songs/", "/ja/songs/", "/mv/", "/en/mv/", "/ja/mv/", "/webtoon/", "/en/webtoon/", "/ja/webtoon/", "/games/", "/en/games/", "/ja/games/", "/rainbow-bridge/", "/en/rainbow-bridge/", "/ja/rainbow-bridge/", "/rainbow-bridge/admin/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/manifest.webmanifest", "/en/manifest.webmanifest", "/ja/manifest.webmanifest", "/sw.js", "/css/styles.css", "/data/webtoon.json", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/assets/icons/molly-face-192.png", "/assets/icons/molly-face-512.png", "/assets/icons/molly-face-192-maskable.png", "/assets/icons/molly-face-512-maskable.png", "/js/site.js", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js", "/js/paths.js", "/js/install.js", "/js/overlay-history.js", "/js/stories-page.js", "/js/webtoon-page.js", "/js/songs-page.js", "/js/mv-page.js", "/js/rainbow-page.js", "/js/rainbow-admin.js"];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
@@ -298,10 +298,11 @@ function assertMirror() {
     "manifest.webmanifest",
     "en/manifest.webmanifest",
     "ja/manifest.webmanifest",
-    "assets/icons/icon-192.png",
-    "assets/icons/icon-512.png",
-    "assets/icons/icon-192-maskable.png",
-    "assets/icons/icon-512-maskable.png",
+    "assets/icons/molly-face-192.png",
+    "assets/icons/molly-face-512.png",
+    "assets/icons/molly-face-192-maskable.png",
+    "assets/icons/molly-face-512-maskable.png",
+    "js/overlay-history.js",
     "stories/index.html",
     "en/stories/index.html",
     "ja/stories/index.html",

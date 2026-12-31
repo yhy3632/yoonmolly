@@ -1,6 +1,7 @@
 import { t } from "./i18n.js";
 import { fromRoot, langFromPath } from "./paths.js";
 import { track } from "./analytics.js";
+import { closeOverlay, overlayIs, pushOverlay } from "./overlay-history.js";
 
 const VISIT_KEY = "yoonmolly-visits";
 const DISMISS_KEY = "yoonmolly-install-dismissed";
@@ -69,7 +70,7 @@ function ensureBanner() {
   banner.setAttribute("role", "dialog");
   banner.setAttribute("aria-live", "polite");
   banner.innerHTML = `
-    <img src="${fromRoot("assets/icons/icon-192.png")}" alt="" width="48" height="48" />
+    <img src="${fromRoot("assets/icons/molly-face-192.png")}?v=face-20261231" alt="" width="48" height="48" />
     <div class="install-copy">
       <strong data-install-title></strong>
       <p data-install-body></p>
@@ -82,7 +83,7 @@ function ensureBanner() {
   document.body.append(banner);
   banner.querySelector("[data-install-dismiss]").addEventListener("click", () => {
     rememberDismiss();
-    hideBanner();
+    if (!closeOverlay("install")) hideBanner();
   });
   banner.querySelector("[data-install-action]").addEventListener("click", () => {
     promptInstall();
@@ -112,7 +113,10 @@ function fillBanner(mode) {
 function showBanner(mode) {
   if (isStandalone()) return;
   fillBanner(mode);
-  ensureBanner().hidden = false;
+  const node = ensureBanner();
+  const opening = node.hidden;
+  node.hidden = false;
+  if (opening && !overlayIs("install")) pushOverlay("install");
 }
 
 function hideBanner() {
@@ -163,6 +167,14 @@ export function initInstall() {
     deferredPrompt = event;
     if (banner && !banner.hidden && !isIos()) showBanner("prompt");
     else maybeShow();
+  });
+  window.addEventListener("popstate", () => {
+    if (!banner) return;
+    if (overlayIs("install")) {
+      banner.hidden = false;
+      return;
+    }
+    if (!banner.hidden) hideBanner();
   });
   window.addEventListener("appinstalled", () => {
     trackInstall("appinstalled");

@@ -76,6 +76,7 @@ export function initSongsPage() {
     tracks.forEach((track) => {
       const row = document.createElement("label");
       row.className = "song-row";
+      row.dataset.songId = track.id;
       const box = document.createElement("input");
       box.type = "checkbox";
       box.checked = selected.has(track.id);
@@ -90,7 +91,48 @@ export function initSongsPage() {
       note.className = "song-lang";
       note.textContent = track.lang.toUpperCase();
       row.append(box, name, note);
+      row.addEventListener("click", (event) => {
+        if (event.target === box) return;
+        event.preventDefault();
+        selected.add(track.id);
+        box.checked = true;
+        rebuildQueue(track.id);
+        showTrack(current(), { autoplay: true });
+        revealPlayingRow();
+      });
       listEl.append(row);
+    });
+    paintPlaying();
+  }
+
+  function revealPlayingRow() {
+    const row = listEl.querySelector(".song-row.is-playing");
+    if (!row) return;
+    const dock = root.getBoundingClientRect();
+    const bottomGap = Math.max(24, window.innerHeight - dock.top + 12);
+    row.style.scrollMarginBottom = `${Math.round(bottomGap)}px`;
+    row.style.scrollMarginTop = "calc(var(--header-h) + 8px)";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  }
+
+  function paintPlaying() {
+    const id = current()?.id;
+    const playing = Boolean(id) && !audio.paused;
+    listEl.querySelectorAll(".song-row").forEach((row) => {
+      const on = row.dataset.songId === id;
+      row.classList.toggle("is-playing", on);
+      if (on) row.setAttribute("aria-current", "true");
+      else row.removeAttribute("aria-current");
+      let badge = row.querySelector(".now-playing");
+      if (on && playing && !badge) {
+        badge = document.createElement("span");
+        badge.className = "now-playing";
+        badge.textContent = t(lang(), "nowPlaying");
+        row.append(badge);
+      } else if ((!on || !playing) && badge) {
+        badge.remove();
+      }
     });
   }
 
@@ -101,6 +143,7 @@ export function initSongsPage() {
     if (lyrics) lyrics.textContent = track.lyrics?.[lang()] || track.lyrics?.ko || t(lang(), "lyricsMissing");
     if (autoplay) audio.play().catch(() => {});
     playBtn.textContent = audio.paused ? "▶" : "❚❚";
+    paintPlaying();
   }
 
   function rebuildQueue(startId) {
@@ -163,9 +206,11 @@ export function initSongsPage() {
 
   audio.addEventListener("play", () => {
     playBtn.textContent = "❚❚";
+    paintPlaying();
   });
   audio.addEventListener("pause", () => {
     playBtn.textContent = "▶";
+    paintPlaying();
   });
   audio.addEventListener("timeupdate", () => {
     if (!progress || !audio.duration) return;

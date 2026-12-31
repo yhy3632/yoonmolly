@@ -74,7 +74,7 @@ function renderList(manifest) {
   if (empty) empty.hidden = episodes.length > 0;
   list.replaceChildren();
 
-  const base = document.querySelector("[data-episode-base]")?.getAttribute("href") || "./";
+  const base = document.querySelector("[data-episode-base]")?.getAttribute("href") || (lang() === "ko" ? "/webtoon/" : `/${lang()}/webtoon/`);
   episodes.forEach((episode) => {
     const link = document.createElement("a");
     link.className = "episode-card";

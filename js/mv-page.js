@@ -2,6 +2,7 @@ import { FEATURED_SONGS, songThumbUrl } from "./data.js";
 import { t } from "./i18n.js";
 import { track } from "./analytics.js";
 import { fromRoot } from "./paths.js";
+import { overlayIs, pushOverlay } from "./overlay-history.js";
 
 function lang() {
   const value = document.documentElement.lang;
@@ -45,6 +46,33 @@ export function initMvPage() {
   let autoplayNext = true;
   let shuffle = false;
   let player = null;
+  let playingId = "";
+
+  function revealPlayer() {
+    const header = document.querySelector(".site-header");
+    const offset = Math.round((header?.getBoundingClientRect().height || 68) + 8);
+    stage.style.scrollMarginTop = `${offset}px`;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function paintPlaying() {
+    grid.querySelectorAll(".mv-card").forEach((card) => {
+      const on = Boolean(playingId) && card.dataset.mvId === playingId;
+      card.classList.toggle("is-playing", on);
+      if (on) card.setAttribute("aria-current", "true");
+      else card.removeAttribute("aria-current");
+      let badge = card.querySelector(".now-playing");
+      if (on && !badge) {
+        badge = document.createElement("span");
+        badge.className = "now-playing";
+        badge.textContent = t(lang(), "nowPlaying");
+        card.querySelector(".mv-body")?.append(badge);
+      } else if (!on) {
+        badge?.remove();
+      }
+    });
+  }
 
   function visibleSongs() {
     return orderedSongs().filter((song) => {
@@ -91,9 +119,10 @@ export function initMvPage() {
       note.textContent = t(lang(), song.lang === "en" ? "songEnNote" : song.lang === "ja" ? "songJaNote" : "songKoNote");
       body.append(title, note);
       button.append(thumb, body);
-      button.addEventListener("click", () => playSong(song.id));
+      button.addEventListener("click", () => playSong(song.id, { reveal: true }));
       grid.append(button);
     });
+    paintPlaying();
   }
 
   function buildQueue(startId) {
@@ -107,13 +136,18 @@ export function initMvPage() {
     index = Math.max(0, queue.indexOf(startId));
   }
 
-  async function playSong(id) {
+  async function playSong(id, { reveal = false } = {}) {
     const song = FEATURED_SONGS.find((item) => item.id === id);
     if (!song) return;
     buildQueue(id);
+    const opening = stage.hidden;
     stage.hidden = false;
+    playingId = song.id;
+    paintPlaying();
+    if (opening && !overlayIs("mv")) pushOverlay("mv");
     const title = stage.querySelector("[data-mv-now]");
     if (title) title.textContent = song.title;
+    if (reveal) revealPlayer();
     track("mv_play", { video_id: song.id, video_title: song.title });
     await loadYouTube();
     if (player?.loadVideoById) {
@@ -156,4 +190,12 @@ export function initMvPage() {
     shuffle = event.target.checked;
   });
   document.querySelector("[data-mv-next]")?.addEventListener("click", playNext);
+  window.addEventListener("popstate", () => {
+    if (overlayIs("mv")) return;
+    if (stage.hidden) return;
+    stage.hidden = true;
+    playingId = "";
+    paintPlaying();
+    player?.stopVideo?.();
+  });
 }

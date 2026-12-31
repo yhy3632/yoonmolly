@@ -2,8 +2,11 @@ import { RAINBOW_LYRICS } from "./data.js";
 import { t } from "./i18n.js";
 import { track } from "./analytics.js";
 import { fromRoot } from "./paths.js";
+import { closeOverlay, overlayIs, pushOverlay, replaceOverlay } from "./overlay-history.js";
 
 const MUSIC_KEY = "yoon-molly-rainbow-music";
+const MUSIC_VOLUME = 0.5;
+const GESTURES = ["pointerdown", "touchstart", "keydown", "scroll"];
 
 function lang() {
   const value = document.documentElement.lang;
@@ -31,6 +34,32 @@ function yearsOf(letter) {
   return "";
 }
 
+function letterHash(id) {
+  return `#letter-${encodeURIComponent(id)}`;
+}
+
+function letterIdFromLocation() {
+  const hash = location.hash.match(/^#letter-(.+)$/);
+  if (hash) return decodeURIComponent(hash[1]);
+  return new URLSearchParams(location.search).get("letter") || "";
+}
+
+function pinFor(id) {
+  let hash = 2166136261;
+  for (const char of String(id)) {
+    hash ^= char.charCodeAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  const unit = (hash >>> 0) / 4294967295;
+  const tilt = Math.round((unit * 8 - 4) * 10) / 10;
+  const lift = (hash >>> 8) % 16;
+  const tape = ((hash >>> 3) & 1) === 1;
+  return { tilt, lift, tape };
+}
+
+let wallLetters = [];
+let detailPushed = false;
+
 async function loadLetters() {
   const response = await fetch(api("/api/rainbow-letters"));
   if (!response.ok) throw new Error("letters unavailable");
@@ -53,26 +82,46 @@ function renderWall(letters) {
     img.src = photoUrl(letter);
     img.alt = letter.petName;
     img.loading = "lazy";
+    const pin = pinFor(letter.id);
+    button.style.setProperty("--tilt", `${pin.tilt}deg`);
+    button.style.setProperty("--lift", `${pin.lift}px`);
+    if (pin.tape) button.classList.add("is-tape");
     const name = document.createElement("strong");
     name.textContent = letter.petName;
-    const excerpt = document.createElement("span");
-    excerpt.textContent = letter.letter.slice(0, 72);
-    button.append(img, name, excerpt);
-    button.addEventListener("click", () => openLetter(letters, letter.id));
+    const caption = document.createElement("span");
+    caption.textContent = yearsOf(letter);
+    button.append(img, name, caption);
+    if (letter.isSample) {
+      const sample = document.createElement("em");
+      sample.className = "polaroid-sample";
+      sample.textContent = t(lang(), "rainbowSample");
+      button.append(sample);
+    }
+    button.addEventListener("click", () => openLetter(letters, letter.id, { historyMode: "push" }));
     wall.append(button);
   });
 }
 
-function openLetter(letters, id) {
+function openLetter(letters, id, { historyMode = "none" } = {}) {
   const index = letters.findIndex((letter) => letter.id === id);
   const letter = letters[index];
   const detail = document.querySelector("[data-letter-detail]");
   if (!letter || !detail) return;
+  const alreadyOpen = !detail.hidden;
   if (detail.parentElement !== document.body) document.body.append(detail);
   detail.hidden = false;
   detail.querySelector("[data-detail-photo]").src = photoUrl(letter);
   detail.querySelector("[data-detail-photo]").alt = letter.petName;
   detail.querySelector("[data-detail-name]").textContent = letter.petName;
+  let sample = detail.querySelector("[data-detail-sample]");
+  if (!sample) {
+    sample = document.createElement("p");
+    sample.className = "letter-sample";
+    sample.dataset.detailSample = "";
+    detail.querySelector("[data-detail-name]")?.after(sample);
+  }
+  sample.hidden = !letter.isSample;
+  sample.textContent = letter.isSample ? t(lang(), "rainbowSample") : "";
   const owner = detail.querySelector("[data-detail-owner]");
   owner.textContent = letter.ownerName || "";
   owner.hidden = !letter.ownerName;
@@ -85,25 +134,46 @@ function openLetter(letters, id) {
   const next = detail.querySelector("[data-detail-next]");
   prev.hidden = index <= 0;
   next.hidden = index >= letters.length - 1;
-  prev.onclick = () => openLetter(letters, letters[index - 1].id);
-  next.onclick = () => openLetter(letters, letters[index + 1].id);
-  const url = new URL(location.href);
-  url.searchParams.set("letter", letter.id);
-  history.replaceState(null, "", url);
+  prev.onclick = () => openLetter(letters, letters[index - 1].id, { historyMode: "replace" });
+  next.onclick = () => openLetter(letters, letters[index + 1].id, { historyMode: "replace" });
+  const url = `${location.pathname}${location.search}${letterHash(letter.id)}`;
+  if (historyMode === "push" && !alreadyOpen) {
+    pushOverlay("letter", url);
+    detailPushed = true;
+  } else if (historyMode === "replace" || alreadyOpen || letterIdFromLocation() === letter.id) {
+    replaceOverlay("letter", url);
+  }
   track("rainbow_card_open", { letter_id: letter.id });
   detail.querySelector("[data-detail-close]")?.focus();
   document.body.style.overflow = "hidden";
   document.body.classList.add("letter-open");
 }
 
-function closeLetter() {
+function hideLetter() {
   const detail = document.querySelector("[data-letter-detail]");
   if (detail) detail.hidden = true;
   document.body.style.overflow = "";
   document.body.classList.remove("letter-open");
-  const url = new URL(location.href);
-  url.searchParams.delete("letter");
-  history.replaceState(null, "", url);
+  detailPushed = false;
+}
+
+function closeLetter() {
+  if (detailPushed && closeOverlay("letter")) return;
+  hideLetter();
+  const clean = `${location.pathname}${location.search}`;
+  if (location.hash || new URLSearchParams(location.search).has("letter")) {
+    history.replaceState(history.state, "", clean);
+  }
+}
+
+function syncLetterFromHistory() {
+  const id = letterIdFromLocation();
+  if (id && wallLetters.some((letter) => letter.id === id)) {
+    openLetter(wallLetters, id, { historyMode: "none" });
+    detailPushed = overlayIs("letter");
+    return;
+  }
+  hideLetter();
 }
 
 function compressPhoto(file) {
@@ -167,6 +237,22 @@ function bindForm() {
   });
 }
 
+function musicPausedByUser() {
+  try {
+    return localStorage.getItem(MUSIC_KEY) === "off";
+  } catch {
+    return false;
+  }
+}
+
+function rememberMusic(value) {
+  try {
+    localStorage.setItem(MUSIC_KEY, value);
+  } catch {
+    /* private mode */
+  }
+}
+
 function bindMusic() {
   const button = document.querySelector("[data-rainbow-music]");
   const audio = document.querySelector("[data-rainbow-audio]");
@@ -177,7 +263,22 @@ function bindMusic() {
   const tracks = ["rainbow_bridge_1.mp3", "rainbow_bridge_2.mp3"];
   let trackIndex = 0;
   let pathIndex = 0;
-  audio.volume = 0.28;
+  let fadeFrame = 0;
+  let waitingForGesture = false;
+  let started = false;
+  audio.preload = "auto";
+  audio.playsInline = true;
+  audio.setAttribute("playsinline", "");
+  audio.volume = 0;
+  let hint = document.querySelector("[data-rainbow-music-hint]");
+  if (!hint) {
+    hint = document.createElement("p");
+    hint.className = "rainbow-music-hint";
+    hint.dataset.rainbowMusicHint = "";
+    hint.hidden = true;
+    button.parentElement?.append(hint);
+  }
+  hint.textContent = t(lang(), "rainbowMusicHint");
   const sourcesFor = (file) => [
     fromRoot(`assets/audio/${file}`),
     fromRoot(`assets/audio/${file}`),
@@ -185,6 +286,64 @@ function bindMusic() {
   const loadTrack = () => {
     pathIndex = 0;
     audio.src = sourcesFor(tracks[trackIndex])[0];
+  };
+  const showHint = (visible) => {
+    hint.hidden = !visible;
+  };
+  const fadeIn = () => {
+    cancelAnimationFrame(fadeFrame);
+    const startedAt = performance.now();
+    const from = audio.volume;
+    const step = (now) => {
+      const progress = Math.min(1, (now - startedAt) / 1400);
+      audio.volume = from + (MUSIC_VOLUME - from) * progress;
+      if (progress < 1 && !audio.paused) fadeFrame = requestAnimationFrame(step);
+      else audio.volume = MUSIC_VOLUME;
+    };
+    fadeFrame = requestAnimationFrame(step);
+  };
+  const paint = () => {
+    const playing = !audio.paused;
+    button.textContent = playing ? t(lang(), "rainbowMusicPause") : t(lang(), "rainbowMusicPlay");
+    button.setAttribute("aria-pressed", playing ? "true" : "false");
+  };
+  const disarmGestures = () => {
+    waitingForGesture = false;
+    GESTURES.forEach((name) => window.removeEventListener(name, onGesture, true));
+  };
+  const markStarted = () => {
+    started = true;
+    disarmGestures();
+    showHint(false);
+    fadeIn();
+    paint();
+  };
+  const startPlayback = async ({ remember = false } = {}) => {
+    try {
+      await audio.play();
+      if (remember) rememberMusic("on");
+      if (!started) {
+        markStarted();
+        track("rainbow_music_play", { song_title: t(lang(), "rainbowSongTitle") });
+      } else {
+        audio.volume = MUSIC_VOLUME;
+        paint();
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  function onGesture(event) {
+    if (!waitingForGesture || musicPausedByUser()) return;
+    if (event.target?.closest?.("[data-rainbow-music]")) return;
+    startPlayback();
+  }
+  const armGestures = () => {
+    if (waitingForGesture || musicPausedByUser()) return;
+    waitingForGesture = true;
+    showHint(true);
+    GESTURES.forEach((name) => window.addEventListener(name, onGesture, { capture: true, passive: true }));
   };
   loadTrack();
   audio.addEventListener("error", () => {
@@ -200,8 +359,11 @@ function bindMusic() {
   audio.addEventListener("ended", () => {
     trackIndex = (trackIndex + 1) % tracks.length;
     loadTrack();
+    audio.volume = MUSIC_VOLUME;
     audio.play().catch(() => {});
   });
+  audio.addEventListener("play", paint);
+  audio.addEventListener("pause", paint);
   if (lyrics) lyrics.textContent = RAINBOW_LYRICS;
   lyricsToggle?.addEventListener("click", () => {
     const opening = Boolean(lyrics?.hidden);
@@ -209,27 +371,26 @@ function bindMusic() {
     lyricsToggle.setAttribute("aria-expanded", opening ? "true" : "false");
     lyricsToggle.textContent = opening ? t(lang(), "rainbowLyricsHide") : t(lang(), "rainbowLyricsShow");
   });
-  const paint = () => {
-    const playing = !audio.paused;
-    button.textContent = playing ? t(lang(), "rainbowMusicPause") : t(lang(), "rainbowMusicPlay");
-    button.setAttribute("aria-pressed", playing ? "true" : "false");
-  };
   button.addEventListener("click", async () => {
     if (audio.paused) {
-      try {
-        await audio.play();
-        localStorage.setItem(MUSIC_KEY, "on");
-        track("rainbow_music_play", { song_title: t(lang(), "rainbowSongTitle") });
-      } catch {
-        if (note) note.hidden = false;
-      }
+      const ok = await startPlayback({ remember: true });
+      if (!ok && note) note.hidden = false;
     } else {
       audio.pause();
-      localStorage.setItem(MUSIC_KEY, "off");
+      rememberMusic("off");
+      disarmGestures();
+      showHint(false);
     }
     paint();
   });
   paint();
+  if (musicPausedByUser()) return;
+  audio.play().then(() => {
+    markStarted();
+    track("rainbow_music_play", { song_title: t(lang(), "rainbowSongTitle") });
+  }).catch(() => {
+    armGestures();
+  });
 }
 
 export async function initRainbowPage() {
@@ -239,11 +400,14 @@ export async function initRainbowPage() {
   document.querySelector("[data-letter-detail]")?.addEventListener("click", (event) => {
     if (event.target === event.currentTarget) closeLetter();
   });
+  window.addEventListener("popstate", syncLetterFromHistory);
+  window.addEventListener("hashchange", syncLetterFromHistory);
   try {
     const letters = await loadLetters();
+    wallLetters = letters;
     renderWall(letters);
-    const wanted = new URLSearchParams(location.search).get("letter");
-    if (wanted) openLetter(letters, wanted);
+    const wanted = letterIdFromLocation();
+    if (wanted) openLetter(letters, wanted, { historyMode: "none" });
   } catch {
     const empty = document.querySelector("[data-letter-empty]");
     if (empty) {
