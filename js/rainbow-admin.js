@@ -54,7 +54,7 @@ function renderQueue(letters) {
     card.className = "admin-letter";
     const img = document.createElement("img");
     img.alt = letter.petName;
-    fetch(`${apiBase()}/api/rainbow-bridge/photos/${letter.id}`, { headers: { authorization: `Bearer ${readKey()}` } })
+    fetch(`${apiBase()}/api/rainbow-photo?id=${encodeURIComponent(letter.id)}`, { headers: { authorization: `Bearer ${readKey()}` } })
       .then((response) => response.blob())
       .then((blob) => {
         img.src = URL.createObjectURL(blob);
@@ -92,21 +92,21 @@ function renderQueue(letters) {
       letter: text.value,
     });
     save.addEventListener("click", async () => {
-      await adminFetch(`/api/rainbow-bridge/admin/letters/${letter.id}`, {
+      await adminFetch(`/api/rainbow-admin-letter?id=${encodeURIComponent(letter.id)}`, {
         method: "PATCH",
         body: JSON.stringify(payload()),
       });
       await refresh();
     });
     approve.addEventListener("click", async () => {
-      await adminFetch(`/api/rainbow-bridge/admin/letters/${letter.id}`, {
+      await adminFetch(`/api/rainbow-admin-letter?id=${encodeURIComponent(letter.id)}`, {
         method: "POST",
         body: JSON.stringify({ ...payload(), action: "approve" }),
       });
       await refresh();
     });
     reject.addEventListener("click", async () => {
-      await adminFetch(`/api/rainbow-bridge/admin/letters/${letter.id}`, {
+      await adminFetch(`/api/rainbow-admin-letter?id=${encodeURIComponent(letter.id)}`, {
         method: "POST",
         body: JSON.stringify({ ...payload(), action: "reject" }),
       });
@@ -120,7 +120,7 @@ function renderQueue(letters) {
 
 async function refresh() {
   const status = document.querySelector("[data-admin-filter]")?.value || "pending";
-  const data = await adminFetch(`/api/rainbow-bridge/admin/letters?status=${encodeURIComponent(status)}`);
+  const data = await adminFetch(`/api/rainbow-admin-letters?status=${encodeURIComponent(status)}`);
   renderQueue(data.letters || []);
 }
 

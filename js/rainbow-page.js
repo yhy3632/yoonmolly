@@ -32,7 +32,7 @@ function yearsOf(letter) {
 }
 
 async function loadLetters() {
-  const response = await fetch(api("/api/rainbow-bridge/letters"));
+  const response = await fetch(api("/api/rainbow-letters"));
   if (!response.ok) throw new Error("letters unavailable");
   const data = await response.json();
   return data.letters || [];
@@ -143,7 +143,7 @@ function bindForm() {
     status.textContent = t(lang(), "rainbowSending");
     try {
       const photo = await compressPhoto(file);
-      const response = await fetch(api("/api/rainbow-bridge/letters"), {
+      const response = await fetch(api("/api/rainbow-letters"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
