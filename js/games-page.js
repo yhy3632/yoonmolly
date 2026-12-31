@@ -1,5 +1,6 @@
 import { t } from "./i18n.js";
 import { track } from "./analytics.js";
+import { voteToken } from "./vote-token.js";
 
 const VOTE_KEY = "yoon-molly-breed-vote";
 const REQUEST_VOTE_KEY = "yoon-molly-game-request-votes";
@@ -144,7 +145,7 @@ function renderRequest(request) {
     try {
       const response = await fetch(`${apiBase()}/api/game-request-vote?id=${encodeURIComponent(request.id)}`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", "x-vote-token": await voteToken() },
         body: JSON.stringify({}),
       });
       const data = await response.json().catch(() => ({}));
@@ -235,7 +236,7 @@ export function initGamesPage() {
     try {
       const response = await fetch(`${apiBase()}/api/breed-votes`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", "x-vote-token": await voteToken() },
         body: JSON.stringify({ breed, otherText, lang: lang(), website }),
       });
       const data = await response.json().catch(() => ({}));

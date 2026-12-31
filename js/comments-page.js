@@ -1,5 +1,6 @@
 import { t } from "./i18n.js";
 import { track } from "./analytics.js";
+import { voteToken } from "./vote-token.js";
 
 const REPORT_KEY = "yoon-molly-comment-reports";
 
@@ -96,7 +97,7 @@ function renderComment(comment) {
     try {
       const response = await fetch(`${apiBase()}/api/comment-report?id=${encodeURIComponent(comment.id)}`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", "x-vote-token": await voteToken() },
         body: JSON.stringify({}),
       });
       if (!response.ok) throw new Error("report failed");
