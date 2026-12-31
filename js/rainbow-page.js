@@ -1,7 +1,7 @@
-import { RAINBOW_LYRICS } from "./data.js";
 import { t } from "./i18n.js";
 import { track } from "./analytics.js";
 import { fromRoot } from "./paths.js";
+import { bindLyricSeek, loadLyrics, paintLyrics, renderLyrics } from "./synced-lyrics.js";
 import { closeOverlay, overlayIs, pushOverlay, replaceOverlay } from "./overlay-history.js";
 
 const MUSIC_KEY = "yoon-molly-rainbow-music";
@@ -283,9 +283,25 @@ function bindMusic() {
     fromRoot(`assets/audio/${file}`),
     fromRoot(`assets/audio/${file}`),
   ];
+  let lyricLines = [];
+  let lyricPainted = -2;
+  const lyricId = () => (trackIndex === 0 ? "rb1" : "rb2");
+  const showLyrics = () => {
+    if (!lyrics) return;
+    const id = lyricId();
+    lyricLines = [];
+    lyricPainted = -2;
+    loadLyrics(id).then((lines) => {
+      if (lyricId() !== id) return;
+      lyricLines = lines;
+      renderLyrics(lyrics, lines, t(lang(), "lyricsMissing"));
+      lyricPainted = paintLyrics(lyrics, lyricLines, audio.currentTime || 0);
+    });
+  };
   const loadTrack = () => {
     pathIndex = 0;
     audio.src = sourcesFor(tracks[trackIndex])[0];
+    showLyrics();
   };
   const showHint = (visible) => {
     hint.hidden = !visible;
@@ -364,7 +380,18 @@ function bindMusic() {
   });
   audio.addEventListener("play", paint);
   audio.addEventListener("pause", paint);
-  if (lyrics) lyrics.textContent = RAINBOW_LYRICS;
+  if (lyrics) lyrics.hidden = false;
+  lyricsToggle?.setAttribute("aria-expanded", "true");
+  if (lyricsToggle) lyricsToggle.textContent = t(lang(), "rainbowLyricsHide");
+  bindLyricSeek(lyrics, audio);
+  audio.addEventListener("timeupdate", () => {
+    if (!lyrics || lyrics.hidden || !lyricLines.length) return;
+    const next = paintLyrics(lyrics, lyricLines, audio.currentTime, { scroll: false });
+    if (next !== lyricPainted) {
+      lyricPainted = next;
+      paintLyrics(lyrics, lyricLines, audio.currentTime, { scroll: true });
+    }
+  });
   lyricsToggle?.addEventListener("click", () => {
     const opening = Boolean(lyrics?.hidden);
     if (lyrics) lyrics.hidden = !opening;

@@ -2,6 +2,7 @@ import { PLAYLIST, START_TRACK_BY_LANG, availablePlaylist } from "./data.js";
 import { t } from "./i18n.js";
 import { track } from "./analytics.js";
 import { fromRoot } from "./paths.js";
+import { bindLyricSeek, loadLyrics, paintLyrics, renderLyrics } from "./synced-lyrics.js";
 
 const MODE_KEY = "yoon-molly-song-mode";
 
@@ -42,6 +43,9 @@ export function initSongsPage() {
   let shuffle = false;
   let repeat = "all";
   let selected = new Set(queue);
+  let lyricLines = [];
+  let lyricSong = "";
+  let lyricPainted = -2;
 
   try {
     const saved = JSON.parse(localStorage.getItem(MODE_KEY) || "{}");
@@ -140,7 +144,16 @@ export function initSongsPage() {
     if (!track) return;
     audio.src = audioSrc(track.file);
     titleEl.textContent = track.title[lang()] || track.title.ko;
-    if (lyrics) lyrics.textContent = track.lyrics?.[lang()] || track.lyrics?.ko || t(lang(), "lyricsMissing");
+    lyricSong = track.id;
+    lyricLines = [];
+    lyricPainted = -2;
+    if (lyrics) renderLyrics(lyrics, [], t(lang(), "lyricsMissing"));
+    loadLyrics(track.id).then((lines) => {
+      if (lyricSong !== track.id || !lyrics) return;
+      lyricLines = lines;
+      renderLyrics(lyrics, lines, t(lang(), "lyricsMissing"));
+      lyricPainted = paintLyrics(lyrics, lyricLines, audio.currentTime || 0);
+    });
     if (autoplay) audio.play().catch(() => {});
     playBtn.textContent = audio.paused ? "▶" : "❚❚";
     paintPlaying();
@@ -213,9 +226,15 @@ export function initSongsPage() {
     paintPlaying();
   });
   audio.addEventListener("timeupdate", () => {
-    if (!progress || !audio.duration) return;
-    progress.value = String(audio.currentTime / audio.duration);
+    if (progress && audio.duration) progress.value = String(audio.currentTime / audio.duration);
+    if (!lyrics || !lyricLines.length) return;
+    const next = paintLyrics(lyrics, lyricLines, audio.currentTime, { scroll: false });
+    if (next !== lyricPainted) {
+      lyricPainted = next;
+      paintLyrics(lyrics, lyricLines, audio.currentTime, { scroll: true });
+    }
   });
+  bindLyricSeek(lyrics, audio);
   progress?.addEventListener("input", () => {
     if (!audio.duration) return;
     audio.currentTime = Number(progress.value) * audio.duration;

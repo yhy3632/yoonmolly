@@ -1,4 +1,4 @@
-const CACHE = "yoonmolly-shell-v2";
+const CACHE = "yoonmolly-shell-v3";
 
 function scopeUrl(path) {
   return new URL(path, self.registration.scope).href;

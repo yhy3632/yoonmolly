@@ -245,7 +245,7 @@ function collectRefs(text, baseUrl) {
 
 async function fetchLive(liveUrl, staging) {
   const origin = liveUrl.replace(/\/$/, "");
-  const queue = ["/", "/en/", "/ja/", "/links/", "/en/links/", "/ja/links/", "/stories/", "/en/stories/", "/ja/stories/", "/songs/", "/en/songs/", "/ja/songs/", "/mv/", "/en/mv/", "/ja/mv/", "/webtoon/", "/en/webtoon/", "/ja/webtoon/", "/games/", "/en/games/", "/ja/games/", "/rainbow-bridge/", "/en/rainbow-bridge/", "/ja/rainbow-bridge/", "/rainbow-bridge/admin/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/manifest.webmanifest", "/en/manifest.webmanifest", "/ja/manifest.webmanifest", "/sw.js", "/css/styles.css", "/data/webtoon.json", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/assets/icons/molly-face-192.png", "/assets/icons/molly-face-512.png", "/assets/icons/molly-face-192-maskable.png", "/assets/icons/molly-face-512-maskable.png", "/js/site.js", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js", "/js/paths.js", "/js/install.js", "/js/overlay-history.js", "/js/stories-page.js", "/js/webtoon-page.js", "/js/songs-page.js", "/js/mv-page.js", "/js/rainbow-page.js", "/js/rainbow-admin.js"];
+  const queue = ["/", "/en/", "/ja/", "/links/", "/en/links/", "/ja/links/", "/stories/", "/en/stories/", "/ja/stories/", "/songs/", "/en/songs/", "/ja/songs/", "/mv/", "/en/mv/", "/ja/mv/", "/webtoon/", "/en/webtoon/", "/ja/webtoon/", "/games/", "/en/games/", "/ja/games/", "/rainbow-bridge/", "/en/rainbow-bridge/", "/ja/rainbow-bridge/", "/rainbow-bridge/admin/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/manifest.webmanifest", "/en/manifest.webmanifest", "/ja/manifest.webmanifest", "/sw.js", "/css/styles.css", "/data/webtoon.json", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/assets/icons/molly-face-192.png", "/assets/icons/molly-face-512.png", "/assets/icons/molly-face-192-maskable.png", "/assets/icons/molly-face-512-maskable.png", "/js/site.js", "/js/app.js", "/js/analytics.js", "/js/data.js", "/js/i18n.js", "/js/player.js", "/js/paths.js", "/js/install.js", "/js/overlay-history.js", "/js/stories-page.js", "/js/webtoon-page.js", "/js/songs-page.js", "/js/synced-lyrics.js", "/js/mv-page.js", "/js/rainbow-page.js", "/js/rainbow-admin.js", "/data/lyrics/01.json", "/data/lyrics/02.json", "/data/lyrics/03.json", "/data/lyrics/04.json", "/data/lyrics/05.json", "/data/lyrics/06.json", "/data/lyrics/rb1.json", "/data/lyrics/rb2.json"];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
@@ -354,6 +354,15 @@ function assertMirror() {
     "assets/hero/molly-hero-1440.avif",
     "js/rainbow-page.js",
     "js/rainbow-admin.js",
+    "js/synced-lyrics.js",
+    "data/lyrics/01.json",
+    "data/lyrics/02.json",
+    "data/lyrics/03.json",
+    "data/lyrics/04.json",
+    "data/lyrics/05.json",
+    "data/lyrics/06.json",
+    "data/lyrics/rb1.json",
+    "data/lyrics/rb2.json",
     "data/webtoon.json",
     "webtoon/ep01/index.html",
     "assets/webtoon/ep01/thumb.webp",
