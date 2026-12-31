@@ -71,19 +71,20 @@ function rewriteSrcset(value, mapUrl) {
 }
 
 function rewriteRootPaths(html) {
+  // Keep hrefs root-absolute so Home stays "/", "/en/", or "/ja/" on yoonmolly.com.
+  // Asset src/srcset can stay relative for nested pages.
   return html
-    .replace(/\b(href|src)="\/(?!\/)/g, '$1="')
-    .replace(/\b(href|src)='\/(?!\/)/g, "$1='")
+    .replace(/\bsrc="\/(?!\/)/g, 'src="')
+    .replace(/\bsrc='\/(?!\/)/g, "src='")
     .replace(/\bsrcset="([^"]*)"/g, (_all, value) => `srcset="${rewriteSrcset(value, stripRoot)}"`)
-    .replace(/\bsrcset='([^']*)'/g, (_all, value) => `srcset='${rewriteSrcset(value, stripRoot)}'`)
-    .replace(/href=""/g, 'href="./"')
-    .replace(/href=''/g, "href='./'");
+    .replace(/\bsrcset='([^']*)'/g, (_all, value) => `srcset='${rewriteSrcset(value, stripRoot)}'`);
 }
 
 function ensureStylesheet(html, prefix) {
+  if (html.includes('href="/css/styles.css"') && html.includes('rel="stylesheet"')) return html;
   const href = `${prefix}css/styles.css`;
   if (html.includes(`href="${href}"`) && html.includes('rel="stylesheet"')) return html;
-  const tag = `    <link rel="stylesheet" href="${href}" />\n`;
+  const tag = `    <link rel="stylesheet" href="/css/styles.css" />\n`;
   if (!html.includes("</head>")) fail("HTML page is missing </head>.");
   return html.replace("</head>", `${tag}  </head>`);
 }
@@ -98,12 +99,12 @@ function prefixNestedPaths(html, prefix) {
   return html.replace(/\b(href|src|srcset|data-story-base|data-episode-base)="([^"]*)"/g, (all, attr, value) => {
     if (attr === "srcset") {
       const next = rewriteSrcset(value, (url) => {
-        if (!url || /^(https?:|mailto:|data:|#)/.test(url) || url.startsWith("../") || url.startsWith(prefix) || url.startsWith("./")) return url;
+        if (!url || /^(https?:|mailto:|data:|#|\/)/.test(url) || url.startsWith("../") || url.startsWith(prefix) || url.startsWith("./")) return url;
         return `${prefix}${url}`;
       });
       return `${attr}="${next}"`;
     }
-    if (!value || /^(https?:|mailto:|data:|#)/.test(value) || value.startsWith("../") || value.startsWith(prefix)) return all;
+    if (!value || /^(https?:|mailto:|data:|#|\/)/.test(value) || value.startsWith("../") || value.startsWith(prefix)) return all;
     // "./ep01/" is relative to the current page, not the site root.
     if (value === "./" || value.startsWith("./")) return all;
     return `${attr}="${prefix}${value}"`;
@@ -408,8 +409,14 @@ function assertMirror() {
     if (!html.includes('<meta name="naver-site-verification" content="aa64dc50ea662d3cfcf9b19bd6938a2123dafd70" />')) {
       fail("A mirrored page is missing the Naver site verification tag.");
     }
-    if (html.includes('href="/') || html.includes('src="/') || html.includes('srcset="/') || html.includes("<base ")) {
-      fail("A mirrored page still uses a root-absolute path.");
+    if (html.includes('src="/') || html.includes('srcset="/') || html.includes("<base ")) {
+      fail("A mirrored page still uses a root-absolute asset path.");
+    }
+    if (html.includes('data-nav="home"') && !html.includes('href="/" data-nav="home"') && !html.includes('href="/en/" data-nav="home"') && !html.includes('href="/ja/" data-nav="home"')) {
+      fail("A mirrored page home link is not a language home URL.");
+    }
+    if (html.includes('href="./" data-nav="home"') || html.includes('class="brand" href="./"')) {
+      fail("A mirrored page home link still points at the current page.");
     }
     if (!html.includes("bottom-more") || !html.includes("data-install-open")) {
       fail("A mirrored page is missing the mobile bottom nav or install item.");
@@ -418,14 +425,17 @@ function assertMirror() {
   const korean = readFileSync(join(ROOT, "index.html"), "utf8");
   const english = readFileSync(join(ROOT, "en/index.html"), "utf8");
   const japanese = readFileSync(join(ROOT, "ja/index.html"), "utf8");
-  if (!korean.includes('<link rel="stylesheet" href="css/styles.css" />')) {
+  if (!korean.includes('<link rel="stylesheet" href="/css/styles.css" />')) {
     fail("Korean page is missing the stylesheet link.");
   }
-  if (!english.includes('<link rel="stylesheet" href="../css/styles.css" />')) {
+  if (!english.includes('<link rel="stylesheet" href="/css/styles.css" />')) {
     fail("English page is missing the stylesheet link.");
   }
-  if (!japanese.includes('<link rel="stylesheet" href="../css/styles.css" />')) {
+  if (!japanese.includes('<link rel="stylesheet" href="/css/styles.css" />')) {
     fail("Japanese page is missing the stylesheet link.");
+  }
+  if (!korean.includes('href="/" data-nav="home"') || !english.includes('href="/en/" data-nav="home"') || !japanese.includes('href="/ja/" data-nav="home"')) {
+    fail("A language home link was rewritten away from its root-absolute URL.");
   }
   if (!english.includes('src="../js/site.js"') || !english.includes("molly-hero-1440.jpg")) {
     fail("English page paths are not relative to the site root.");
@@ -434,9 +444,11 @@ function assertMirror() {
     fail("Korean home page is missing the Naver site verification tag.");
   }
   const story = readFileSync(join(ROOT, "stories/index.html"), "utf8");
-  if (!story.includes('href="../css/styles.css"')) fail("Stories index is missing a relative stylesheet.");
+  if (!story.includes('href="/css/styles.css"')) fail("Stories index is missing the stylesheet.");
+  if (!story.includes('href="/" data-nav="home"')) fail("Stories index home link is not /.");
   const englishStories = readFileSync(join(ROOT, "en/stories/index.html"), "utf8");
-  if (!englishStories.includes('href="../../css/styles.css"')) fail("English stories index is missing a relative stylesheet.");
+  if (!englishStories.includes('href="/css/styles.css"')) fail("English stories index is missing the stylesheet.");
+  if (!englishStories.includes('href="/en/" data-nav="home"')) fail("English stories index home link is not /en/.");
   const data = readFileSync(join(ROOT, "js/data.js"), "utf8");
   if (data.includes("`/assets/") || data.includes('"/assets/') || data.includes("/__cursor/")) {
     fail("Mirrored data.js still uses a host-root asset path.");

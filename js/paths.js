@@ -14,8 +14,8 @@ export function fromRoot(path) {
 
 export function pageHref(lang, page = "") {
   const section = page ? `${page.replace(/^\/|\/$/g, "")}/` : "";
-  if (lang === "ko") return fromRoot(section);
-  return fromRoot(`${lang}/${section}`);
+  if (lang === "ko") return `/${section}`;
+  return `/${lang}/${section}`;
 }
 
 export function langFromPath(pathname = window.location.pathname) {
