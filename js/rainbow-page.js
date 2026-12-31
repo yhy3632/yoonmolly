@@ -216,7 +216,9 @@ function bindForm() {
     event.preventDefault();
     const data = new FormData(form);
     const file = form.querySelector("[data-letter-photo]")?.files?.[0];
-    if (!file || data.get("consent") !== "yes") {
+    const photoType = String(file?.type || "").toLowerCase();
+    const photoOk = !photoType || photoType === "image/jpeg" || photoType === "image/png" || photoType === "image/webp";
+    if (!file || !photoOk || file.size > 12_000_000 || data.get("consent") !== "yes") {
       status.textContent = t(lang(), "rainbowError");
       return;
     }

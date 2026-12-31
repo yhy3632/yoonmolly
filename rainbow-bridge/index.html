@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://molly-portal.apps.grok.bot https://i.ytimg.com https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://molly-portal.apps.grok.bot https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>무지개다리 너머로 보내는 편지 | 윤몰리</title>
     <meta name="description" content="먼저 떠난 친구에게 편지를 남겨 주세요. 편지는 확인한 뒤에 이 벽에 걸립니다." />
     <meta name="theme-color" content="#f6efe3" />
@@ -101,7 +103,7 @@
           <h2>편지 남기기</h2>
           <form class="letter-form" data-letter-form>
             <label>반려동물 이름<input name="petName" maxlength="40" required /></label>
-            <label>사진<input data-letter-photo name="photo" type="file" accept="image/*" required /></label>
+            <label>사진<input data-letter-photo name="photo" type="file" accept="image/jpeg,image/png,image/webp" required /></label>
             <label>편지<textarea name="letter" rows="7" maxlength="4000" required></textarea></label>
             <label>보호자 이름 (선택)<input name="ownerName" maxlength="40" /></label>
             <label>태어난 해 (선택)<input name="birthYear" inputmode="numeric" maxlength="4" /></label>

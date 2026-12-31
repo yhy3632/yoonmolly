@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://molly-portal.apps.grok.bot https://i.ytimg.com https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://molly-portal.apps.grok.bot https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>虹の橋の向こうへの手紙 | ユンモリー</title>
     <meta name="description" content="先に旅立った友へ手紙を残してください。手紙は確認のあと、この壁にかかります。" />
     <meta name="theme-color" content="#f6efe3" />
@@ -101,7 +103,7 @@
           <h2>手紙を残す</h2>
           <form class="letter-form" data-letter-form>
             <label>ペットの名前<input name="petName" maxlength="40" required /></label>
-            <label>写真<input data-letter-photo name="photo" type="file" accept="image/*" required /></label>
+            <label>写真<input data-letter-photo name="photo" type="file" accept="image/jpeg,image/png,image/webp" required /></label>
             <label>手紙<textarea name="letter" rows="7" maxlength="4000" required></textarea></label>
             <label>飼い主の名前（任意）<input name="ownerName" maxlength="40" /></label>
             <label>生まれた年（任意）<input name="birthYear" inputmode="numeric" maxlength="4" /></label>

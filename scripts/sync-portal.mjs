@@ -53,6 +53,18 @@ function rewriteSiteUrls(text) {
   return text.split(SOURCE_HOST).join(SITE_URL);
 }
 
+function rewriteHtmlUrls(html) {
+  const marker = 'http-equiv="Content-Security-Policy" content="';
+  const start = html.indexOf(marker);
+  if (start < 0) return rewriteSiteUrls(html);
+  const valueStart = start + marker.length;
+  const valueEnd = html.indexOf('"', valueStart);
+  if (valueEnd < 0) return rewriteSiteUrls(html);
+  // The mirror calls the Grok Build API. CSP must keep that origin even though
+  // canonical and Open Graph URLs switch to yoonmolly.com.
+  return rewriteSiteUrls(html.slice(0, valueStart)) + html.slice(valueStart, valueEnd) + rewriteSiteUrls(html.slice(valueEnd));
+}
+
 function stripRoot(url) {
   return url.startsWith("/") && !url.startsWith("//") ? url.slice(1) : url;
 }
@@ -288,7 +300,7 @@ function publishFromStaging(staging) {
     mkdirSync(dirname(dest), { recursive: true });
     if (rel.endsWith(".html")) {
       let html = readFileSync(file, "utf8");
-      html = rewriteSiteUrls(html);
+      html = rewriteHtmlUrls(html);
       html = rewriteRootPaths(html);
       const prefix = pathPrefix(rel);
       html = prefixNestedPaths(html, prefix);
@@ -397,7 +409,11 @@ function assertMirror() {
     "ja/links/index.html",
   ].map((file) => readFileSync(join(ROOT, file), "utf8"));
   for (const html of pages) {
-    if (html.includes(SOURCE_HOST)) fail("A mirrored page still points at the Grok Build host.");
+    const withoutCsp = html.replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*" \/>/, "");
+    if (withoutCsp.includes(SOURCE_HOST)) fail("A mirrored page still points at the Grok Build host.");
+    if (!html.includes(`connect-src 'self' ${SOURCE_HOST}`) || !html.includes(`img-src 'self' data: blob: ${SOURCE_HOST}`)) {
+      fail("A mirrored page CSP does not allow the letter and comment API.");
+    }
     if (html.includes("noindex")) fail("A mirrored page contains noindex.");
     if (!html.includes('content="index,follow"')) fail("A mirrored page is missing index,follow.");
     if (

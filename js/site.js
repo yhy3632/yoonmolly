@@ -255,6 +255,14 @@ function initGameGalleries() {
 }
 
 function boot() {
+  if (window.top !== window.self) {
+    try {
+      window.top.location.replace(window.location.href);
+    } catch {
+      document.documentElement.replaceChildren();
+    }
+    return;
+  }
   const queryLang = readQueryLang();
   const pathLang = langFromPath();
   const section = sectionFromPath();
