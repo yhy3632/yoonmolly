@@ -84,9 +84,12 @@
           <p class="lead">先に旅立った友へ手紙を残してください。手紙は確認のあと、この壁にかかります。</p>
           <div class="rainbow-music">
             <button type="button" class="play-btn secondary" data-rainbow-music aria-pressed="false">音楽を再生</button>
-            <audio data-rainbow-audio preload="none" loop></audio>
+            <strong data-rainbow-song-title>虹の橋の向こうへ</strong>
+            <button type="button" class="play-btn secondary" data-rainbow-lyrics-toggle aria-expanded="false">歌詞を見る</button>
+            <audio data-rainbow-audio preload="none"></audio>
             <p class="story-meta" data-rainbow-music-note hidden>曲のファイルはまだ届いていません。</p>
           </div>
+          <p class="rainbow-lyrics" data-rainbow-lyrics hidden></p>
           <p data-letter-empty>まだ手紙はありません。最初の手紙を残してください。</p>
           <div class="letter-wall" data-letter-wall></div>
           <h2>手紙を残す</h2>

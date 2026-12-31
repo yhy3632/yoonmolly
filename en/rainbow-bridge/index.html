@@ -84,9 +84,12 @@
           <p class="lead">Leave a letter for a friend who crossed first. Letters appear on this wall after they are reviewed.</p>
           <div class="rainbow-music">
             <button type="button" class="play-btn secondary" data-rainbow-music aria-pressed="false">Play music</button>
-            <audio data-rainbow-audio preload="none" loop></audio>
+            <strong data-rainbow-song-title>Beyond the Rainbow Bridge</strong>
+            <button type="button" class="play-btn secondary" data-rainbow-lyrics-toggle aria-expanded="false">Show lyrics</button>
+            <audio data-rainbow-audio preload="none"></audio>
             <p class="story-meta" data-rainbow-music-note hidden>The song file has not arrived yet.</p>
           </div>
+          <p class="rainbow-lyrics" data-rainbow-lyrics hidden></p>
           <p data-letter-empty>No letters are hanging here yet. Leave the first letter.</p>
           <div class="letter-wall" data-letter-wall></div>
           <h2>Leave a letter</h2>

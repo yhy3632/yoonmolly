@@ -1,3 +1,4 @@
+import { RAINBOW_LYRICS } from "./data.js";
 import { t } from "./i18n.js";
 import { track } from "./analytics.js";
 import { fromRoot } from "./paths.js";
@@ -170,17 +171,43 @@ function bindMusic() {
   const button = document.querySelector("[data-rainbow-music]");
   const audio = document.querySelector("[data-rainbow-audio]");
   const note = document.querySelector("[data-rainbow-music-note]");
+  const lyrics = document.querySelector("[data-rainbow-lyrics]");
+  const lyricsToggle = document.querySelector("[data-rainbow-lyrics-toggle]");
   if (!button || !audio) return;
-  const sources = [
-    fromRoot("assets/audio/rainbow_bridge.mp3"),
-    fromRoot("assets/audio/rainbow_bridge.mp3"),
+  const tracks = ["rainbow_bridge_1.mp3", "rainbow_bridge_2.mp3"];
+  let trackIndex = 0;
+  let pathIndex = 0;
+  audio.volume = 0.28;
+  const sourcesFor = (file) => [
+    fromRoot(`assets/audio/${file}`),
+    fromRoot(`assets/audio/${file}`),
   ];
-  let sourceIndex = 0;
-  audio.src = sources[0];
+  const loadTrack = () => {
+    pathIndex = 0;
+    audio.src = sourcesFor(tracks[trackIndex])[0];
+  };
+  loadTrack();
   audio.addEventListener("error", () => {
-    sourceIndex += 1;
-    if (sourceIndex < sources.length) audio.src = sources[sourceIndex];
+    if (audio.error?.code === MediaError.MEDIA_ERR_ABORTED) return;
+    pathIndex += 1;
+    const sources = sourcesFor(tracks[trackIndex]);
+    if (pathIndex < sources.length) audio.src = sources[pathIndex];
     else if (note) note.hidden = false;
+  });
+  audio.addEventListener("loadeddata", () => {
+    if (note) note.hidden = true;
+  });
+  audio.addEventListener("ended", () => {
+    trackIndex = (trackIndex + 1) % tracks.length;
+    loadTrack();
+    audio.play().catch(() => {});
+  });
+  if (lyrics) lyrics.textContent = RAINBOW_LYRICS;
+  lyricsToggle?.addEventListener("click", () => {
+    const opening = Boolean(lyrics?.hidden);
+    if (lyrics) lyrics.hidden = !opening;
+    lyricsToggle.setAttribute("aria-expanded", opening ? "true" : "false");
+    lyricsToggle.textContent = opening ? t(lang(), "rainbowLyricsHide") : t(lang(), "rainbowLyricsShow");
   });
   const paint = () => {
     const playing = !audio.paused;
@@ -192,6 +219,7 @@ function bindMusic() {
       try {
         await audio.play();
         localStorage.setItem(MUSIC_KEY, "on");
+        track("rainbow_music_play", { song_title: t(lang(), "rainbowSongTitle") });
       } catch {
         if (note) note.hidden = false;
       }

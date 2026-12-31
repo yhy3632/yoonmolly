@@ -26,7 +26,8 @@ const AUDIO = [
   "04_okaeri_tadaima.mp3",
   "05_na_da_keotgeodeun.mp3",
   "06_unni_tto_mannaseo.mp3",
-  "rainbow_bridge.mp3",
+  "rainbow_bridge_1.mp3",
+  "rainbow_bridge_2.mp3",
 ];
 
 function arg(name) {

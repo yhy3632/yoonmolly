@@ -63,6 +63,50 @@ export const LINKS = {
  * and dropping the MP3 in the published song folder.
  * releaseAt is optional ISO time; the player skips the track until then.
  */
+export const RAINBOW_LYRICS = `무지개다리 잘 건넜니
+이제는 아프지 않니
+거기선 마음껏 뛰고 있니
+새로운 친구들도 만났니
+
+현관문 열리는 소리에
+아직도 네가 달려올 것만 같아
+
+보고 싶다 내 강아지야
+아빤 매일 너의 사진을 봐
+영상 속 너는 그대로인데
+이 집엔 네 자리만 남았어
+엄마 아빠 보고 싶지
+조금만 기다려 줄래
+언젠가 그 다리 앞에서
+꼬리 흔들며 반겨 줄래
+
+오늘도 습관처럼 너와 함께
+걷던 놀이터 앞에 다녀왔어
+네 친구들은 여전히 뛰놀더라
+그 친구들에게 네 안부를 전했어
+네 냄새가 밴 옷에
+가만히 코를 대 본다
+놀이터 벽 한쪽에선
+네 사진이 웃고 있어
+
+고마웠어 우리 곁에 와 줘서
+너 때문에 참 행복했어
+
+보고 싶다 내 강아지야
+아빤 매일 너의 사진을 봐
+영상 속 너는 그대로인데
+이 집엔 네 자리만 남았어
+엄마 아빠 보고 싶지
+조금만 기다려 줄래
+언젠가 그 다리 앞에서
+꼬리 흔들며 반겨 줄래
+
+울지 않을게 약속할게
+네가 준 사랑만 기억할게
+
+잘 자 내 강아지야
+사랑해 영원히`;
+
 export const PLAYLIST = [
   {
     id: "01",
@@ -123,6 +167,28 @@ export const PLAYLIST = [
       en: "Sister, Let's Play Again",
       ja: "お姉さん、また会って遊ぼう",
     },
+  },
+  {
+    id: "rb1",
+    file: sitePath("assets/audio/rainbow_bridge_1.mp3"),
+    lang: "ko",
+    title: {
+      ko: "Rainbow Bridge (무지개다리 너머로) ver.1",
+      en: "Rainbow Bridge (무지개다리 너머로) ver.1",
+      ja: "Rainbow Bridge (무지개다리 너머로) ver.1",
+    },
+    lyrics: { ko: RAINBOW_LYRICS },
+  },
+  {
+    id: "rb2",
+    file: sitePath("assets/audio/rainbow_bridge_2.mp3"),
+    lang: "ko",
+    title: {
+      ko: "Rainbow Bridge (무지개다리 너머로) ver.2",
+      en: "Rainbow Bridge (무지개다리 너머로) ver.2",
+      ja: "Rainbow Bridge (무지개다리 너머로) ver.2",
+    },
+    lyrics: { ko: RAINBOW_LYRICS },
   },
 ];
 
