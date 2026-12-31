@@ -1,4 +1,5 @@
 import { t } from "./i18n.js";
+import { voteToken } from "./vote-token.js";
 
 const KEY_STORE = "yoon-molly-rainbow-admin";
 
@@ -34,6 +35,7 @@ async function adminFetch(path, options = {}) {
     ...options,
     headers: {
       authorization: `Bearer ${readKey()}`,
+      "x-vote-token": await voteToken(),
       ...(options.body ? { "content-type": "application/json" } : {}),
       ...(options.headers || {}),
     },

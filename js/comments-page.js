@@ -184,7 +184,7 @@ export function initCommentsPage() {
     try {
       const response = await fetch(`${apiBase()}/api/comments`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", "x-vote-token": await voteToken() },
         body: JSON.stringify({ item: activeItem, nickname, body, lang: lang(), website }),
       });
       const data = await response.json().catch(() => ({}));

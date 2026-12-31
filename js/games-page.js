@@ -200,7 +200,7 @@ export function initGamesPage() {
     try {
       const response = await fetch(`${apiBase()}/api/game-requests`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", "x-vote-token": await voteToken() },
         body: JSON.stringify({ game, nickname, body, lang: lang(), website }),
       });
       const data = await response.json().catch(() => ({}));
