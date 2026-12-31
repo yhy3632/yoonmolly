@@ -2133,6 +2133,7 @@ body[data-page="webtoon-episode"] {
   gap: 10px;
 }
 
+.breed-vote label.breed-choice,
 .breed-choice {
   display: flex;
   gap: 10px;
@@ -2142,6 +2143,16 @@ body[data-page="webtoon-episode"] {
   border-radius: 16px;
   background: #fff;
   cursor: pointer;
+}
+
+.breed-vote label[hidden],
+.comments [hidden],
+.game-community [hidden] {
+  display: none;
+}
+
+body[data-page="mv"] .comments {
+  scroll-margin-top: calc(var(--header-h) + 220px);
 }
 
 .breed-choice input {

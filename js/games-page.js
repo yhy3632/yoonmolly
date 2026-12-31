@@ -106,7 +106,7 @@ function paintResults(data) {
 }
 
 async function loadResults() {
-  const response = await fetch(`${apiBase()}/api/breed-votes`);
+  const response = await fetch(`${apiBase()}/api/breed-votes`, { cache: "no-store" });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || "results failed");
   paintResults(data);
@@ -166,7 +166,7 @@ async function loadRequests() {
   const empty = document.querySelector("[data-request-empty]");
   const game = document.querySelector("[data-request-filter]")?.value || "all";
   if (!list) return;
-  const response = await fetch(`${apiBase()}/api/game-requests?game=${encodeURIComponent(game)}`);
+  const response = await fetch(`${apiBase()}/api/game-requests?game=${encodeURIComponent(game)}`, { cache: "no-store" });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || "requests failed");
   list.replaceChildren();

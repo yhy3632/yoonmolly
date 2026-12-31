@@ -126,7 +126,7 @@ async function loadComments({ reset = false } = {}) {
   try {
     const params = new URLSearchParams({ item: activeItem, limit: "20" });
     if (nextBefore) params.set("before", nextBefore);
-    const response = await fetch(`${apiBase()}/api/comments?${params}`);
+    const response = await fetch(`${apiBase()}/api/comments?${params}`, { cache: "no-store" });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "load failed");
     paintCount(data.count || 0);
