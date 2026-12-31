@@ -11,7 +11,7 @@ The Grok Build app at `https://molly-portal.apps.grok.bot` stays the working por
 - Japanese: `https://yoonmolly.com/ja/`
 - Until the custom domain is connected: `https://yhy3632.github.io/yoonmolly/`
 
-Canonical, hreflang, sitemap, robots, Open Graph, and JSON-LD URLs point at `https://yoonmolly.com`.
+Canonical, hreflang, sitemap, robots, Open Graph, and JSON-LD URLs point at `https://yoonmolly.com`. Each language page links `css/styles.css`, and the sync copies that stylesheet plus the font files it loads.
 
 ## Sync a later portal update
 

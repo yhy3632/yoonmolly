@@ -59,6 +59,14 @@ function rewriteRootPaths(html) {
     .replace(/href=''/g, "href='./'");
 }
 
+function ensureStylesheet(html, prefix) {
+  const href = `${prefix}css/styles.css`;
+  if (html.includes(`href="${href}"`) && html.includes('rel="stylesheet"')) return html;
+  const tag = `    <link rel="stylesheet" href="${href}" />\n`;
+  if (!html.includes("</head>")) fail("HTML page is missing </head>.");
+  return html.replace("</head>", `${tag}  </head>`);
+}
+
 function prefixNestedPaths(html) {
   return html.replace(/\b(href|src|srcset)="([^"]*)"/g, (all, attr, value) => {
     if (!value || /^(https?:|mailto:|data:|#)/.test(value) || value.startsWith("../")) return all;
@@ -199,7 +207,7 @@ function collectRefs(text, baseUrl) {
 
 async function fetchLive(liveUrl, staging) {
   const origin = liveUrl.replace(/\/$/, "");
-  const queue = ["/", "/en/", "/ja/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/css/styles.css", "/js/app.js", "/js/data.js", "/js/i18n.js", "/js/player.js"];
+  const queue = ["/", "/en/", "/ja/", "/robots.txt", "/sitemap.xml", "/og.jpg", "/favicon.ico", "/apple-touch-icon.png", "/css/styles.css", "/assets/fonts/Pretendard-subset.woff2", "/assets/fonts/NotoSansJP-subset.woff2", "/js/app.js", "/js/data.js", "/js/i18n.js", "/js/player.js"];
   const seen = new Set();
   while (queue.length) {
     const path = queue.shift();
@@ -231,7 +239,9 @@ function publishFromStaging(staging) {
       let html = readFileSync(file, "utf8");
       html = rewriteSiteUrls(html);
       html = rewriteRootPaths(html);
-      if (rel === "en/index.html" || rel === "ja/index.html") html = prefixNestedPaths(html);
+      const nested = rel === "en/index.html" || rel === "ja/index.html";
+      if (nested) html = prefixNestedPaths(html);
+      html = ensureStylesheet(html, nested ? "../" : "");
       writeFileSync(dest, html);
     } else if (rel === "js/app.js") {
       writeFileSync(dest, patchApp(readFileSync(file, "utf8")));
@@ -248,7 +258,19 @@ function publishFromStaging(staging) {
 }
 
 function assertMirror() {
-  const required = ["index.html", "en/index.html", "ja/index.html", "sitemap.xml", "robots.txt", "og.jpg", "CNAME", ".nojekyll"];
+  const required = [
+    "index.html",
+    "en/index.html",
+    "ja/index.html",
+    "sitemap.xml",
+    "robots.txt",
+    "og.jpg",
+    "css/styles.css",
+    "assets/fonts/Pretendard-subset.woff2",
+    "assets/fonts/NotoSansJP-subset.woff2",
+    "CNAME",
+    ".nojekyll",
+  ];
   for (const file of required) {
     if (!existsSync(join(ROOT, file))) fail(`Mirror is missing ${file}`);
   }
@@ -265,7 +287,18 @@ function assertMirror() {
       fail("A mirrored page still uses a root-absolute path.");
     }
   }
+  const korean = readFileSync(join(ROOT, "index.html"), "utf8");
   const english = readFileSync(join(ROOT, "en/index.html"), "utf8");
+  const japanese = readFileSync(join(ROOT, "ja/index.html"), "utf8");
+  if (!korean.includes('<link rel="stylesheet" href="css/styles.css" />')) {
+    fail("Korean page is missing the stylesheet link.");
+  }
+  if (!english.includes('<link rel="stylesheet" href="../css/styles.css" />')) {
+    fail("English page is missing the stylesheet link.");
+  }
+  if (!japanese.includes('<link rel="stylesheet" href="../css/styles.css" />')) {
+    fail("Japanese page is missing the stylesheet link.");
+  }
   if (!english.includes('src="../js/app.js"') || !english.includes('src="../assets/hero-main.jpg')) {
     fail("English page paths are not relative to the site root.");
   }
