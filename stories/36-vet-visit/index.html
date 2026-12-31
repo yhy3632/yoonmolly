@@ -181,6 +181,24 @@
         <a class="play-btn secondary" href="/stories/35-treat-puzzle/">이전 이야기</a>
         <a class="play-btn" href="/stories/37-tricks/">다음 이야기</a>
       </nav>
+      <section class="comments" data-comments data-comment-item="story-36-vet-visit">
+      <h2>댓글</h2>
+      <p class="comment-count" data-comment-count>댓글 0개</p>
+      <p data-comment-pick hidden>영상을 고르면 그 영상의 댓글이 열립니다.</p>
+      <div data-comment-panel>
+        <form class="comment-form" data-comment-form>
+          <label>닉네임<input data-comment-nick name="nickname" maxlength="20" required autocomplete="nickname" /></label>
+          <label>댓글<textarea data-comment-body name="body" maxlength="500" rows="4" required></textarea></label>
+          <label class="honeypot" aria-hidden="true">Website<input data-comment-website name="website" tabindex="-1" autocomplete="off" /></label>
+          <button type="submit" class="play-btn">댓글 남기기</button>
+          <p class="privacy-note">수집 항목은 닉네임과 댓글입니다. 운영자가 숨기거나 삭제할 때까지 보관합니다. 삭제는 hyy2220@hotmail.com 으로 요청해 주세요.</p>
+          <p data-comment-status role="status"></p>
+        </form>
+        <p data-comment-empty>아직 댓글이 없습니다. 첫 댓글을 남겨 주세요.</p>
+        <div class="comment-list" data-comment-list></div>
+        <button type="button" class="play-btn secondary" data-comment-more hidden>댓글 더 보기</button>
+      </div>
+    </section>
     </main>
     <footer class="site-footer">
       <div class="wrap">

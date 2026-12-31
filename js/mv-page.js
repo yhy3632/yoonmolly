@@ -3,6 +3,7 @@ import { t } from "./i18n.js";
 import { track } from "./analytics.js";
 import { fromRoot } from "./paths.js";
 import { closeOverlay, overlayIs, pushOverlay } from "./overlay-history.js";
+import { setCommentItem } from "./comments-page.js";
 
 function lang() {
   const value = document.documentElement.lang;
@@ -144,6 +145,7 @@ export function initMvPage() {
     stage.hidden = false;
     playingId = song.id;
     paintPlaying();
+    setCommentItem(`mv-${song.id}`);
     if (opening && !overlayIs("mv")) pushOverlay("mv");
     const title = stage.querySelector("[data-mv-now]");
     if (title) title.textContent = song.title;

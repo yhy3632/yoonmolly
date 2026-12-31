@@ -83,23 +83,67 @@
       </nav>
     </header>
     <main id="main" class="page-main wrap">
-      <h1>Letter review</h1>
+      <h1>Review</h1>
       <form class="letter-form admin-key" data-admin-form>
         <label>Admin key<input data-admin-key type="password" autocomplete="current-password" required /></label>
         <button type="submit" class="play-btn">Open the review list</button>
         <p data-admin-status role="status"></p>
       </form>
       <section data-admin-panel hidden>
-        <label>All
-          <select data-admin-filter>
-            <option value="pending">Pending</option>
-            <option value="approved">Published</option>
-            <option value="rejected">Rejected</option>
-            <option value="all">All</option>
-          </select>
-        </label>
-        <p data-admin-empty>No letters are waiting.</p>
-        <div data-admin-list></div>
+        <div class="admin-tabs" data-admin-tabs>
+          <button type="button" class="play-btn secondary" data-admin-tab="letters" aria-pressed="true">Letters</button>
+          <button type="button" class="play-btn secondary" data-admin-tab="comments" aria-pressed="false">Comments</button>
+          <button type="button" class="play-btn secondary" data-admin-tab="requests" aria-pressed="false">Requests</button>
+          <button type="button" class="play-btn secondary" data-admin-tab="breeds" aria-pressed="false">Breed votes</button>
+        </div>
+        <div data-admin-letters>
+          <label>All
+            <select data-admin-filter>
+              <option value="pending">Pending</option>
+              <option value="approved">Published</option>
+              <option value="rejected">Rejected</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+          <p data-admin-empty>No letters are waiting.</p>
+          <div data-admin-list></div>
+        </div>
+        <div data-admin-comments hidden>
+          <label>Public
+            <select data-admin-comment-filter>
+              <option value="pending">Pending</option>
+              <option value="hidden">Hidden</option>
+              <option value="public">Public</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+          <p data-admin-comment-empty>No comments to review.</p>
+          <div data-admin-comment-list></div>
+        </div>
+        <div data-admin-requests hidden>
+          <label>Public
+            <select data-admin-request-filter>
+              <option value="pending">Pending</option>
+              <option value="hidden">Hidden</option>
+              <option value="public">Public</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+          <p data-admin-request-empty>No requests to review.</p>
+          <div data-admin-request-list></div>
+        </div>
+        <div data-admin-breeds hidden>
+          <label>Public
+            <select data-admin-breed-filter>
+              <option value="pending">Pending</option>
+              <option value="hidden">Hidden</option>
+              <option value="public">Public</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+          <p data-admin-breed-empty>No breed votes to review.</p>
+          <div data-admin-breed-list></div>
+        </div>
       </section>
     </main>
     <footer class="site-footer">

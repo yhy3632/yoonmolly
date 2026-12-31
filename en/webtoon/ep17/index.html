@@ -117,6 +117,24 @@
         <a class="play-btn secondary" href="/en/webtoon/ep16/" data-episode-prev>Previous episode</a>
         <a class="play-btn" href="/en/webtoon/ep18/" data-episode-next>Next episode</a>
       </nav>
+      <section class="comments" data-comments data-comment-item="webtoon-ep17">
+      <h2>Comments</h2>
+      <p class="comment-count" data-comment-count>0 comments</p>
+      <p data-comment-pick hidden>Choose a video to open its comments.</p>
+      <div data-comment-panel>
+        <form class="comment-form" data-comment-form>
+          <label>Nickname<input data-comment-nick name="nickname" maxlength="20" required autocomplete="nickname" /></label>
+          <label>Comment<textarea data-comment-body name="body" maxlength="500" rows="4" required></textarea></label>
+          <label class="honeypot" aria-hidden="true">Website<input data-comment-website name="website" tabindex="-1" autocomplete="off" /></label>
+          <button type="submit" class="play-btn">Post comment</button>
+          <p class="privacy-note">We collect the nickname and comment. They stay until an owner hides or deletes them. Request deletion at hyy2220@hotmail.com.</p>
+          <p data-comment-status role="status"></p>
+        </form>
+        <p data-comment-empty>No comments yet. Leave the first one.</p>
+        <div class="comment-list" data-comment-list></div>
+        <button type="button" class="play-btn secondary" data-comment-more hidden>More comments</button>
+      </div>
+    </section>
     </main>
     <footer class="site-footer">
       <div class="wrap">

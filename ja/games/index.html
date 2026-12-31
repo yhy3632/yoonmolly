@@ -165,6 +165,51 @@
         </div>
       </article>
     </div>
+    <section class="game-community" data-game-requests>
+      <h2>ゲームのリクエスト</h2>
+      <p class="lead">シェルティ育成とボーダーコリー育成への希望を書いてください。</p>
+      <form class="comment-form" data-request-form>
+        <label>ゲーム
+          <select data-request-game>
+            <option value="sheltie">シェルティ育成</option>
+            <option value="border">ボーダーコリー育成</option>
+          </select>
+        </label>
+        <label>ニックネーム<input data-request-nick maxlength="20" required autocomplete="nickname" /></label>
+        <label>リクエスト<textarea data-request-body maxlength="500" rows="4" required></textarea></label>
+        <label class="honeypot" aria-hidden="true">Website<input data-request-website tabindex="-1" autocomplete="off" /></label>
+        <button type="submit" class="play-btn">リクエストを送る</button>
+        <p class="privacy-note">集めるのはニックネームとリクエストです。運営が隠すか削除するまで保管します。削除は hyy2220@hotmail.com へご連絡ください。</p>
+        <p data-request-status role="status"></p>
+      </form>
+      <label>すべて
+        <select data-request-filter>
+          <option value="all">すべて</option>
+          <option value="sheltie">シェルティ育成</option>
+          <option value="border">ボーダーコリー育成</option>
+        </select>
+      </label>
+      <p data-request-empty>公開中のリクエストはまだありません。</p>
+      <div class="request-list" data-request-list></div>
+    </section>
+    <section class="game-community breed-vote" data-breed-vote>
+      <h2>次に作る犬の育成ゲーム</h2>
+      <p class="lead">次はどの犬種のゲームを作りましょうか。一日に一度選べます。</p>
+      <form data-breed-form>
+        <div class="breed-grid">
+          <label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="8" fill="#c9844a"/><ellipse cx="36" cy="16" rx="5" ry="8" fill="#c9844a"/><circle cx="24" cy="26" r="14" fill="#e2a15a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="corgi" required /><span>ウェルシュ・コーギー</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="16" r="7" fill="#e2a15a"/><circle cx="35" cy="16" r="7" fill="#e2a15a"/><circle cx="24" cy="26" r="14" fill="#f0c27a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="pomeranian" required /><span>ポメラニアン</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="12" cy="22" rx="6" ry="10" fill="#efe4d4"/><ellipse cx="36" cy="22" rx="6" ry="10" fill="#efe4d4"/><circle cx="24" cy="26" r="14" fill="#f7f1e8"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="maltese" required /><span>マルチーズ</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="18" r="7" fill="#c9a078"/><circle cx="36" cy="18" r="7" fill="#c9a078"/><circle cx="24" cy="26" r="14" fill="#d9b48a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="poodle" required /><span>プードル</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20 L14 6 L20 16 Z" fill="#c9844a"/><path d="M38 20 L34 6 L28 16 Z" fill="#c9844a"/><circle cx="24" cy="26" r="14" fill="#e39a4a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="shiba" required /><span>柴犬</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="11" cy="22" rx="6" ry="11" fill="#c9923e"/><ellipse cx="37" cy="22" rx="6" ry="11" fill="#c9923e"/><circle cx="24" cy="26" r="14" fill="#e0b15a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="golden" required /><span>ゴールデン・レトリーバー</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 20 L15 7 L21 17 Z" fill="#e6d3b0"/><path d="M37 20 L33 7 L27 17 Z" fill="#e6d3b0"/><circle cx="24" cy="26" r="14" fill="#f3e2c4"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="jindo" required /><span>珍島犬</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="18" r="8" fill="#fff"/><circle cx="35" cy="18" r="8" fill="#fff"/><circle cx="24" cy="26" r="14" fill="#fffaf3"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="bichon" required /><span>ビション・フリーゼ</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="10" cy="24" rx="5" ry="12" fill="#a86b38"/><ellipse cx="38" cy="24" rx="5" ry="12" fill="#a86b38"/><circle cx="24" cy="26" r="14" fill="#c9844a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="dachshund" required /><span>ダックスフンド</span></label>
+          <label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8" fill="#d9a441"/><circle cx="24" cy="26" r="14" fill="#eadcc8"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="other" required /><span>その他（犬種を書いてください）</span></label>
+        </div>
+        <label data-breed-other-wrap hidden>犬種の名前<input data-breed-other maxlength="40" /></label>
+        <label class="honeypot" aria-hidden="true">Website<input data-breed-website tabindex="-1" autocomplete="off" /></label>
+        <button type="submit" class="play-btn">投票する</button>
+        <p class="privacy-note">選んだ犬種だけを保存します。その他の犬種名は確認のあと結果に入ります。</p>
+        <p data-breed-status role="status"></p>
+      </form>
+      <h3>これまでの結果</h3>
+      <p data-breed-total>投票 0票</p>
+      <div class="breed-chart" data-breed-chart></div>
+    </section>
   </section>
     </main>
     <footer class="site-footer">

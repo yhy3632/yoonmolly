@@ -83,23 +83,67 @@
       </nav>
     </header>
     <main id="main" class="page-main wrap">
-      <h1>手紙の確認</h1>
+      <h1>確認</h1>
       <form class="letter-form admin-key" data-admin-form>
         <label>管理キー<input data-admin-key type="password" autocomplete="current-password" required /></label>
         <button type="submit" class="play-btn">確認リストを開く</button>
         <p data-admin-status role="status"></p>
       </form>
       <section data-admin-panel hidden>
-        <label>すべて
-          <select data-admin-filter>
-            <option value="pending">確認待ち</option>
-            <option value="approved">公開</option>
-            <option value="rejected">却下</option>
-            <option value="all">すべて</option>
-          </select>
-        </label>
-        <p data-admin-empty>確認待ちの手紙はありません。</p>
-        <div data-admin-list></div>
+        <div class="admin-tabs" data-admin-tabs>
+          <button type="button" class="play-btn secondary" data-admin-tab="letters" aria-pressed="true">手紙</button>
+          <button type="button" class="play-btn secondary" data-admin-tab="comments" aria-pressed="false">コメント</button>
+          <button type="button" class="play-btn secondary" data-admin-tab="requests" aria-pressed="false">リクエスト</button>
+          <button type="button" class="play-btn secondary" data-admin-tab="breeds" aria-pressed="false">犬種投票</button>
+        </div>
+        <div data-admin-letters>
+          <label>すべて
+            <select data-admin-filter>
+              <option value="pending">確認待ち</option>
+              <option value="approved">公開</option>
+              <option value="rejected">却下</option>
+              <option value="all">すべて</option>
+            </select>
+          </label>
+          <p data-admin-empty>確認待ちの手紙はありません。</p>
+          <div data-admin-list></div>
+        </div>
+        <div data-admin-comments hidden>
+          <label>公開
+            <select data-admin-comment-filter>
+              <option value="pending">確認待ち</option>
+              <option value="hidden">非表示</option>
+              <option value="public">公開</option>
+              <option value="all">すべて</option>
+            </select>
+          </label>
+          <p data-admin-comment-empty>確認するコメントはありません。</p>
+          <div data-admin-comment-list></div>
+        </div>
+        <div data-admin-requests hidden>
+          <label>公開
+            <select data-admin-request-filter>
+              <option value="pending">確認待ち</option>
+              <option value="hidden">非表示</option>
+              <option value="public">公開</option>
+              <option value="all">すべて</option>
+            </select>
+          </label>
+          <p data-admin-request-empty>確認するリクエストはありません。</p>
+          <div data-admin-request-list></div>
+        </div>
+        <div data-admin-breeds hidden>
+          <label>公開
+            <select data-admin-breed-filter>
+              <option value="pending">確認待ち</option>
+              <option value="hidden">非表示</option>
+              <option value="public">公開</option>
+              <option value="all">すべて</option>
+            </select>
+          </label>
+          <p data-admin-breed-empty>確認する犬種投票はありません。</p>
+          <div data-admin-breed-list></div>
+        </div>
       </section>
     </main>
     <footer class="site-footer">

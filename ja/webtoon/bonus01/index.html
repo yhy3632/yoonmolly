@@ -115,6 +115,24 @@
         <a class="play-btn secondary" href="/ja/webtoon/ep26/" data-episode-prev>前の話</a>
         <a class="play-btn" href="/ja/webtoon/ep27/" data-episode-next>次の話</a>
       </nav>
+      <section class="comments" data-comments data-comment-item="webtoon-bonus01">
+      <h2>コメント</h2>
+      <p class="comment-count" data-comment-count>コメント 0件</p>
+      <p data-comment-pick hidden>動画を選ぶと、その動画のコメントが開きます。</p>
+      <div data-comment-panel>
+        <form class="comment-form" data-comment-form>
+          <label>ニックネーム<input data-comment-nick name="nickname" maxlength="20" required autocomplete="nickname" /></label>
+          <label>コメント<textarea data-comment-body name="body" maxlength="500" rows="4" required></textarea></label>
+          <label class="honeypot" aria-hidden="true">Website<input data-comment-website name="website" tabindex="-1" autocomplete="off" /></label>
+          <button type="submit" class="play-btn">コメントする</button>
+          <p class="privacy-note">集めるのはニックネームとコメントです。運営が隠すか削除するまで保管します。削除は hyy2220@hotmail.com へご連絡ください。</p>
+          <p data-comment-status role="status"></p>
+        </form>
+        <p data-comment-empty>まだコメントはありません。最初のコメントをどうぞ。</p>
+        <div class="comment-list" data-comment-list></div>
+        <button type="button" class="play-btn secondary" data-comment-more hidden>コメントをもっと見る</button>
+      </div>
+    </section>
     </main>
     <footer class="site-footer">
       <div class="wrap">

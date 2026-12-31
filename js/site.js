@@ -8,6 +8,8 @@ import { initSongsPage } from "./songs-page.js";
 import { initMvPage } from "./mv-page.js";
 import { initRainbowPage } from "./rainbow-page.js";
 import { initRainbowAdmin } from "./rainbow-admin.js";
+import { initCommentsPage } from "./comments-page.js";
+import { initGamesPage } from "./games-page.js";
 import { initInstall } from "./install.js";
 import { closeOverlay, overlayIs, pushOverlay } from "./overlay-history.js";
 
@@ -287,7 +289,11 @@ function boot() {
   if (page === "webtoon" || page === "webtoon-episode") initWebtoonPage();
   if (page === "songs") initSongsPage();
   if (page === "mv") initMvPage();
-  if (page === "games") initGameGalleries();
+  if (page === "story" || page === "webtoon-episode" || page === "mv") initCommentsPage();
+  if (page === "games") {
+    initGameGalleries();
+    initGamesPage();
+  }
   if (page === "rainbow-bridge") initRainbowPage();
   if (page === "rainbow-admin") initRainbowAdmin();
   initInstall();

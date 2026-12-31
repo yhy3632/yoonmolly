@@ -165,6 +165,51 @@
         </div>
       </article>
     </div>
+    <section class="game-community" data-game-requests>
+      <h2>Game requests</h2>
+      <p class="lead">Tell us what you want in Sheltie Life and Border Collie Life.</p>
+      <form class="comment-form" data-request-form>
+        <label>Game
+          <select data-request-game>
+            <option value="sheltie">Sheltie Life</option>
+            <option value="border">Border Collie Life</option>
+          </select>
+        </label>
+        <label>Nickname<input data-request-nick maxlength="20" required autocomplete="nickname" /></label>
+        <label>Request<textarea data-request-body maxlength="500" rows="4" required></textarea></label>
+        <label class="honeypot" aria-hidden="true">Website<input data-request-website tabindex="-1" autocomplete="off" /></label>
+        <button type="submit" class="play-btn">Send request</button>
+        <p class="privacy-note">We collect the nickname and request. They stay until an owner hides or deletes them. Request deletion at hyy2220@hotmail.com.</p>
+        <p data-request-status role="status"></p>
+      </form>
+      <label>All
+        <select data-request-filter>
+          <option value="all">All</option>
+          <option value="sheltie">Sheltie Life</option>
+          <option value="border">Border Collie Life</option>
+        </select>
+      </label>
+      <p data-request-empty>No public requests yet.</p>
+      <div class="request-list" data-request-list></div>
+    </section>
+    <section class="game-community breed-vote" data-breed-vote>
+      <h2>Which dog-raising game should we make next?</h2>
+      <p class="lead">Pick a breed. You can vote once a day.</p>
+      <form data-breed-form>
+        <div class="breed-grid">
+          <label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="8" fill="#c9844a"/><ellipse cx="36" cy="16" rx="5" ry="8" fill="#c9844a"/><circle cx="24" cy="26" r="14" fill="#e2a15a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="corgi" required /><span>Welsh Corgi</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="16" r="7" fill="#e2a15a"/><circle cx="35" cy="16" r="7" fill="#e2a15a"/><circle cx="24" cy="26" r="14" fill="#f0c27a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="pomeranian" required /><span>Pomeranian</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="12" cy="22" rx="6" ry="10" fill="#efe4d4"/><ellipse cx="36" cy="22" rx="6" ry="10" fill="#efe4d4"/><circle cx="24" cy="26" r="14" fill="#f7f1e8"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="maltese" required /><span>Maltese</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="18" r="7" fill="#c9a078"/><circle cx="36" cy="18" r="7" fill="#c9a078"/><circle cx="24" cy="26" r="14" fill="#d9b48a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="poodle" required /><span>Poodle</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20 L14 6 L20 16 Z" fill="#c9844a"/><path d="M38 20 L34 6 L28 16 Z" fill="#c9844a"/><circle cx="24" cy="26" r="14" fill="#e39a4a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="shiba" required /><span>Shiba Inu</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="11" cy="22" rx="6" ry="11" fill="#c9923e"/><ellipse cx="37" cy="22" rx="6" ry="11" fill="#c9923e"/><circle cx="24" cy="26" r="14" fill="#e0b15a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="golden" required /><span>Golden Retriever</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 20 L15 7 L21 17 Z" fill="#e6d3b0"/><path d="M37 20 L33 7 L27 17 Z" fill="#e6d3b0"/><circle cx="24" cy="26" r="14" fill="#f3e2c4"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="jindo" required /><span>Jindo</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="18" r="8" fill="#fff"/><circle cx="35" cy="18" r="8" fill="#fff"/><circle cx="24" cy="26" r="14" fill="#fffaf3"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="bichon" required /><span>Bichon Frise</span></label><label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="10" cy="24" rx="5" ry="12" fill="#a86b38"/><ellipse cx="38" cy="24" rx="5" ry="12" fill="#a86b38"/><circle cx="24" cy="26" r="14" fill="#c9844a"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="dachshund" required /><span>Dachshund</span></label>
+          <label class="breed-choice"><svg class="breed-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8" fill="#d9a441"/><circle cx="24" cy="26" r="14" fill="#eadcc8"/><circle cx="19" cy="25" r="1.8" fill="#3b2a22"/><circle cx="29" cy="25" r="1.8" fill="#3b2a22"/><ellipse cx="24" cy="30" rx="2.4" ry="1.6" fill="#3b2a22"/></svg><input type="radio" name="breed" value="other" required /><span>Other (type a breed)</span></label>
+        </div>
+        <label data-breed-other-wrap hidden>Breed name<input data-breed-other maxlength="40" /></label>
+        <label class="honeypot" aria-hidden="true">Website<input data-breed-website tabindex="-1" autocomplete="off" /></label>
+        <button type="submit" class="play-btn">Vote</button>
+        <p class="privacy-note">We store the breed you picked. Other breed names appear in the results after review.</p>
+        <p data-breed-status role="status"></p>
+      </form>
+      <h3>Results so far</h3>
+      <p data-breed-total>0 votes</p>
+      <div class="breed-chart" data-breed-chart></div>
+    </section>
   </section>
     </main>
     <footer class="site-footer">

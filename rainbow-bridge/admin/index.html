@@ -83,23 +83,67 @@
       </nav>
     </header>
     <main id="main" class="page-main wrap">
-      <h1>편지 확인</h1>
+      <h1>확인</h1>
       <form class="letter-form admin-key" data-admin-form>
         <label>관리 키<input data-admin-key type="password" autocomplete="current-password" required /></label>
         <button type="submit" class="play-btn">확인 목록 열기</button>
         <p data-admin-status role="status"></p>
       </form>
       <section data-admin-panel hidden>
-        <label>전체
-          <select data-admin-filter>
-            <option value="pending">대기</option>
-            <option value="approved">공개</option>
-            <option value="rejected">거절됨</option>
-            <option value="all">전체</option>
-          </select>
-        </label>
-        <p data-admin-empty>확인할 편지가 없습니다.</p>
-        <div data-admin-list></div>
+        <div class="admin-tabs" data-admin-tabs>
+          <button type="button" class="play-btn secondary" data-admin-tab="letters" aria-pressed="true">편지</button>
+          <button type="button" class="play-btn secondary" data-admin-tab="comments" aria-pressed="false">댓글</button>
+          <button type="button" class="play-btn secondary" data-admin-tab="requests" aria-pressed="false">요청</button>
+          <button type="button" class="play-btn secondary" data-admin-tab="breeds" aria-pressed="false">견종 투표</button>
+        </div>
+        <div data-admin-letters>
+          <label>전체
+            <select data-admin-filter>
+              <option value="pending">대기</option>
+              <option value="approved">공개</option>
+              <option value="rejected">거절됨</option>
+              <option value="all">전체</option>
+            </select>
+          </label>
+          <p data-admin-empty>확인할 편지가 없습니다.</p>
+          <div data-admin-list></div>
+        </div>
+        <div data-admin-comments hidden>
+          <label>공개
+            <select data-admin-comment-filter>
+              <option value="pending">대기</option>
+              <option value="hidden">숨김</option>
+              <option value="public">공개</option>
+              <option value="all">전체</option>
+            </select>
+          </label>
+          <p data-admin-comment-empty>확인할 댓글이 없습니다.</p>
+          <div data-admin-comment-list></div>
+        </div>
+        <div data-admin-requests hidden>
+          <label>공개
+            <select data-admin-request-filter>
+              <option value="pending">대기</option>
+              <option value="hidden">숨김</option>
+              <option value="public">공개</option>
+              <option value="all">전체</option>
+            </select>
+          </label>
+          <p data-admin-request-empty>확인할 요청이 없습니다.</p>
+          <div data-admin-request-list></div>
+        </div>
+        <div data-admin-breeds hidden>
+          <label>공개
+            <select data-admin-breed-filter>
+              <option value="pending">대기</option>
+              <option value="hidden">숨김</option>
+              <option value="public">공개</option>
+              <option value="all">전체</option>
+            </select>
+          </label>
+          <p data-admin-breed-empty>확인할 견종 투표가 없습니다.</p>
+          <div data-admin-breed-list></div>
+        </div>
       </section>
     </main>
     <footer class="site-footer">
