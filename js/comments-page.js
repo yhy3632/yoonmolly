@@ -1,6 +1,6 @@
 import { t } from "./i18n.js";
 import { track } from "./analytics.js";
-import { voteToken } from "./vote-token.js";
+import { voteFetch } from "./vote-token.js";
 
 const REPORT_KEY = "yoon-molly-comment-reports";
 
@@ -95,9 +95,9 @@ function renderComment(comment) {
   report.addEventListener("click", async () => {
     report.disabled = true;
     try {
-      const response = await fetch(`${apiBase()}/api/comment-report?id=${encodeURIComponent(comment.id)}`, {
+      const response = await voteFetch(`${apiBase()}/api/comment-report?id=${encodeURIComponent(comment.id)}`, {
         method: "POST",
-        headers: { "content-type": "application/json", "x-vote-token": await voteToken() },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({}),
       });
       if (!response.ok) throw new Error("report failed");
@@ -182,9 +182,9 @@ export function initCommentsPage() {
     const button = form.querySelector("button[type='submit']");
     if (button) button.disabled = true;
     try {
-      const response = await fetch(`${apiBase()}/api/comments`, {
+      const response = await voteFetch(`${apiBase()}/api/comments`, {
         method: "POST",
-        headers: { "content-type": "application/json", "x-vote-token": await voteToken() },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ item: activeItem, nickname, body, lang: lang(), website }),
       });
       const data = await response.json().catch(() => ({}));

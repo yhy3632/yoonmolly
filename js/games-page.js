@@ -1,6 +1,6 @@
 import { t } from "./i18n.js";
 import { track } from "./analytics.js";
-import { voteToken } from "./vote-token.js";
+import { voteFetch } from "./vote-token.js";
 
 const VOTE_KEY = "yoon-molly-breed-vote";
 const REQUEST_VOTE_KEY = "yoon-molly-game-request-votes";
@@ -143,9 +143,9 @@ function renderRequest(request) {
   button.addEventListener("click", async () => {
     button.disabled = true;
     try {
-      const response = await fetch(`${apiBase()}/api/game-request-vote?id=${encodeURIComponent(request.id)}`, {
+      const response = await voteFetch(`${apiBase()}/api/game-request-vote?id=${encodeURIComponent(request.id)}`, {
         method: "POST",
-        headers: { "content-type": "application/json", "x-vote-token": await voteToken() },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({}),
       });
       const data = await response.json().catch(() => ({}));
@@ -198,9 +198,9 @@ export function initGamesPage() {
     const website = requestForm.querySelector("[data-request-website]")?.value || "";
     if (requestStatus) requestStatus.textContent = t(lang(), "gameRequestSending");
     try {
-      const response = await fetch(`${apiBase()}/api/game-requests`, {
+      const response = await voteFetch(`${apiBase()}/api/game-requests`, {
         method: "POST",
-        headers: { "content-type": "application/json", "x-vote-token": await voteToken() },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ game, nickname, body, lang: lang(), website }),
       });
       const data = await response.json().catch(() => ({}));
@@ -234,9 +234,9 @@ export function initGamesPage() {
     const otherText = breedForm.querySelector("[data-breed-other]")?.value || "";
     const website = breedForm.querySelector("[data-breed-website]")?.value || "";
     try {
-      const response = await fetch(`${apiBase()}/api/breed-votes`, {
+      const response = await voteFetch(`${apiBase()}/api/breed-votes`, {
         method: "POST",
-        headers: { "content-type": "application/json", "x-vote-token": await voteToken() },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ breed, otherText, lang: lang(), website }),
       });
       const data = await response.json().catch(() => ({}));

@@ -1,5 +1,5 @@
 import { t } from "./i18n.js";
-import { voteToken } from "./vote-token.js";
+import { voteFetch } from "./vote-token.js";
 import { track } from "./analytics.js";
 import { fromRoot } from "./paths.js";
 import { bindLyricSeek, loadLyrics, paintLyrics, renderLyrics } from "./synced-lyrics.js";
@@ -226,9 +226,9 @@ function bindForm() {
     status.textContent = t(lang(), "rainbowSending");
     try {
       const photo = await compressPhoto(file);
-      const response = await fetch(api("/api/rainbow-letters"), {
+      const response = await voteFetch(api("/api/rainbow-letters"), {
         method: "POST",
-        headers: { "content-type": "application/json", "x-vote-token": await voteToken() },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({
           petName: data.get("petName"),
           ownerName: data.get("ownerName"),
