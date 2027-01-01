@@ -38,8 +38,7 @@ export const LINKS = {
     ja: "https://www.youtube.com/playlist?list=PLX5zZsKTReo4",
   },
   appleMusic: "https://music.apple.com/album/6854571329",
-  // Leave empty until Molly's Songs is on Spotify. Songs and links pages hide the Spotify button while this is empty.
-  spotify: "",
+  spotify: "https://open.spotify.com/album/0fIc9kxzF0M81yZ2Clb0D6",
   instagram: {
     younMolly: "https://www.instagram.com/youn_molly/",
     mollyKakao: "https://www.instagram.com/molly_kakao/",
