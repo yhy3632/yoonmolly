@@ -9,9 +9,9 @@
   "background_color": "#f6efe3",
   "theme_color": "#f6efe3",
   "icons": [
-    { "src": "assets/icons/molly-face-192.png?v=face-20261231", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/molly-face-512.png?v=face-20261231", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/molly-face-192-maskable.png?v=face-20261231", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "assets/icons/molly-face-512-maskable.png?v=face-20261231", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "assets/icons/molly-hero-face-192.png?v=face-20270101", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/molly-hero-face-512.png?v=face-20270101", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/molly-hero-face-192-maskable.png?v=face-20270101", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icons/molly-hero-face-512-maskable.png?v=face-20270101", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

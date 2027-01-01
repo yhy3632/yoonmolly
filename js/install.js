@@ -70,7 +70,7 @@ function ensureBanner() {
   banner.setAttribute("role", "dialog");
   banner.setAttribute("aria-live", "polite");
   banner.innerHTML = `
-    <img src="${fromRoot("assets/icons/molly-face-192.png")}?v=face-20261231" alt="" width="48" height="48" />
+    <img src="${fromRoot("assets/icons/molly-hero-face-192.png")}?v=face-20270101" alt="" width="48" height="48" />
     <div class="install-copy">
       <strong data-install-title></strong>
       <p data-install-body></p>

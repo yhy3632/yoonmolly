@@ -1,4 +1,4 @@
-const CACHE = "yoonmolly-shell-v17";
+const CACHE = "yoonmolly-shell-v18";
 
 function scopeUrl(path) {
   return new URL(path, self.registration.scope).href;
@@ -30,7 +30,8 @@ self.addEventListener("install", (event) => {
         scopeUrl("js/data.js"),
         scopeUrl("assets/fonts/Pretendard-subset.woff2"),
         scopeUrl("assets/fonts/NotoSansJP-subset.woff2"),
-        scopeUrl("assets/icons/molly-face-192.png"),
+        scopeUrl("assets/icons/molly-hero-face-192.png"),
+        scopeUrl("assets/icons/molly-hero-face-512.webp"),
         scopeUrl("apple-touch-icon.png"),
         scopeUrl("manifest.webmanifest"),
       ]),
