@@ -3508,6 +3508,85 @@
       }
     },
     {
+      "id": "ep45",
+      "number": 45,
+      "ep": 45,
+      "bonus": false,
+      "date": "2027-01-01",
+      "title": {
+        "ko": "밤비, 테일러",
+        "en": "Bambi and Taylor",
+        "ja": "バンビ、テイラー"
+      },
+      "thumbnail": "assets/webtoon/ep45/thumb.webp",
+      "panels": {
+        "ko": [
+          "assets/webtoon/ep45/ko/01.webp",
+          "assets/webtoon/ep45/ko/02.webp",
+          "assets/webtoon/ep45/ko/03.webp",
+          "assets/webtoon/ep45/ko/04.webp",
+          "assets/webtoon/ep45/ko/05.webp",
+          "assets/webtoon/ep45/ko/06.webp",
+          "assets/webtoon/ep45/ko/07.webp",
+          "assets/webtoon/ep45/ko/08.webp",
+          "assets/webtoon/ep45/ko/09.webp",
+          "assets/webtoon/ep45/ko/10.webp",
+          "assets/webtoon/ep45/ko/11.webp",
+          "assets/webtoon/ep45/ko/12.webp",
+          "assets/webtoon/ep45/ko/13.webp",
+          "assets/webtoon/ep45/ko/14.webp",
+          "assets/webtoon/ep45/ko/15.webp"
+        ],
+        "en": [
+          "assets/webtoon/ep45/en/01.webp",
+          "assets/webtoon/ep45/en/02.webp",
+          "assets/webtoon/ep45/en/03.webp",
+          "assets/webtoon/ep45/en/04.webp",
+          "assets/webtoon/ep45/en/05.webp",
+          "assets/webtoon/ep45/en/06.webp",
+          "assets/webtoon/ep45/en/07.webp",
+          "assets/webtoon/ep45/en/08.webp",
+          "assets/webtoon/ep45/en/09.webp",
+          "assets/webtoon/ep45/en/10.webp",
+          "assets/webtoon/ep45/en/11.webp",
+          "assets/webtoon/ep45/en/12.webp",
+          "assets/webtoon/ep45/en/13.webp",
+          "assets/webtoon/ep45/en/14.webp",
+          "assets/webtoon/ep45/en/15.webp"
+        ],
+        "ja": [
+          "assets/webtoon/ep45/en/01.webp",
+          "assets/webtoon/ep45/en/02.webp",
+          "assets/webtoon/ep45/en/03.webp",
+          "assets/webtoon/ep45/en/04.webp",
+          "assets/webtoon/ep45/en/05.webp",
+          "assets/webtoon/ep45/en/06.webp",
+          "assets/webtoon/ep45/en/07.webp",
+          "assets/webtoon/ep45/en/08.webp",
+          "assets/webtoon/ep45/en/09.webp",
+          "assets/webtoon/ep45/en/10.webp",
+          "assets/webtoon/ep45/en/11.webp",
+          "assets/webtoon/ep45/en/12.webp",
+          "assets/webtoon/ep45/en/13.webp",
+          "assets/webtoon/ep45/en/14.webp",
+          "assets/webtoon/ep45/en/15.webp"
+        ]
+      },
+      "textLanguages": {
+        "ko": [
+          "ko"
+        ],
+        "en": [
+          "ja",
+          "en"
+        ],
+        "ja": [
+          "ja",
+          "en"
+        ]
+      }
+    },
+    {
       "id": "bonus03",
       "number": 146,
       "ep": null,
