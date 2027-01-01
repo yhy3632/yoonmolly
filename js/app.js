@@ -62,7 +62,7 @@ function markFirstVisit() {
 
 function isCrawler() {
   const ua = navigator.userAgent || "";
-  return /bot|spider|crawl|slurp|bingpreview|facebookexternalhit|embedly|quora|pinterest|redditbot|applebot|yandex|baidu|duckduck|semrush|ahrefs|mj12bot|dotbot|petalbot|bytespider|gptbot|claudebot|anthropic|google-inspectiontool|mediapartners/i.test(ua);
+  return /bot|yeti|naver|daum|spider|crawl|slurp|bingpreview|facebookexternalhit|embedly|quora|pinterest|redditbot|applebot|yandex|baidu|duckduck|semrush|ahrefs|mj12bot|dotbot|petalbot|bytespider|gptbot|claudebot|anthropic|google-inspectiontool|mediapartners/i.test(ua);
 }
 
 function browserLang() {

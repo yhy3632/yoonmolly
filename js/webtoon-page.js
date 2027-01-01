@@ -81,7 +81,7 @@ function renderList(manifest) {
     link.href = `${base}${episode.id}/`;
     const img = document.createElement("img");
     img.src = imageSrc(episode.thumbnail || manifest.cover);
-    img.alt = "";
+    img.alt = `${labelOf(episode)} · ${titleOf(episode)}`;
     img.width = 160;
     img.height = 160;
     img.loading = "lazy";
@@ -147,7 +147,7 @@ function renderReader(manifest) {
   edition.panels.forEach((src, panelIndex) => {
     const img = document.createElement("img");
     img.src = imageSrc(src);
-    img.alt = `${titleOf(episode)} ${panelIndex + 1}`;
+    img.alt = `${labelOf(episode)} · ${titleOf(episode)}, ${panelIndex + 1}`;
     img.loading = panelIndex < 2 ? "eager" : "lazy";
     panels.append(img);
   });

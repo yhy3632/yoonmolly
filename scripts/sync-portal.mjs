@@ -311,7 +311,7 @@ function publishFromStaging(staging) {
       writeFileSync(dest, patchApp(readFileSync(file, "utf8")));
     } else if (rel === "js/data.js") {
       writeFileSync(dest, patchData(readFileSync(file, "utf8")));
-    } else if (rel === "robots.txt" || rel === "sitemap.xml") {
+    } else if (rel === "robots.txt" || rel === "sitemap.xml" || rel === "rss.xml" || rel === "en/rss.xml" || rel === "ja/rss.xml") {
       writeFileSync(dest, rewriteSiteUrls(readFileSync(file, "utf8")));
     } else if (/\.(json|js|css|html)$/.test(rel)) {
       writeFileSync(dest, readFileSync(file, "utf8").replaceAll("/__cursor/assets/", "assets/").replaceAll("__cursor/assets/", "assets/"));
@@ -329,6 +329,7 @@ function assertMirror() {
     "en/index.html",
     "ja/index.html",
     "sitemap.xml",
+    "rss.xml",
     "robots.txt",
     "og.jpg",
     "css/styles.css",

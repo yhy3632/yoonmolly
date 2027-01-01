@@ -1481,6 +1481,38 @@ a.card:hover,
   background: var(--sable);
 }
 
+.hero-official,
+.hero-intro,
+.episode-synopsis {
+  margin: 8px 0 0;
+  color: var(--ink);
+}
+
+.home-latest {
+  margin-top: 12px;
+}
+
+.home-latest h2 {
+  margin: 10px 0 4px;
+  font-size: 0.95rem;
+}
+
+.home-latest ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.seo-catalog {
+  margin: 28px 0 8px;
+}
+
+.seo-catalog h2,
+.seo-song h2,
+.seo-mv h2 {
+  margin: 18px 0 6px;
+  font-size: 1.05rem;
+}
+
 .reader-nav,
 .toolbar {
   display: flex;
