@@ -1045,17 +1045,38 @@ a.card:hover,
   justify-content: center;
   min-height: 44px;
   padding: 0 16px;
+  border: 0;
   border-radius: 999px;
   background: var(--sable-deep);
   color: #fff8ee;
   text-decoration: none;
+  font: inherit;
   font-weight: 800;
   font-size: 0.92rem;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
 .play-btn.secondary {
   background: #f6ead4;
   color: var(--sable-deep);
+}
+
+.toolbar .play-btn[aria-pressed="true"] {
+  background: var(--sable-deep);
+  color: #fffaf3;
+}
+
+.toolbar .play-btn[aria-pressed="false"] {
+  background: #f6ead4;
+  color: var(--sable-deep);
+}
+
+.mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
 }
 
 .play-btn[hidden],
@@ -1498,6 +1519,13 @@ a.card:hover,
   gap: 8px;
 }
 
+.song-dock-mode {
+  margin: 0;
+  color: var(--sable-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .song-dock input[type="range"] {
   width: 100%;
 }
@@ -1588,7 +1616,7 @@ a.card:hover,
 }
 
 body[data-page="songs"] {
-  padding-bottom: calc(196px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(220px + env(safe-area-inset-bottom, 0px));
 }
 
 body[data-page="rainbow-bridge"],
@@ -1999,7 +2027,7 @@ body[data-page="webtoon-episode"] {
   }
 
   body[data-page="songs"] {
-    padding-bottom: calc(340px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(364px + env(safe-area-inset-bottom, 0px));
   }
 }
 

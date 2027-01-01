@@ -46,7 +46,7 @@ export function initSongsPage() {
   let tracks = orderedTracks();
   let queue = tracks.map((track) => track.id);
   let index = Math.max(0, queue.indexOf(START_TRACK_BY_LANG[lang()] || queue[0]));
-  let shuffle = false;
+  let order = "sequential";
   let repeat = "all";
   let selected = new Set(queue);
   let lyricLines = [];
@@ -55,7 +55,8 @@ export function initSongsPage() {
 
   try {
     const saved = JSON.parse(localStorage.getItem(MODE_KEY) || "{}");
-    shuffle = Boolean(saved.shuffle);
+    if (saved.order === "selected" || saved.order === "sequential" || saved.order === "shuffle") order = saved.order;
+    else if (saved.shuffle) order = "shuffle";
     if (saved.repeat === "one" || saved.repeat === "all" || saved.repeat === "off") repeat = saved.repeat;
   } catch {
     /* ignore */
@@ -67,18 +68,43 @@ export function initSongsPage() {
 
   function saveMode() {
     try {
-      localStorage.setItem(MODE_KEY, JSON.stringify({ shuffle, repeat }));
+      localStorage.setItem(MODE_KEY, JSON.stringify({ order, shuffle: order === "shuffle", repeat }));
     } catch {
       /* ignore */
     }
   }
 
+  function orderLabel() {
+    if (order === "selected") return t(lang(), "playSelected");
+    if (order === "shuffle") return t(lang(), "shuffle");
+    return t(lang(), "sequential");
+  }
+
+  function repeatLabel() {
+    if (repeat === "one") return t(lang(), "repeatOne");
+    if (repeat === "off") return t(lang(), "repeatOff");
+    return t(lang(), "repeatAll");
+  }
+
   function paintModes() {
-    document.querySelector("[data-song-shuffle]")?.setAttribute("aria-pressed", shuffle ? "true" : "false");
+    document.querySelector("[data-play-selected]")?.setAttribute("aria-pressed", order === "selected" ? "true" : "false");
+    document.querySelector("[data-song-order]")?.setAttribute("aria-pressed", order === "sequential" ? "true" : "false");
+    document.querySelector("[data-song-shuffle]")?.setAttribute("aria-pressed", order === "shuffle" ? "true" : "false");
     document.querySelectorAll("[data-song-repeat]").forEach((button) => {
       button.setAttribute("aria-pressed", button.dataset.songRepeat === repeat ? "true" : "false");
     });
-    document.querySelector("[data-song-order]")?.setAttribute("aria-pressed", shuffle ? "false" : "true");
+    const modeEl = root.querySelector("[data-song-mode]");
+    if (modeEl) modeEl.textContent = `${orderLabel()} · ${repeatLabel()}`;
+  }
+
+  function setOrder(next) {
+    order = next;
+    saveMode();
+    paintModes();
+    const keep = queue[index];
+    rebuildQueue(keep);
+    if (keep && queue[index] === keep) return;
+    if (queue.length) showTrack(current(), { autoplay: !audio.paused });
   }
 
   function renderList() {
@@ -94,6 +120,12 @@ export function initSongsPage() {
       box.addEventListener("change", () => {
         if (box.checked) selected.add(track.id);
         else selected.delete(track.id);
+        if (order === "selected") {
+          const playingId = queue[index];
+          const keep = selected.has(playingId) ? playingId : [...selected][0];
+          rebuildQueue(keep);
+          if (queue.length && queue[index] !== playingId) showTrack(current(), { autoplay: !audio.paused });
+        }
       });
       const name = document.createElement("span");
       name.textContent = track.title[lang()] || track.title.ko;
@@ -200,20 +232,26 @@ export function initSongsPage() {
 
   function rebuildQueue(startId) {
     const chosen = tracks.filter((track) => selected.has(track.id));
-    const source = chosen.length ? chosen : tracks;
+    const source = order === "selected" ? chosen : tracks;
     queue = source.map((track) => track.id);
-    if (shuffle) {
+    if (order === "shuffle") {
       for (let i = queue.length - 1; i > 0; i -= 1) {
         const j = Math.floor(Math.random() * (i + 1));
         [queue[i], queue[j]] = [queue[j], queue[i]];
       }
     }
-    index = Math.max(0, queue.indexOf(startId || queue[0]));
+    const found = queue.indexOf(startId);
+    index = found >= 0 ? found : 0;
   }
 
   function playSelected() {
-    rebuildQueue([...selected][0] || current()?.id);
+    order = "selected";
+    saveMode();
+    paintModes();
+    rebuildQueue([...selected][0] || "");
+    if (!queue.length) return;
     showTrack(current(), { autoplay: true });
+    track("song_play_selected", { song_title: titleEl.textContent || "" });
   }
 
   function step(delta) {
@@ -235,17 +273,11 @@ export function initSongsPage() {
   root.querySelector("[data-song-next]")?.addEventListener("click", () => step(1));
   document.querySelector("[data-play-selected]")?.addEventListener("click", playSelected);
   document.querySelector("[data-song-shuffle]")?.addEventListener("click", () => {
-    shuffle = true;
-    saveMode();
-    paintModes();
-    rebuildQueue(current()?.id);
+    setOrder("shuffle");
     track("song_shuffle", { song_title: titleEl.textContent || "" });
   });
   document.querySelector("[data-song-order]")?.addEventListener("click", () => {
-    shuffle = false;
-    saveMode();
-    paintModes();
-    rebuildQueue(current()?.id);
+    setOrder("sequential");
   });
   document.querySelectorAll("[data-song-repeat]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -311,6 +343,10 @@ export function initSongsPage() {
       return;
     }
     if (index >= queue.length - 1 && repeat === "off") {
+      audio.pause();
+      return;
+    }
+    if (!queue.length) {
       audio.pause();
       return;
     }

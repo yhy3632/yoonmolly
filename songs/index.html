@@ -91,12 +91,16 @@
           <h1>노래</h1>
           <p class="lead">듣고 싶은 곡을 고르고, 이어서 또는 섞어서 들을 수 있습니다.</p>
           <div class="toolbar">
-            <button type="button" class="play-btn" data-play-selected>선택한 곡 재생</button>
-            <button type="button" class="play-btn secondary" data-song-order aria-pressed="true">순서대로</button>
-            <button type="button" class="play-btn secondary" data-song-shuffle aria-pressed="false">셔플</button>
-            <button type="button" class="play-btn secondary" data-song-repeat="all">전체 반복</button>
-            <button type="button" class="play-btn secondary" data-song-repeat="one">한 곡 반복</button>
-            <button type="button" class="play-btn secondary" data-song-repeat="off">반복 끄기</button>
+            <div class="mode-group" role="group" data-song-order-group>
+              <button type="button" class="play-btn secondary" data-play-selected aria-pressed="false">선택한 곡 재생</button>
+              <button type="button" class="play-btn secondary" data-song-order aria-pressed="true">순서대로</button>
+              <button type="button" class="play-btn secondary" data-song-shuffle aria-pressed="false">셔플</button>
+            </div>
+            <div class="mode-group" role="group" data-song-repeat-group>
+              <button type="button" class="play-btn secondary" data-song-repeat="all" aria-pressed="true">전체 반복</button>
+              <button type="button" class="play-btn secondary" data-song-repeat="one" aria-pressed="false">한 곡 반복</button>
+              <button type="button" class="play-btn secondary" data-song-repeat="off" aria-pressed="false">반복 끄기</button>
+            </div>
           </div>
           <div class="songs-layout">
             <div class="song-list" data-song-list></div>
@@ -117,6 +121,7 @@
             <button type="button" class="player-btn" data-song-next aria-label="다음 곡">⏭</button>
             <strong data-song-title></strong>
           </div>
+          <p class="song-dock-mode" data-song-mode></p>
           <input data-song-progress type="range" min="0" max="1" step="0.001" value="0" />
           <div class="lyric-compact" data-lyric-compact>
             <button type="button" class="lyric-compact-toggle" data-lyrics-expand aria-expanded="false">전체 가사</button>
