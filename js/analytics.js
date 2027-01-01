@@ -58,6 +58,9 @@ function linkType(el, href) {
     return "facebook";
   }
   if (host === "tiktok.com" || host.endsWith(".tiktok.com")) return "tiktok";
+  if (host === "music.apple.com" || host.endsWith(".music.apple.com") || host === "open.spotify.com" || host.endsWith(".spotify.com")) {
+    return "music";
+  }
   if (host === "youtu.be" || host === "youtube.com" || host.endsWith(".youtube.com")) {
     const path = url.pathname;
     if (host === "youtu.be" || host === "music.youtube.com" || path.startsWith("/watch") || path.startsWith("/playlist") || path.startsWith("/shorts") || path.startsWith("/embed")) {

@@ -1513,6 +1513,23 @@ a.card:hover,
   font-size: 1.05rem;
 }
 
+.album-listen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+
+.album-listen-btn {
+  gap: 8px;
+}
+
+.album-listen-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
 .reader-nav,
 .toolbar {
   display: flex;

@@ -37,6 +37,9 @@ export const LINKS = {
     en: "https://www.youtube.com/playlist?list=PLfktIvQgLEKw",
     ja: "https://www.youtube.com/playlist?list=PLX5zZsKTReo4",
   },
+  appleMusic: "https://music.apple.com/album/6854571329",
+  // Leave empty until Molly's Songs is on Spotify. Songs and links pages hide the Spotify button while this is empty.
+  spotify: "",
   instagram: {
     younMolly: "https://www.instagram.com/youn_molly/",
     mollyKakao: "https://www.instagram.com/molly_kakao/",
@@ -360,6 +363,8 @@ export function allChannelLinks() {
     { key: "songsKo", href: LINKS.songs.ko },
     { key: "songsEn", href: LINKS.songs.en },
     { key: "songsJa", href: LINKS.songs.ja },
+    { key: "appleMusic", href: LINKS.appleMusic },
+    { key: "spotify", href: LINKS.spotify },
     { key: "instagramYoun", href: LINKS.instagram.younMolly },
     { key: "instagramKakao", href: LINKS.instagram.mollyKakao },
     { key: "webtoon", href: LINKS.webtoon },
